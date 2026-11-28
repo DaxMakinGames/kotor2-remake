@@ -1,7 +1,7 @@
 # Known issues
 
 Things I already know about in the demo, so you don't need to report them (but if you find out more, add it to the
-issue linked here, or open one). Last updated for **0.9.14** (early access).
+issue linked here, or open one). Last updated for **0.9.20** (early access).
 
 ## Installing
 
@@ -57,6 +57,14 @@ issue linked here, or open one). Last updated for **0.9.14** (early access).
 - **New in 0.9.14 and not much played yet:** Pazaak, and the smoother scenes (cameras, turns, fades, voices' echo,
   remarks over people's heads). If a scene looks wrong where it didn't before, which scene and roughly when is all I
   need.
+- **New in 0.9.20 and not much played yet:** the combat feats' animations and the defender's answers, the action
+  queue, two lightsabers' paired duel moves, weapon sets, the new HUD and companions' grenades. If a fight looks or
+  plays wrong, what you were doing and with which weapon is all I need.
+- **Flurry's animation shows three strikes**, but by the rules it's one extra blow, so only two of them count.
+- **Changing the kind of attack** (Flurry, Power Attack...) is Shift + attack on a keyboard only; there's no
+  controller button for it yet.
+- **Gestures in conversations** are picked from what's said in English, so they only follow the lines that open with
+  a clear yes, no, greeting or shrug.
 - **The planets after Telos aren't open yet**: the game says so if you set course for one.
 - **Stores and the galaxy map are new** in 0.9.5. Peragus has no store, so they show up with Telos.
 - **The party selection screen and Companion Settings are new** in 0.9.0. Peragus never asks for the party screen

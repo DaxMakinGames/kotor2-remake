@@ -3,6 +3,46 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.20 (2026-11-28)
+
+Updating from 0.9.14 builds the game data again (prestige classes, Bao-Dur's Remote, the original's combat animations
+and its attack icon are in it), so like a first install it needs your copy of KOTOR 2, TSLRCM and the full build's
+disk space. Your saves, settings and mods are kept.
+
+- **Combat feats you choose.** Shift + attack picks a plain attack, Flurry, Power Attack or Critical Strike (Rapid
+  Shot, Power Blast or Sniper Shot with a gun), at the rank you have. Each swings the original's own animation for it,
+  and the one it's aimed at answers with the matching parry or stagger. Two lightsabers fight the original's paired
+  duel moves, blades use all five of their attacks, misses are dodged, and a saber turning a bolt plays its deflection.
+- **An action queue**, as the original kept one, at the bottom middle of the screen: the round under way with its
+  progress and the moment the blow lands, and up to three more lined up behind it, each with its icon. Click one to
+  take it out.
+- **Weapons.** Two weapon sets each, swapped with **Z** (or holding right on the d-pad). Each kind of weapon has its
+  own stance and swings, a blow that lands holds both fighters for a moment, melee fighters step in to their weapon's
+  reach, the left hand stays on staffs, double-bladed sabers and rifles, and guns fire from the barrel with their own
+  bolts (ion blue, disruptor green, sonic rings, the bowcaster's heavy quarrel, repeaters in bursts).
+- **Lightsabers** with Effects Enhanced: a solid blade with a white-hot core going to the crystal's colour, snapping
+  out of the hilt and sliding back, its hum rising with the swing. A double-bladed saber now shows both blades.
+- **A new HUD.** A square portrait, rounded health and Force bars with the numbers showing for a moment when they
+  change, and the shield as a blue glow round the health bar that breaks away ("Shield down") when it's gone. The
+  action slots sit in one tray, greyed when there's nothing to use, with a dot for each kind you can switch to, and
+  quieter out of a fight. The use prompt sits near the middle of the screen with only its key and name, and a dot for
+  each thing in reach when there's more than one.
+- **Companions.** Their tactics can now throw grenades (never, when outnumbered, or freely) and keep Force back for
+  healing. A speech mark on a companion's portrait means talking to them would open something new. People look
+  around: fighters at their foe, people noticing you as you pass, companions glancing your way (Options: Characters
+  look around).
+- **Animation.** Starts, stops and turns step the feet properly, strides follow how fast someone really moves, and
+  people nod, shake their heads, shrug and gesture through conversations, by what they're saying and how.
+- **Rules.** Difficulty in Options (Story, Easy, Normal, Hard), enemies that keep on their target and go for the badly
+  hurt, all six prestige classes, Bao-Dur's Remote following him, a card for experience and the light and dark side,
+  a spotted mine's blast shown on the floor, datapads kept in the journal, a duel's rules on screen, and combat feats'
+  and Force forms' numbers on the character sheet and Powers page.
+- **Menus.** Your credits on every menu page, top right; damage on the character sheet as a range ("8–43"); the
+  level-up page in the newer pages' look; the journal's quest updates on a card in place of a pinned objective.
+- **Fixed:** a remark from something you went to (a body you searched) couldn't be skipped; now a click, Space or
+  **E** moves it on outside a fight. A plasma torch cuts its door open, and one explosive opens a door explosives can
+  open, instead of many tries. A lit square no longer shows under Force powers.
+
 ## 0.9.14 (2026-11-26)
 
 Updating from 0.9.13 builds the game data again (Pazaak's decks, the new story messages and the movies at full size
