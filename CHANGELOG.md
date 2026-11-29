@@ -3,6 +3,29 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.21 (2026-11-29)
+
+A quick update from 0.9.20: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods
+are kept.
+
+- **Play while Setup builds.** A first install builds the level a new game starts in first and installs it, and
+  **Play now** appears. The other levels are built while you play. A door to one that isn't ready yet says so, with
+  about how long is left, and opens once Setup has added it. Pausing or closing Setup after that carries on with only
+  the levels left.
+- **A faster build.** The characters step took over a minute on every level, and now takes seconds. On computers with
+  the cores and memory for it, the next levels' rooms are built at the same time as the current one.
+- **Every level checked.** At the end, the installed game reads every level it has, the way it will when you play, and
+  Setup says if anything is missing. **Repair**, on Setup's Welcome page for an installed game, runs the same check and
+  builds again only the levels with missing parts.
+- **Mods in Setup.** **Subscribe in Steam** opens TSLRCM's Workshop page in the Steam app, and Setup moves on by itself
+  once Steam has downloaded it. A mod saved anywhere can be dropped on Setup's window. A mod that changes the game's
+  textures has **Before and after**: your game's picture and the mod's, with a slider between them. Setup also lets you
+  know when the first level is ready, when it's done, or if it stops, even while it's in the background.
+- **Holograms.** The recorded logs on Peragus's terminals show faces the right way round (they were scrambled), with
+  finer scan lines up close and the whole figure on its pad. A recording draws itself in when it starts and breaks up
+  into static when it ends, skips as each fragment begins, and its voice sounds recorded. A log you've played shows as
+  played in every one of the terminal's menus.
+
 ## 0.9.20 (2026-11-28)
 
 Updating from 0.9.14 builds the game data again (prestige classes, Bao-Dur's Remote, the original's combat animations

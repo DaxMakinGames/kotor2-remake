@@ -1,7 +1,7 @@
 # Known issues
 
 Things I already know about in the demo, so you don't need to report them (but if you find out more, add it to the
-issue linked here, or open one). Last updated for **0.9.20** (early access).
+issue linked here, or open one). Last updated for **0.9.21** (early access).
 
 ## Installing
 
@@ -57,6 +57,10 @@ issue linked here, or open one). Last updated for **0.9.20** (early access).
 - **New in 0.9.14 and not much played yet:** Pazaak, and the smoother scenes (cameras, turns, fades, voices' echo,
   remarks over people's heads). If a scene looks wrong where it didn't before, which scene and roughly when is all I
   need.
+- **New in 0.9.21 and not much tried yet:** playing while Setup builds the rest, Repair, dropping a mod on Setup's
+  window, and Before and after. If one of them does something odd, what you pressed and what Setup said is all I
+  need. A door to a level Setup is still building stays shut until it's added.
+- **Hologram recordings' teeth** show as a bright patch while they talk.
 - **New in 0.9.20 and not much played yet:** the combat feats' animations and the defender's answers, the action
   queue, two lightsabers' paired duel moves, weapon sets, the new HUD and companions' grenades. If a fight looks or
   plays wrong, what you were doing and with which weapon is all I need.
