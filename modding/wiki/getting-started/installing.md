@@ -52,3 +52,14 @@ what's changed. A mod's own saved state travels with the save, so turning a mod 
 ## Mod settings in Options
 
 **Options → Mod settings** opens the same settings, during play as well as from the title screen.
+
+## Classic KOTOR 2 mods and expansions
+
+Mods made for the original game don't go in the `mods` folder:
+
+- **Texture and model mods** (made for the original's Override folder) go in **`KOTOR2 Classic Mods`** in your
+  Downloads folder. Setup's next build lays their pictures and models over the game. See
+  [Classic KOTOR 2 mods](../guides/classic-mods.md).
+- **Expansions** that add new planets or areas: download one into your Downloads folder, or drop it on Setup's window.
+  Setup lists it on its Mods page under **Expansions: new planets and areas** and builds it in. See
+  [New levels and planets](../guides/levels-and-planets.md).

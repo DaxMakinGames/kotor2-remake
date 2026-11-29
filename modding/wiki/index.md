@@ -1,15 +1,17 @@
 # KOTOR 2 Remake Modding Wiki
 
 > [!WARNING]
-> **An early demo: the first level only**
-> Only Peragus and the Harbinger are rebuilt, and things are **expected to be broken**: missing features, bugs, rough
-> edges. Not everything can be fixed, ported or implemented. The project is an **engine recreation** of KOTOR 2: the
-> original game's levels, scripts and rules running as they did, without modernizing its systems more than needed.
-> Mod support follows the same idea. Its API is locked for 1.0: new hooks can be added, but nothing a mod relies on is removed or changed. See [Current limitations](getting-started/limitations.md).
+> **Early access**
+> Peragus and the Harbinger, the Ebon Hawk and Telos are rebuilt, and things are **expected to be broken**: missing
+> features, bugs, rough edges. The project is an **engine recreation** of KOTOR 2: the original game's levels,
+> scripts and rules running as they did, without modernizing its systems more than needed. Mod support follows the
+> same idea. Its API is locked for 1.0: new hooks can be added, but nothing a mod relies on is removed or changed.
+> See [Current limitations](getting-started/limitations.md).
 
 Mods for the KOTOR 2 remake can change how the game plays, not just how it looks. A mod can make fights harder or
-easier, add game modes like Ironman, add new items and outfits, change the original game's scripts, and keep its own
-saved state. All of that works without touching the game's files.
+easier, add game modes like Ironman, add new items and outfits, change the original game's scripts, keep its own
+saved state, and add to the world: characters of its own, scenes, new levels and planets on the galaxy map. All of
+that works without touching the game's files.
 
 ## Where to start
 
@@ -37,6 +39,8 @@ saved state. All of that works without touching the game's files.
 | Texture overhauls | A `textures` folder that replaces the game's textures by name | [Texture overhauls](guides/textures.md) |
 | New models, sounds, conversations | Folders that replace the game's by name | [Recipes](guides/recipes.md), [Bring a KOTOR mod over](guides/porting.md) |
 | Replacing data | Ship files at the game's paths, such as `res://data/tuning.tres` | [Packing](getting-started/packing.md) |
+| Characters and scenes | Characters of your own, with a model, voice and conversation, and scenes with them | [Characters and scenes](guides/characters.md) |
+| New levels and planets | Levels of your own, planets on the galaxy map, doors that lead to them | [New levels and planets](guides/levels-and-planets.md) |
 
 ## The examples
 
