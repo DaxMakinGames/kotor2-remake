@@ -2,7 +2,7 @@
 
 Here's what's done, what I'm working on, and what's left before a 1.0. Checked boxes are done and tested.
 
-> **Where things are right now:** early access: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations.
+> **Where things are right now (0.9.21):** early access: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations; 0.9.12 the Force wheel and every action on a controller; 0.9.14 Pazaak and smoother scenes; 0.9.20 combat feats you choose, the action queue, weapon sets, a new HUD and prestige classes; 0.9.21 playing while Setup builds, a faster build, Repair, and Peragus's holograms fixed. Nar Shaddaa is next.
 > There will be bugs. What I'm going for is an engine recreation of KOTOR 2, meaning the original levels, scripts and
 > rules running the way they did, with a few modern touches (graphics settings, optional HD textures, an installer
 > that does the work for you). I'm one person, so I won't be able to fix, port or add everything.
@@ -38,7 +38,6 @@ Here's what's done, what I'm working on, and what's left before a 1.0. Checked b
 - [ ] A full playthrough by someone who isn't me (this is where you come in)
 
 **Before I call the demo finished**
-- [ ] An end screen that says what's next and where to report bugs
 - [x] A known-issues list ([KNOWN_ISSUES.md](KNOWN_ISSUES.md))
 - [x] Gamepad support in every menu (first version)
 
@@ -54,7 +53,7 @@ it's **walked** (every area toured: rooms, doors, containers, conversations and 
 | Telos: Citadel Station | ✅ | ✅ (the swoop race too, 0.9.9) | in progress |
 | Telos: the surface and the academy | ✅ | ✅ | in progress |
 | The Ebon Hawk and the galaxy map | ✅ | ✅ | ⬜ |
-| Nar Shaddaa | ⬜ | ⬜ | ⬜ |
+| Nar Shaddaa | in progress | ⬜ | ⬜ |
 | Dxun | ⬜ | ⬜ | ⬜ |
 | Onderon | ⬜ | ⬜ | ⬜ |
 | Dantooine | ⬜ | ⬜ | ⬜ |
@@ -76,15 +75,17 @@ Peragus doesn't use any of these, so they'll show up along with the planets that
 - [x] Levels as data: a new level needs no game code, only building (0.9.0)
 - [x] Lightsabers: colour crystals that change the blade (every colour's saber is built), and the seven lightsaber forms
       and four Force forms at the numbers their descriptions give (0.9.8). Building one is the story's: its scripts run as written
-- [ ] Prestige classes
+- [x] Prestige classes: all six (0.9.20)
 - [x] Light and dark side: companions' own alignment and its Force costs, and the dark side's four stages on your face (0.9.8)
 - [x] Swoop racing on Telos (0.9.9), as the original's own scripts run it
 - [x] Skills in play: mines found, disarmed, recovered and set (Awareness, Demolitions), and Stealth Mode (0.9.10)
 - [x] Enemies scaled to the party, as autobalance.2da has it (0.9.10)
 - [x] The party's own voice sets in play: battle cries, pain, low health, mines, stealth, falling behind (0.9.10)
-- [x] Pazaak, by the original's rules: side decks from the inventory, opponents' decks from pazaakdecks.2da, wagers, end scripts (tools/pazaak_test)
+- [x] Pazaak, by the original's rules: side decks from the inventory, opponents' decks from pazaakdecks.2da, wagers, end scripts (0.9.14)
 - [x] The journal across planets: grouped by planet, the latest news first, new updates marked, each quest's earlier entries (0.9.8)
 - [x] Enemies' combat feats (Power Attack, Flurry, Critical Strike...) and critical hits (0.9.6)
+- [x] Your own combat feats, chosen per attack, with the original's animations for each and the defender's answers;
+      the action queue; two weapon sets; difficulty settings (0.9.20)
 - [x] Every original script function the game calls: every built level has all it calls, swoop racing's too (0.9.9)
       (tools/level_functions.py lists any that are missing)
 
@@ -102,13 +103,18 @@ The Mac installer builds the game from your own copy of KOTOR 2, so nothing from
 - [x] Quick updates: replaces only the game when the game data hasn't changed
 - [x] Unpacks mod downloads (.7z, .zip, .rar) by itself, so there's nothing to unzip
 - [x] Tested from scratch on one level
-- [ ] Tested from scratch on the whole demo, start to finish in the window
+- [x] Tested from scratch on every level, start to finish in the window
+- [x] Play while it builds: the first level is installed and playable, and the rest are added while you play (0.9.21)
+- [x] Builds faster: the next levels' rooms built side by side, and the characters step in seconds (0.9.21)
+- [x] Checks every level at the end, the way the game will read it, and Repair builds again only what's broken (0.9.21)
+- [x] TSLRCM from the Steam Workshop in one click, mods dropped on the window from anywhere, and before-and-after
+      pictures for mods that change textures (0.9.21)
 - [ ] Tested on a second Mac
 - [ ] Windows
 - [ ] Linux and Steam Deck (the pipeline reads the game's folders in any case since the SteamOS fix; an install there
       is still to be tested)
 - [x] Fits bigger screens: opens sized to the display, and can be resized
-- [ ] Checks the game works before you launch it the first time
+- [x] Checks the game works before you launch it the first time (0.9.21)
 
 ## Modding
 
@@ -149,7 +155,7 @@ I'm keeping this light on purpose. The original's look and rules come first.
 - [x] Camera options: field of view, over-the-shoulder, swinging behind you as you walk
 - [x] Lightsaber trails, and Enhanced Force effects (light, shockwaves, lightning arcs), with the originals as an option
 - [x] Loot shows how an item compares with what you're wearing
-- [x] The current objective pinned on the HUD; the map shows exits, loot not taken, and your own notes
+- [x] Quest updates on a card as they happen; the map shows exits and loot not taken
 - [x] A combat pause (Space, or B), and auto-pause when a fight starts or someone in the party falls
 - [x] Companion tactics per companion: when to use a medpac, chase or stay back, which Force powers
 - [x] Text size, a readable font (OpenDyslexic if installed), and camera shake options
@@ -163,6 +169,8 @@ I'm keeping this light on purpose. The original's look and rules come first.
 - [x] A changelog (public/CHANGELOG.md): add each version's lines to it with its release notes
 - [x] Contact shadows: everyone stands on the floor (Enhanced)
 - [x] Inventory: filters, sorting, junk sold all at once at a store, and "Equip better" within the original's rules
+- [x] A new HUD: a square portrait, rounded bars, the shield as a glow round the health bar, and the action slots in
+      one tray (0.9.20)
 
 ## Platforms
 
@@ -190,7 +198,7 @@ I'm keeping this light on purpose. The original's look and rules come first.
 - [x] Screenshots
 - [x] A known-issues list
 - [x] A bug report form on GitHub, and **Report a Bug** in the game that fills it in for you
-- [ ] A changelog
+- [x] A changelog ([CHANGELOG.md](CHANGELOG.md))
 - [x] The version number on the title screen
 - [ ] A credits screen in the game
 - [ ] A short video
