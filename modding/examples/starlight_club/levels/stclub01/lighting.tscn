@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="Environment" id="Environment_mod"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.4, 0.48, 1)
+ambient_light_energy = 1.0
+
+[node name="Lighting" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mod")
+
+[node name="Lamp0" type="OmniLight3D" parent="." groups=["kotor_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+light_color = Color(0.8, 0.6, 1, 1)
+omni_range = 12
+metadata/energy = 1.2
+metadata/range = 12
+metadata/shadow = true
+
+[node name="Lamp1" type="OmniLight3D" parent="." groups=["kotor_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.4, -6)
+light_color = Color(1, 0.95, 0.9, 1)
+omni_range = 12
+metadata/energy = 1.2
+metadata/range = 12
+metadata/shadow = false
+
+[node name="Lamp2" type="OmniLight3D" parent="." groups=["kotor_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.4, 6)
+light_color = Color(1, 0.95, 0.9, 1)
+omni_range = 12
+metadata/energy = 1.2
+metadata/range = 12
+metadata/shadow = false
+
+[node name="Lamp3" type="OmniLight3D" parent="." groups=["kotor_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.4, -6)
+light_color = Color(0.9, 0.95, 1, 1)
+omni_range = 12
+metadata/energy = 1.2
+metadata/range = 12
+metadata/shadow = false
+
+[node name="Lamp4" type="OmniLight3D" parent="." groups=["kotor_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.4, 6)
+light_color = Color(0.9, 0.95, 1, 1)
+omni_range = 12
+metadata/energy = 1.2
+metadata/range = 12
+metadata/shadow = false

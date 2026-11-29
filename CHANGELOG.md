@@ -3,6 +3,24 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.22 (2026-11-29)
+
+A quick update from 0.9.21: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods
+are kept.
+
+- **Mods can add to the world.** Characters of their own (with their own model, voice and conversation), scenes (the
+  camera on someone, lines spoken, the game's animations, the controls held until it's over), levels of their own,
+  planets on the galaxy map, and doors that lead somewhere new. The modding guide has two new pages: Characters and
+  scenes, and New levels and planets.
+- **A starter level for modders.** `modding/tools/new_mod_level.py` writes a level you can walk around in, with its
+  floor, lights, a waypoint and a picture for the galaxy map, to build your own from.
+- **A new example mod, the Starlight Club** (`modding/examples/starlight_club`): a club on a planet of its own, and the
+  singer Vex Tallon, who dances on its stage when you ask her to.
+- **Expansions in Setup.** Classic KOTOR 2 mods that add new planets or areas are built in: Setup finds them in your
+  downloads (or dropped on its window), lists them on the Mods page under **Expansions: new planets and areas** with a
+  switch each, runs each one's own installer on its copy of the game (never the game itself), and builds its new
+  levels with the game's. Adding or removing one builds the game data again.
+
 ## 0.9.21 (2026-11-29)
 
 A quick update from 0.9.20: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods

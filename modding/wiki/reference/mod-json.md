@@ -32,6 +32,8 @@ Every mod has a `mod.json` at the top of its folder (or at `mods/<id>/mod.json` 
 | `replaces` | | Game files your `.zip` or `mod.pck` replaces, such as `res://data/tuning.tres` |
 | `textures` | | A folder of pictures that replace the game's textures by name. See [Texture overhauls](../guides/textures.md) |
 | `icon` | | A square picture shown beside the mod's name on the Mods screen (PNG, JPG or WebP; 256 × 256 is plenty) |
+| `models`, `sounds`, `conversations` | | Folders of models, voices and sounds, and conversations, by name. See [Characters and scenes](../guides/characters.md) |
+| `levels` | | A folder of new levels, each a folder named for the level in the game's level format. See [New levels and planets](../guides/levels-and-planets.md) |
 | `pictures` | | Screenshots for the mod's page, which players scroll through, such as `["pictures/1.png", "pictures/2.png"]` |
 
 The icon and pictures are read straight from the `.zip`, so they show even while the mod is off.

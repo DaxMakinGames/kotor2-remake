@@ -2,7 +2,7 @@
 
 Here's what's done, what I'm working on, and what's left before a 1.0. Checked boxes are done and tested.
 
-> **Where things are right now (0.9.21):** early access: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations; 0.9.12 the Force wheel and every action on a controller; 0.9.14 Pazaak and smoother scenes; 0.9.20 combat feats you choose, the action queue, weapon sets, a new HUD and prestige classes; 0.9.21 playing while Setup builds, a faster build, Repair, and Peragus's holograms fixed. Nar Shaddaa is next.
+> **Where things are right now (0.9.22):** early access: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations; 0.9.12 the Force wheel and every action on a controller; 0.9.14 Pazaak and smoother scenes; 0.9.20 combat feats you choose, the action queue, weapon sets, a new HUD and prestige classes; 0.9.21 playing while Setup builds, a faster build, Repair, and Peragus's holograms fixed; 0.9.22 mods that add characters, scenes, levels and planets, and classic expansions built in by Setup. Nar Shaddaa is next.
 > There will be bugs. What I'm going for is an engine recreation of KOTOR 2, meaning the original levels, scripts and
 > rules running the way they did, with a few modern touches (graphics settings, optional HD textures, an installer
 > that does the work for you). I'm one person, so I won't be able to fix, port or add everything.
@@ -129,13 +129,18 @@ The Mac installer builds the game from your own copy of KOTOR 2, so nothing from
 - [x] New-game choices (like Ironman) and saved data for each mod
 - [x] New items and outfits that sit alongside the game's own
 - [x] Texture overhauls that replace the game's textures by name
-- [x] Packing tools and an example mod (Hardcore) in [modding/](modding)
+- [x] Packing tools and example mods (the Starter Mod, the Starlight Club) in [modding/](modding)
+- [x] Characters of a mod's own (their own model, voice and conversation) and scenes with them (0.9.22)
+- [x] New levels in a mod (a starter level to build from: `modding/tools/new_mod_level.py`), planets on the galaxy
+      map, and doors sent to them (0.9.22)
+- [x] Classic expansions (new planets and areas) built in by Setup, each with its own installer (0.9.22)
 - [x] A modding guide ([MODDING.md](MODDING.md))
 
 **Later**
 - [ ] Put the modding wiki online
 - [x] Hooks for stores, influence, alignment, forms, the journal and minigames (0.9.8)
 - [x] Replacing models, sounds and conversations
+- [ ] A big community expansion built in by Setup and played through (0.9.22 was tried with a small test one)
 - [x] Lock the modding API for 1.0, so new hooks can be added but nothing gets renamed or removed (0.9.8: every release is
       checked against the lock)
 

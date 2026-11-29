@@ -1,0 +1,24 @@
+# Starlight Club's conversation with Vex Tallon (Dialogue Manager format). Kotor.act runs the mod's own actions
+# (main.gd: add_conversation_action).
+
+~ start
+Vex Tallon: Well, look who found the best club this side of the Rim. You came for the show?
+- Show me what you've got. => show
+- Who are you? => who
+- Take me back to my ship. => leave
+- Not right now. => END
+
+~ who
+Vex Tallon: Vex Tallon. Three systems know the name, and the fourth will soon. I sing, I dance, and nobody leaves early.
+- Show me what you've got. => show
+- Maybe later. => END
+
+~ show
+$> Kotor.act("singer_show", 0, 0, 0, 0, 0, "")
+Vex Tallon: Lights down. Watch the stage.
+=> END
+
+~ leave
+$> Kotor.act("club_leave", 0, 0, 0, 0, 0, "")
+Vex Tallon: Come back soon, spacer.
+=> END

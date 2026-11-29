@@ -9,7 +9,8 @@ It runs the original game's own levels, conversations and scripts, built on your
 
 > [!WARNING]
 > **Early access.** Peragus and the Harbinger start to finish, the Ebon Hawk and Telos, on Mac, Windows and Steam
-> Deck. New in 0.9.21: Setup lets you play the first level while it builds the rest, builds faster, checks every
+> Deck. New in 0.9.22: mods can add characters, scenes, levels and planets, and Setup builds classic expansions
+> (new planets and areas) in. Since 0.9.21: Setup lets you play the first level while it builds the rest, builds faster, checks every
 > level at the end and can repair an install, and Peragus's hologram recordings are fixed. Since 0.9.20: combat feats you choose (Flurry, Power Attack, Critical Strike) with the original's own
 > animations, an action queue, two weapon sets, a new HUD, solid lightsaber blades, companions who throw grenades and
 > tell you when they've something to say, and difficulty settings. Since 0.9.14: Pazaak, smoother scenes (cameras, turns, fades, the room's echo on voices, remarks over
@@ -176,8 +177,8 @@ adding the game to Steam for Game Mode).
 **Updating:** download the new Setup and run it, and it says **Update**, with what's new. When the new version only
 changes the game, that takes about a minute. When it adds levels (0.9.6 adds the Ebon Hawk and Telos), it builds only
 those, so it needs your copy of KOTOR 2 and TSLRCM again and about 15 GB free. Either way, the levels you have, your
-mods, saves and settings stay as they are. 0.9.21 only changes the game and Setup, so from 0.9.20 it takes about a
-minute. 0.9.20 builds the game data again (it has new parts: prestige classes,
+mods, saves and settings stay as they are. 0.9.21 and 0.9.22 only change the game and Setup, so from 0.9.20 or
+later it takes about a minute. 0.9.20 builds the game data again (it has new parts: prestige classes,
 Bao-Dur's Remote, the original's combat animations and its attack icon), so like a first install it needs your copy of
 KOTOR 2, TSLRCM and the full build's disk space; your saves, settings and mods are kept.
 
@@ -204,7 +205,11 @@ screen.
 
 The remake has its own mod support: drop a mod's `.zip` into the `mods` folder beside the game and switch it on in
 **Mods** on the title screen. Mods can change how the game plays (hard modes, Ironman, new items), not just how it
-looks. Making mods: [MODDING.md](MODDING.md), with an example mod and the packing tools in [modding/](modding).
+looks, and add to the world: characters of their own, scenes, new levels and planets on the galaxy map. Making mods:
+[MODDING.md](MODDING.md), with example mods, a starter level and the packing tools in [modding/](modding).
+
+**Expansions:** classic KOTOR 2 mods that add new planets or areas go in through Setup. Download one (or drop it on
+Setup's window), and Setup lists it on the Mods page under **Expansions: new planets and areas** and builds it in.
 
 ---
 

@@ -1,0 +1,18 @@
+{
+ "creatures": [],
+ "doors": [],
+ "placeables": [],
+ "triggers": [],
+ "waypoints": [
+  {
+   "resref": "sw_waypoint",
+   "tag": "STCLUB01_STAGE",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bearing": -1.5707963267948966
+  }
+ ]
+}

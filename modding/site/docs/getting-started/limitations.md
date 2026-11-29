@@ -11,7 +11,7 @@
 | Limitation | What to do instead |
 |---|---|
 | **Only the demo's levels exist:** Peragus, the Harbinger and Telos. There are no other planets yet | Mods that hook rules and items will work in later levels too |
-| **No new levels or areas.** A mod can't add a level or change a level's layout | Change what happens in a level with hooks and script functions |
+| **A game level's layout can't be changed**: its rooms and floor are the game's | Add a level of your own (`levels` folder) and send a door to it with `link_door` |
 | **Models can't be replaced**, by name or by path. Only textures can | New items wear the game's own bodies with their own textures ([Outfits](../guides/outfits.md)) |
 | **Voices, music and sounds can't be replaced** | Play your own sounds from your mod's script |
 | **The game's own conversations can't be edited** directly. A mod can add conversations of its own and give them to characters | [Conversations, quests and stores](../guides/conversations.md); for the game's, [wrap a script function](../guides/script-functions.md) or change the globals they check |

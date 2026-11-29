@@ -1,0 +1,12 @@
+{
+  "id": "starlight_club",
+  "name": "Starlight Club",
+  "version": "1.0.0",
+  "author": "Example",
+  "description": "An example of a new planet, a new level and a character of a mod's own: the Starlight Club, on the galaxy map, where the singer Vex Tallon performs. Talk to her and ask for a show: she sings a line and dances on the stage. Copy it to make a planet, a level or a character of your own.",
+  "api": 1,
+  "entry": "main.gd",
+  "levels": "levels",
+  "conversations": "conversations",
+  "default_on": false
+}
