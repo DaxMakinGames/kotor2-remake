@@ -3,6 +3,31 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.23 (2026-11-30)
+
+Nar Shaddaa. Updating from 0.9.22 builds the game data again (Nar Shaddaa's levels, and new outfits, weapon models and
+skies for the levels you have), so like a first install it needs your copy of KOTOR 2, TSLRCM and the full build's disk
+space. Your saves, settings and mods are kept.
+
+- **Nar Shaddaa** after Telos: the Refugee Landing Pad, the Refugee Sector, the docks, the Entertainment Promenade, the
+  Jekk'Jekk Tarr and Goto's Yacht, with their conversations, voices and scenes. It hasn't been played through end to
+  end yet.
+- **The skylines** are drawn clear of the fog and the right way up, and the levels are a little brighter.
+- **People dressed as they should be.** Everyone wears their armour's own outfit and colours, and the refugees and
+  slaves of the Refugee Sector wear worn clothes instead of the miners' tan jumpsuit.
+- **Aliens and beasts animate with their own moves:** Gamorreans, Ithorians, the Hutt, kath hounds, cannoks and the
+  Toydarian, no longer stuck in a T-pose or moving like droids. A Wookiee's eyes and teeth stay on his face.
+- **The right weapons.** A Gamorrean carries his battleaxe (it was a short sword) and a Wookiee his warblade (it was a
+  double sword); the pike and staff fold and extend in one piece; armour past the ninth colour (robes, Khoonda
+  armour) shows its own.
+- **People coming over to talk.** Someone who calls out to you talks as they come (Quello on the landing pad), instead
+  of a long silent walk that read as having to go to them. Someone a trigger sends to start a conversation runs when
+  far off and follows you if you move.
+- **The conversation camera** opens on the speaker's face from the way they're turning.
+- **People who can't reach their spot** stop instead of walking in place.
+- **The official wiki** on the GitHub page: installing on each system, updating, Setup, a FAQ, known issues, bug
+  reports and the modding guide.
+
 ## 0.9.22 (2026-11-29)
 
 A quick update from 0.9.21: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods

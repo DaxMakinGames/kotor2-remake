@@ -11,8 +11,8 @@ It runs the original game's own levels, conversations and scripts, built on your
 </div>
 
 > [!WARNING]
-> **Early access.** Peragus and the Harbinger start to finish, the Ebon Hawk and Telos, on Mac, Windows and Steam
-> Deck. Things are expected to be broken. What's new: the [changelog](../../wiki/Changelog). What's next: the
+> **Early access.** Peragus and the Harbinger start to finish, the Ebon Hawk, Telos and Nar Shaddaa, on Mac, Windows
+> and Steam Deck. Things are expected to be broken. What's new: the [changelog](../../wiki/Changelog). What's next: the
 > [roadmap](../../wiki/Roadmap).
 
 > [!NOTE]

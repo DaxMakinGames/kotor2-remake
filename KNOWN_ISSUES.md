@@ -1,7 +1,7 @@
 # Known issues
 
 Things I already know about in the demo, so you don't need to report them (but if you find out more, add it to the
-issue linked here, or open one). Last updated for **0.9.22** (early access).
+issue linked here, or open one). Last updated for **0.9.23** (early access).
 
 ## Installing
 
@@ -57,6 +57,9 @@ issue linked here, or open one). Last updated for **0.9.22** (early access).
 - **New in 0.9.14 and not much played yet:** Pazaak, and the smoother scenes (cameras, turns, fades, voices' echo,
   remarks over people's heads). If a scene looks wrong where it didn't before, which scene and roughly when is all I
   need.
+- **Nar Shaddaa is new** in 0.9.23 and hasn't been played through end to end yet. Expect rougher edges there than on
+  Peragus or Telos: a conversation that doesn't start, someone standing where they shouldn't, a scene that waits too
+  long. Which level and who you were talking to is all I need.
 - **New in 0.9.22 and not much tried yet:** mods' own characters, scenes, levels and planets, and expansions in Setup.
   Expansions have only been tried with a small test one, not yet with one of the big community expansions: if one
   doesn't build or its planet doesn't show, which expansion (and its version) is all I need. A planet an expansion

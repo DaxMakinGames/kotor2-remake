@@ -28,6 +28,28 @@ func _mod_ready() -> void:
 
 Every field is on [Item fields](../reference/item-fields.md).
 
+## Weapons and armour in the Inspector
+
+Weapons and armour have their own kinds of item resource, with everything about them on one Inspector page:
+
+- **KotorWeaponDef**: the item's fields, plus its `model` (a weapon model by name), how it's held (`wield`: one-handed
+  melee, two-handed melee, pistol, rifle, heavy repeater, stun baton), its damage dice and item properties.
+- **KotorArmorDef**: the item's fields, plus how it looks worn (`body`: the outfit's letter, a to n; `texture`: its
+  texture's number) and the defence it gives (`ac`).
+
+Make one with **New Resource → KotorWeaponDef** (or KotorArmorDef), save it in your mod's folder, and add it as any
+item: `add_item(load(mod_path("items/my_blade.tres")))` or `add_items_in("items")`.
+
+## Changing one of the game's items
+
+Turn on **Replaces Game Item** and give it the resref of the game's item: yours takes its place everywhere (its name,
+text, cost, icon, model, damage, how it's held, how armour looks worn). Mods load in order, so a later mod's version
+wins.
+
+To start from the game's own item rather than from nothing, the game's project has every weapon and armour as one of
+these: `tools/item_defs.tscn` writes them to `import/kotor/items/`. Copy the one you want into your mod. The project
+keeps its own changes the same way, in `res://data/items/`; a mod's version wins over those too.
+
 ## Giving items
 
 `give_item(resref, count)` puts an item in the party's inventory with its name and description. Hand out each item

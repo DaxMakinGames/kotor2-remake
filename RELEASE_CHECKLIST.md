@@ -2,7 +2,7 @@
 
 Here's what's done, what I'm working on, and what's left before a 1.0. Checked boxes are done and tested.
 
-> **Where things are right now (0.9.22):** early access: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations; 0.9.12 the Force wheel and every action on a controller; 0.9.14 Pazaak and smoother scenes; 0.9.20 combat feats you choose, the action queue, weapon sets, a new HUD and prestige classes; 0.9.21 playing while Setup builds, a faster build, Repair, and Peragus's holograms fixed; 0.9.22 mods that add characters, scenes, levels and planets, and classic expansions built in by Setup. Nar Shaddaa is next.
+> **Where things are right now (0.9.23):** early access: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6) and Nar Shaddaa (0.9.23), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations; 0.9.12 the Force wheel and every action on a controller; 0.9.14 Pazaak and smoother scenes; 0.9.20 combat feats you choose, the action queue, weapon sets, a new HUD and prestige classes; 0.9.21 playing while Setup builds, a faster build, Repair, and Peragus's holograms fixed; 0.9.22 mods that add characters, scenes, levels and planets, and classic expansions built in by Setup; 0.9.23 Nar Shaddaa, people in their own outfits and aliens with their own animations. Nar Shaddaa's checks are next, then Dxun and Onderon.
 > There will be bugs. What I'm going for is an engine recreation of KOTOR 2, meaning the original levels, scripts and
 > rules running the way they did, with a few modern touches (graphics settings, optional HD textures, an installer
 > that does the work for you). I'm one person, so I won't be able to fix, port or add everything.
@@ -53,7 +53,7 @@ it's **walked** (every area toured: rooms, doors, containers, conversations and 
 | Telos: Citadel Station | ✅ | ✅ (the swoop race too, 0.9.9) | in progress |
 | Telos: the surface and the academy | ✅ | ✅ | in progress |
 | The Ebon Hawk and the galaxy map | ✅ | ✅ | ⬜ |
-| Nar Shaddaa | in progress | ⬜ | ⬜ |
+| Nar Shaddaa | ✅ | ✅ | in progress |
 | Dxun | ⬜ | ⬜ | ⬜ |
 | Onderon | ⬜ | ⬜ | ⬜ |
 | Dantooine | ⬜ | ⬜ | ⬜ |

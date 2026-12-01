@@ -160,6 +160,8 @@ What a mod has (`scripts/mods/kotor_mod.gd`):
 | `add_item(resref, data)` | A new item beside the game's own, never replacing one. Outfits name a body and their own textures (see the wiki's Adding items and Outfits) |
 | `add_item(load(mod_path("items/x.tres")))` | The same, from an item made in Godot's Inspector: **New Resource → KotorItemDef**, saved in the mod's folder |
 | `add_items_in(folder)` | Every `KotorItemDef` (`.tres`) in a folder of the mod |
+| A `KotorWeaponDef` or `KotorArmorDef` | A weapon (model, how it's held, damage) or armour (how it looks worn, defence) on one Inspector page; added the same way |
+| **Replaces Game Item** on, with a game item's resref | Changes that item of the game's everywhere, instead of adding a new one; a later mod wins |
 | `give_item(resref, count)` | Puts an item in the party's inventory |
 | `start_conversation(conv, owner)` | Starts a conversation: one of the mod's own (its `conversations` folder) or the game's |
 | `give_conversation(tag, conv)` | Gives whoever has that tag in the level a conversation: talking to them starts it. Call it from `on(&"level_loaded", ...)` |
