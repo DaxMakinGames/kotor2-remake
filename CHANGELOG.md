@@ -3,6 +3,16 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.24 (2026-12-01)
+
+A quick update from 0.9.23: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods
+are kept.
+
+- **Gas in the Jekk'Jekk Tarr.** Gassing a room from the vent terminal fills it with a green cloud (it showed as
+  explosions), and the gas in Visquis's ambush fills his chamber (it couldn't be seen at all).
+- **Goto's Yacht.** The second companion you send to rescue you comes along: only the one you play as had appeared.
+  The rescue switches you back with both of them in your party.
+
 ## 0.9.23 (2026-11-30)
 
 Nar Shaddaa. Updating from 0.9.22 builds the game data again (Nar Shaddaa's levels, and new outfits, weapon models and
