@@ -1,7 +1,7 @@
 # Known issues
 
 Things I already know about in the demo, so you don't need to report them (but if you find out more, add it to the
-issue linked here, or open one). Last updated for **0.9.24** (early access).
+issue linked here, or open one). Last updated for **0.9.25** (early access).
 
 ## Installing
 
@@ -67,6 +67,11 @@ issue linked here, or open one). Last updated for **0.9.24** (early access).
 - **New in 0.9.21 and not much tried yet:** playing while Setup builds the rest, Repair, dropping a mod on Setup's
   window, and Before and after. If one of them does something odd, what you pressed and what Setup said is all I
   need. A door to a level Setup is still building stays shut until it's added.
+- **New in 0.9.25 and not much played yet:** respec, the build planner, staggering blows, Bounce light and the
+  Enhanced screen looks. If a respec or a plan gives you something the rules shouldn't allow, or a level looks wrong
+  with Bounce light on, what you did and where is all I need.
+- **Bounce light is demanding.** On older or integrated graphics it can cost a lot of frame rate; it's off unless you
+  turn it on.
 - **Hologram recordings' teeth** show as a bright patch while they talk.
 - **New in 0.9.20 and not much played yet:** the combat feats' animations and the defender's answers, the action
   queue, two lightsabers' paired duel moves, weapon sets, the new HUD and companions' grenades. If a fight looks or

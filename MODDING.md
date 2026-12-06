@@ -121,6 +121,8 @@ Or build one from nothing:
 | `load_before` | Mods this one must load before. **Find best order** on the Mods screen sorts by both |
 | `textures` | A folder of pictures that replace the game's textures **by name** (see Texture overhauls). Optional |
 | `models`, `sounds`, `conversations` | Folders of files that replace the game's models, sounds and conversations **by name** (see Replacing models, sounds and conversations). Optional |
+| `theme` | A Godot Theme (`.tres`) laid over the game's (`scenes/ui/kotor_ui.tres`): only what it sets changes. The menus' pieces are type variations named `Kit…` (KitCard, KitTile, KitPrimary, KitTab and so on), so a reskin can change one of them, a colour, or all of it. Optional |
+| `level_settings` | A folder of `KotorLevelDef` resources (`.tres`), each taking the place of one level's settings: its name, light, fog, sky colour, ambient colour and exposure. Optional |
 | `default_on` | `false` to start switched off when a player first finds the mod, so it changes nothing until they turn it on. Optional (on by default) |
 | `needs_restart` | `true` if turning the mod on or off only works after a restart (it changes something it can't undo when taken out). Optional |
 | `icon` | A square picture shown beside the mod's name (PNG, JPG or WebP; 256 × 256 is plenty). Optional |
@@ -163,6 +165,7 @@ What a mod has (`scripts/mods/kotor_mod.gd`):
 | A `KotorWeaponDef` or `KotorArmorDef` | A weapon (model, how it's held, damage) or armour (how it looks worn, defence) on one Inspector page; added the same way |
 | **Replaces Game Item** on, with a game item's resref | Changes that item of the game's everywhere, instead of adding a new one; a later mod wins |
 | `give_item(resref, count)` | Puts an item in the party's inventory |
+| `change_level(load(mod_path("levels_settings/301nar.tres")))` | A level's settings in place of the game's: a `KotorLevelDef` made in the Inspector (**New Resource → KotorLevelDef**), with its Module set |
 | `start_conversation(conv, owner)` | Starts a conversation: one of the mod's own (its `conversations` folder) or the game's |
 | `give_conversation(tag, conv)` | Gives whoever has that tag in the level a conversation: talking to them starts it. Call it from `on(&"level_loaded", ...)` |
 | `add_conversation_action(name, fn)` | Something the mod's conversations can do: a line with `$> Kotor.act("name", ...)` runs `fn(params: Array, owner)` |
@@ -479,7 +482,7 @@ above, and stops if a hook has no description), and test it in `tools/mod_test.g
 
 ## How the game is put together
 
-Everything runs through the `Kotor` autoload (`scripts/kotor/kotor.gd`). Its parts are child nodes, listed in
+Everything runs through the `Kotor` autoload (`scripts/kotor/kotor.gd`, built on `kotor_game_play.gd` and `kotor_game_state.gd`). Its parts are child nodes, listed in
 `Kotor.OWN_PARTS`.
 
 | Part | File | What it owns |
@@ -495,7 +498,7 @@ Everything runs through the `Kotor` autoload (`scripts/kotor/kotor.gd`). Its par
 | `Kotor.quick` | `kotor_quick_items.gd` | Medpacs, grenades, stims |
 | `KotorCombat` (static) | `kotor_combat.gd` | Attack rolls, damage, death |
 | `KotorEnemyAI` / `kotor_party_ai.gd` | | How enemies and companions fight |
-| Script engine | `kotor_script_engine.gd`, `kotor_game_engine.gd` | Runs the original game's compiled scripts. Each NWScript function is a `_fn_<Name>` method |
+| Script engine | `kotor_script_engine.gd`, `kotor_engine_world.gd`, `kotor_engine_rules.gd`, `kotor_game_engine.gd` | Runs the original game's compiled scripts. Each NWScript function is a `_fn_<Name>` method, in one of the three layers |
 
 What's already data, and can change without code:
 
@@ -503,7 +506,10 @@ What's already data, and can change without code:
 |---|---|
 | `data/tuning.tres` (`KotorTuning`) | Feel numbers: enemy sight, grenade timing, crafting prices |
 | `data/locks.tres` (`KotorLockRules`) | What locks say and how long picking takes |
-| `data/uv_rules.json` | Texture placement fixes for particular models, meshes or textures: turn a picture over, scale or move it |
+| `data/uv_fixes.tres` (`KotorUVFixes`) | Texture placement fixes for particular models, meshes or textures: turn a picture over, scale or move it |
+| `data/npc_skins.tres` (`KotorNPCSkins`) | Worn clothes for unarmoured townsfolk in the levels it names |
+| `data/levels/<level>.tres` (`KotorLevelDef`) | One level's settings: a name to show, how bright its light is drawn, its fog, sky colour, ambient colour and exposure. A mod's own for a level takes its place (mod.json `"level_settings"`: a folder of them, or `change_level(def)` in main.gd) |
+| `data/levels.json` | The list of levels: where a new game starts, their order, which Setup builds |
 | `import/kotor/rules.json` | The game's own rules from its tables: classes, skills, feats, powers, items, XP, crafting recipes, upgrades |
 | `import/kotor/<level>/*.json` | Each level's objects, triggers, waypoints, scripts, lights and walkmesh |
 | `import/kotor/dialogue/*.dialogue` | Conversations, with their conditions and scripts |

@@ -3,6 +3,36 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.25 (2026-12-05)
+
+A quick update from 0.9.24: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods
+are kept. Saves made in 0.9.25 don't load in older versions.
+
+- **Respec**, once a playthrough for you and each companion, from the character page. You rebuild your character from
+  their attributes (class and looks kept, back to level 1 with your experience, so the levels come back to choose);
+  a companion goes back to how they joined, keeping their gear. Feats and powers the story gave are kept.
+- **A build planner** (Plan build... on the character page): the levels ahead, up to 20 or beyond, with a feat,
+  powers and an attribute point to choose for each, checked against the rules as the plan goes on, and a prestige class
+  to aim for. Plans are kept in your saves.
+- **Heavier hits land.** A critical or heavy blow staggers its target with the original game's own animation, not just
+  a flinch.
+- **The inventory, restyled.** Each item's icon sits in a tile with how many you have on its corner; gear shows an
+  arrow up or down against what you're wearing, with the number that changes most; worn gear shows its wearer's face. A
+  long list switches to slimmer rows by itself.
+- **A double-bladed lightsaber** no longer keeps one blade lit while it's put away: both come out when you fight.
+- **Smoother play.** Levels you've been to before load faster, the next level starts loading as you walk up to its
+  door, and characters you can't see do less work. Effects are prepared when the game is built, so the first explosion
+  or Force power no longer stutters.
+- **Enhanced looks.** Truer colours and brightness (AgX), and the screen itself shows poison gas, Force Speed, being
+  stunned or afraid, and how far you've fallen to the dark side. **Bounce light**, a new switch in Options → Graphics, lights
+  rooms live from their lamps, sabers and explosions on top of the original's lighting (it asks more of your graphics
+  card).
+- **Options** has two switches back that had gone missing: Glow on things to loot, and Cinematic bars.
+- **Three rooms of Nar Shaddaa** that the original left unlit get their lighting baked in, when Setup builds the game
+  data fresh (a new install).
+- **For modders:** each level's light, fog and sky are settings a mod can change, and the menus' look is a theme a
+  mod can reskin. See MODDING.md.
+
 ## 0.9.24 (2026-12-01)
 
 A quick update from 0.9.23: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods
