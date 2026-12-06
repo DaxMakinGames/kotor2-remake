@@ -2,7 +2,7 @@
 
 > [!WARNING]
 > **Early access**
-> Peragus and the Harbinger, the Ebon Hawk and Telos are rebuilt, and things are **expected to be broken**: missing
+> Peragus and the Harbinger, the Ebon Hawk, Telos and Nar Shaddaa are rebuilt, and things are **expected to be broken**: missing
 > features, bugs, rough edges. The project is an **engine recreation** of KOTOR 2: the original game's levels,
 > scripts and rules running as they did, without modernizing its systems more than needed. Mod support follows the
 > same idea. Its API is locked for 1.0: new hooks can be added, but nothing a mod relies on is removed or changed.
@@ -10,8 +10,9 @@
 
 Mods for the KOTOR 2 remake can change how the game plays, not just how it looks. A mod can make fights harder or
 easier, add game modes like Ironman, add new items and outfits, change the original game's scripts, keep its own
-saved state, and add to the world: characters of its own, scenes, new levels and planets on the galaxy map. All of
-that works without touching the game's files.
+saved state, and add to the world: characters and companions of its own, scenes, new levels and planets on the
+galaxy map, new feats, Force powers and classes, lines in the game's conversations, HUD widgets and menu pages, and
+enemies that fight its own way. All of that works without touching the game's files.
 
 ## Where to start
 
@@ -41,6 +42,12 @@ that works without touching the game's files.
 | Replacing data | Ship files at the game's paths, such as `res://data/tuning.tres` | [Packing](getting-started/packing.md) |
 | Characters and scenes | Characters of your own, with a model, voice and conversation, and scenes with them | [Characters and scenes](guides/characters.md) |
 | New levels and planets | Levels of your own, planets on the galaxy map, doors that lead to them | [New levels and planets](guides/levels-and-planets.md) |
+| A few lines of a conversation | Change, add or hide single lines by their original ids; several mods at once | [Changing part of a conversation](guides/conversation-patches.md) |
+| New feats, Force powers and classes | Resources made in the Inspector, with effect pieces and bonuses instead of code | [New feats, powers and classes](guides/new-rules.md) |
+| Companions of your own | Full party members: party select, influence, gear, levels, battle cries | [Companions of your own](guides/companions.md) |
+| HUD widgets and menu pages | A Control on the HUD, or a page of your own in the game menu | [HUD widgets and menu pages](guides/interface.md) |
+| Enemy AI | A KotorAI class for a creature or template, and hooks on what enemies and companions choose | [Enemy AI](guides/enemy-ai.md) |
+| Mods that need others | `"requires"` in mod.json, with versions | [Working with other mods](guides/compatibility.md) |
 
 ## The examples
 
@@ -48,6 +55,13 @@ that works without touching the game's files.
 - **[Prequel Robes](examples/prequel-robes.md)**: nine new robes added beside the game's own.
 - **Starter Mod**: a template to copy and edit, in the `mods` folder beside the game (and the examples folder beside
   this wiki). It starts switched off. The two above are described here but aren't in the download.
+- **One for each thing 0.9.26 added**, in the download repository's `modding/examples`: Atton's Patter (conversation
+  patches), Force Lash (a new power, feat and class), Sela (a companion), Field Notes (a HUD widget and a menu page),
+  Self-Preserving Droids (enemy AI), Scavenger (needing Power Cells; loot, skill and item hooks) and Run Rules
+  (choices before a new game, also put in your `mods` folder by Setup).
+
+The editor's **KOTOR dock** starts a mod for you (New mod), looks it over (Check mod) and packs it (Pack mod); see
+[Packing and sharing](getting-started/packing.md).
 
 > [!NOTE]
 > **The rule every mod follows**

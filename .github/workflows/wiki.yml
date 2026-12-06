@@ -1,11 +1,11 @@
-# The modding wiki as a website: built from modding/site with MkDocs (Material) and published to GitHub Pages
-# whenever it changes. To turn it on once: Settings -> Pages -> Source: GitHub Actions.
-name: Modding wiki
+# The website (https://daxmakingames.github.io/kotor2-remake/): built from site/ with MkDocs (Material) and published
+# to GitHub Pages whenever it changes. Settings -> Pages -> Source: GitHub Actions.
+name: Website
 
 on:
   push:
     branches: [main]
-    paths: ["modding/site/**", ".github/workflows/wiki.yml"]
+    paths: ["site/**", ".github/workflows/wiki.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install mkdocs-material
-      - run: mkdocs build -f modding/site/mkdocs.yml -d "$GITHUB_WORKSPACE/_site"
+      - run: mkdocs build -f site/mkdocs.yml -d "$GITHUB_WORKSPACE/_site"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

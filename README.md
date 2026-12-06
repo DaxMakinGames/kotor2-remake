@@ -5,15 +5,15 @@
 A fan remake of *Star Wars: Knights of the Old Republic II – The Sith Lords* in a modern engine.<br>
 It runs the original game's own levels, conversations and scripts, built on your computer from **your own copy** of the game.
 
-**[Download](../../releases/latest)** · **[Install guide](../../wiki/Installing)** · **[Wiki](../../wiki)** ·
-**[FAQ](../../wiki/FAQ)** · **[Report a bug](../../wiki/Reporting-Bugs)**
+**[Download](../../releases/latest)** · **[Install guide](https://daxmakingames.github.io/kotor2-remake/Installing/)** · **[Website](https://daxmakingames.github.io/kotor2-remake/)** ·
+**[FAQ](https://daxmakingames.github.io/kotor2-remake/FAQ/)** · **[Report a bug](https://daxmakingames.github.io/kotor2-remake/Reporting-Bugs/)**
 
 </div>
 
 > [!WARNING]
 > **Early access.** Peragus and the Harbinger start to finish, the Ebon Hawk, Telos and Nar Shaddaa, on Mac, Windows
-> and Steam Deck. Things are expected to be broken. What's new: the [changelog](../../wiki/Changelog). What's next: the
-> [roadmap](../../wiki/Roadmap).
+> and Steam Deck. Things are expected to be broken. What's new: the [changelog](https://daxmakingames.github.io/kotor2-remake/Changelog/). What's next: the
+> [roadmap](https://daxmakingames.github.io/kotor2-remake/Roadmap/).
 
 > [!NOTE]
 > **Unofficial and free.** Not affiliated with or endorsed by Lucasfilm, Disney, Obsidian, Aspyr or EA. This download
@@ -26,7 +26,7 @@ by its own scripts in a modern engine, with a light touch of modernization aroun
 Classic setting that keeps the original's. **Setup** builds it on your computer from your copy of KOTOR 2.
 
 Everything it changes, from Enhanced effects to combat you can follow and mods of its own:
-**[What the remake changes](../../wiki/What-the-Remake-Changes)**.
+**[What the remake changes](https://daxmakingames.github.io/kotor2-remake/What-the-Remake-Changes/)**.
 
 <p align="center">
   <img width="100%" alt="A lightsaber lighting up the medical bay on Peragus" src="screenshots/lightsaber.jpg" />
@@ -97,17 +97,18 @@ Everything it changes, from Enhanced effects to combat you can follow and mods o
 
 <sub>Screenshots on a Mac, Effects set to Enhanced.</sub>
 
-## The wiki
+## The website
 
-Everything else is in the **[wiki](../../wiki)**:
+Everything else is on the **[website](https://daxmakingames.github.io/kotor2-remake/)**:
 
 | | |
 |---|---|
-| **Getting it** | [Installing](../../wiki/Installing) (what you need, and the downloads) · [Mac](../../wiki/Installing-on-a-Mac) · [Windows](../../wiki/Installing-on-Windows) · [Steam Deck and Linux](../../wiki/Installing-on-Steam-Deck-and-Linux) · [Updating](../../wiki/Updating) · [Using Setup](../../wiki/Using-Setup) |
-| **Playing** | [What the remake changes](../../wiki/What-the-Remake-Changes) · [FAQ](../../wiki/FAQ) · [Known issues](../../wiki/Known-Issues) · [Reporting bugs](../../wiki/Reporting-Bugs) · [Testing guide](../../wiki/Testing-Guide) |
-| **Mods** | [Using mods](../../wiki/Using-Mods) · [Community mods](../../wiki/Community-Mods) · [Classic KOTOR 2 mods and expansions](../../wiki/Classic-KOTOR-2-Mods) |
-| **Making mods** | [Modding](../../wiki/Modding) · [Your first mod](../../wiki/Your-First-Mod) · [Recipes](../../wiki/Modding-Recipes) · [Characters and scenes](../../wiki/Characters-and-Scenes) · [New levels and planets](../../wiki/New-Levels-and-Planets) · [Hook reference](../../wiki/Hook-Reference) |
-| **The project** | [Roadmap](../../wiki/Roadmap) · [Changelog](../../wiki/Changelog) · [Credits and legal](../../wiki/Credits-and-Legal) |
+| **Getting it** | [Installing](https://daxmakingames.github.io/kotor2-remake/Installing/) (what you need, and the downloads) · [Mac](https://daxmakingames.github.io/kotor2-remake/Installing-on-a-Mac/) · [Windows](https://daxmakingames.github.io/kotor2-remake/Installing-on-Windows/) · [Steam Deck and Linux](https://daxmakingames.github.io/kotor2-remake/Installing-on-Steam-Deck-and-Linux/) · [Updating](https://daxmakingames.github.io/kotor2-remake/Updating/) · [Using Setup](https://daxmakingames.github.io/kotor2-remake/Using-Setup/) |
+| **Playing** | [What the remake changes](https://daxmakingames.github.io/kotor2-remake/What-the-Remake-Changes/) · [FAQ](https://daxmakingames.github.io/kotor2-remake/FAQ/) · [Known issues](https://daxmakingames.github.io/kotor2-remake/Known-Issues/) · [Reporting bugs](https://daxmakingames.github.io/kotor2-remake/Reporting-Bugs/) · [Testing guide](https://daxmakingames.github.io/kotor2-remake/Testing-Guide/) |
+| **Mods** | [Using mods](https://daxmakingames.github.io/kotor2-remake/Using-Mods/) · [Community mods](https://daxmakingames.github.io/kotor2-remake/Community-Mods/) · [Classic KOTOR 2 mods and expansions](https://daxmakingames.github.io/kotor2-remake/Classic-KOTOR-2-Mods/) |
+| **Making mods** | [The modding wiki](https://daxmakingames.github.io/kotor2-remake/Modding-Wiki/): your first mod, recipes, every hook · [MODDING.md](MODDING.md) (the short version) |
+| **Making mods** | [Modding](https://daxmakingames.github.io/kotor2-remake/Modding/) · [Your first mod](https://daxmakingames.github.io/kotor2-remake/Your-First-Mod/) · [Recipes](https://daxmakingames.github.io/kotor2-remake/Modding-Recipes/) · [Characters and scenes](https://daxmakingames.github.io/kotor2-remake/Characters-and-Scenes/) · [New levels and planets](https://daxmakingames.github.io/kotor2-remake/New-Levels-and-Planets/) · [Hook reference](https://daxmakingames.github.io/kotor2-remake/Hook-Reference/) |
+| **The project** | [Roadmap](https://daxmakingames.github.io/kotor2-remake/Roadmap/) · [Changelog](https://daxmakingames.github.io/kotor2-remake/Changelog/) · [Credits and legal](https://daxmakingames.github.io/kotor2-remake/Credits-and-Legal/) |
 
 <sub>Made with the [Godot Engine](https://godotengine.org). KOTOR 2 is BioWare's and Obsidian Entertainment's; Star Wars
-is Lucasfilm's. The community mods it's built with, and their authors: [credits](../../wiki/Credits-and-Legal).</sub>
+is Lucasfilm's. The community mods it's built with, and their authors: [credits](https://daxmakingames.github.io/kotor2-remake/Credits-and-Legal/).</sub>

@@ -1,14 +1,14 @@
 # Modding guide
 
 > [!WARNING]
-> **This is early access.** Peragus, the Harbinger, the Ebon Hawk and Telos are rebuilt. Things
+> **This is early access.** Peragus, the Harbinger, the Ebon Hawk, Telos and Nar Shaddaa are rebuilt. Things
 > are expected to be broken: missing features, bugs, rough edges. I can't fix, port or implement everything. The goal
 > is an **engine recreation** of KOTOR 2: the original game's levels, scripts and rules running as they did, without
 > modernizing its systems more than needed. Mod support follows the same idea: it gives you hooks into the original
 > rules rather than a new game. The modding API is locked: what's there stays (see "The API's promise" below).
 
-The full guide, with a page for every hook, recipes and step-by-step tutorials, is the **modding wiki**: `modding/wiki/`
-in the download repository (`modding_wiki/docs/` in the game's project). This file is the short version. Good places to
+The full guide, with a page for every hook, recipes and step-by-step tutorials, is the **modding wiki**, online at
+https://daxmakingames.github.io/kotor2-remake/Modding-Wiki/ (also `modding/wiki/` in the download repository, and `modding_wiki/docs/` in the game's project). This file is the short version. Good places to
 start there: **Your first mod** (`getting-started/first-mod.md`), **Recipes** (`guides/recipes.md`) and **Bring a KOTOR
 mod over** (`guides/porting.md`).
 
@@ -459,12 +459,12 @@ original engine, not to rebuild it.
 
 | Limitation | What to do instead |
 |---|---|
-| **Only part of the game exists**: Peragus, the Harbinger, the Ebon Hawk and Telos | Mods that hook rules and items work everywhere the game goes later. New places come as a mod's own levels or a classic expansion |
+| **Only part of the game exists**: Peragus, the Harbinger, the Ebon Hawk, Telos and Nar Shaddaa | Mods that hook rules and items work everywhere the game goes later. New places come as a mod's own levels or a classic expansion |
 | **A game level's layout can't be changed**: its rooms and floor are the game's | Add a level of your own (`levels` folder) and send a door to it with `link_door` |
 | **A replaced model can't move walls or floors**: the walkable layout comes from the game's walkmesh | Change how a room looks, not its shape underfoot |
 | **Hooks exist for 80 decisions and events** (the tables below): combat details, skill checks, enemy and party AI, loot, stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
 | **A folder mod's `main.gd` is read as source**: no `class_name`, no `preload` of files beside it | `load(mod_path("..."))`, or pack it into a `.zip` |
-| **Mac only for now**; a Windows build comes later | |
+| **Windows, Linux and the Steam Deck are experimental**: mods work there as on a Mac, but are tested less | Tell me what breaks |
 | **A classic KOTOR 2 mod brings only its pictures and models** (see below) | Its scripts, conversations and tables would need porting: hooks, items and the mod's own conversations do most of it |
 
 ## Classic KOTOR 2 mods
