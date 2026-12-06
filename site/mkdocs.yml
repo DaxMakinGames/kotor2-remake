@@ -1,5 +1,5 @@
 site_name: KOTOR 2 Remake
-site_description: A fan remake of KOTOR II, built from your own copy of the game: installing, playing, mods and making them.
+site_description: "A fan remake of KOTOR II, built from your own copy of the game: installing, playing, mods and making them."
 site_url: https://daxmakingames.github.io/kotor2-remake/
 repo_url: https://github.com/DaxMakinGames/kotor2-remake
 docs_dir: docs
