@@ -1,8 +1,8 @@
 # Modding
 
-- **[The modding wiki](wiki/index.md)**: start with [Your first mod](wiki/getting-started/first-mod.md),
-  [Recipes](wiki/guides/recipes.md) and [Bring a KOTOR mod over](wiki/guides/porting.md). Every hook has a page in
-  [wiki/reference/hooks](wiki/reference/hooks/index.md).
+- **[The modding guide on the website](https://daxmakingames.github.io/kotor2-remake/Modding-Wiki/)**: start with [Your first mod](https://daxmakingames.github.io/kotor2-remake/Your-First-Mod/),
+  [Recipes](https://daxmakingames.github.io/kotor2-remake/Modding-Recipes/) and [Bring a KOTOR mod over](https://daxmakingames.github.io/kotor2-remake/Bring-a-KOTOR-Mod-Over/). Every hook has a page in
+  [the hook reference](https://daxmakingames.github.io/kotor2-remake/Hook-Reference/). (The same pages are in [wiki](wiki) here, to read offline.)
 - **[examples/starter](examples/starter)**: the Starter Mod, a template to copy and edit (a setting, a hook, events,
   saved state). Setup also puts it in the `mods` folder beside the game. It starts switched off.
 - **One example for each thing 0.9.26 added:** [attons_patter](examples/attons_patter) (changing lines of a
@@ -17,4 +17,4 @@
   - `kotor_texture_to_png.py <files or folder> --out <mod>/textures`: textures made for the original game, as `.png`
     files the right way up (needs Pillow).
 
-The short guide is [MODDING.md](../MODDING.md).
+The short guide is [Modding](https://daxmakingames.github.io/kotor2-remake/Modding/) on the website (MODDING.md here).

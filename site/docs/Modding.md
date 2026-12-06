@@ -265,8 +265,8 @@ texture, the one later in the load order wins (use `load_after`). Turn the mod o
 - Pictures are used as they look in an image viewer. Two props show theirs flipped, `plc_desk1` and `plc_comppnl_b`,
   so a replacement for those must be flipped the same way.
 - **Textures made for the original game** (`.tga`, and its own kind of `.dds`): `python3 modding/tools/kotor_texture_to_png.py
-  <files or folder> --out <mod>/textures` makes `.png` files the right way up, those two flipped. More in the wiki's
-  **Bring a KOTOR mod over**.
+  <files or folder> --out <mod>/textures` makes `.png` files the right way up, those two flipped. More in the website's
+  [Bring a KOTOR mod over](https://daxmakingames.github.io/kotor2-remake/Bring-a-KOTOR-Mod-Over/).
 - A texture's TXI settings (transparency, animation) come from the game's original.
 
 **Vanilla Planets HD and Vanilla Characters HD** are made into two such mods on the player's computer, from their own
@@ -302,7 +302,7 @@ case, no extension). Later mods in the load order win, and turning the mod off b
 
 ## Characters, scenes, levels and planets
 
-The full guides are in the modding wiki: Characters and scenes, and New levels and planets. In short:
+The full guides are on the website: [Characters and scenes](https://daxmakingames.github.io/kotor2-remake/Characters-and-Scenes/), and [New levels and planets](https://daxmakingames.github.io/kotor2-remake/New-Levels-and-Planets/). In short:
 
 ```gdscript
 extends KotorMod
@@ -474,8 +474,8 @@ over the game it builds from:
   would. A texture or model mod usually just works.
 - **Not used:** scripts, conversations, templates and tables (`.ncs`, `.dlg`, `.utc`, `.2da` and the like), and
   TSLPatcher installers (`tslpatchdata`). The remake runs the game's own story with TSLRCM's fixes; a mod's version of
-  one of those was never tested with it. To bring one over, rebuild it as a mod of this game: the wiki's
-  "Bring a KOTOR mod over" shows how.
+  one of those was never tested with it. To bring one over, rebuild it as a mod of this game: the website's
+  [Bring a KOTOR mod over](https://daxmakingames.github.io/kotor2-remake/Bring-a-KOTOR-Mod-Over/) shows how.
 
 What was used and what wasn't, for each one, is in the build's `classic_mods.json`.
 
@@ -511,7 +511,7 @@ release. If one ever has to happen, `KotorMods.API_VERSION` goes up and a mod ma
 ## Hook reference
 
 The list is `KotorMods.HOOKS`, so asking for a hook that doesn't exist, or using `on()` with a modifier, is refused
-with an error that says why. Each hook has a page in the wiki (`reference/hooks/`) with its types, what's in `ctx`,
+with an error that says why. Each hook has a page on the website ([the hook reference](https://daxmakingames.github.io/kotor2-remake/Hook-Reference/)) with its types, what's in `ctx`,
 and an example. The tables below are written from the same descriptions, so they match the game.
 
 - **Modifiers** run as a chain: every mod that hooked one gets the value in load order and returns it, changed or not.

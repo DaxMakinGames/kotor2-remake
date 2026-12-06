@@ -137,7 +137,7 @@ The Mac installer builds the game from your own copy of KOTOR 2, so nothing from
 - [x] A modding guide ([Modding]((Modding.md))
 
 **Later**
-- [ ] Put the modding wiki online
+- [x] Put the modding wiki online: the website, https://daxmakingames.github.io/kotor2-remake/, which also replaces the Wiki tab (0.9.27)
 - [x] Hooks for stores, influence, alignment, forms, the journal and minigames (0.9.8)
 - [x] Replacing models, sounds and conversations
 - [ ] A big community expansion built in by Setup and played through (0.9.22 was tried with a small test one)
