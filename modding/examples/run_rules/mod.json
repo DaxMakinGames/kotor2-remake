@@ -1,0 +1,11 @@
+{
+  "id": "run_rules",
+  "name": "Run Rules",
+  "version": "1.0.0",
+  "author": "KOTOR 2 remake",
+  "description": "Two choices before a new game: random loot (what containers and the fallen hold becomes something else of the same kind and about the same worth, the same every time you open it) and levelling speed (half, normal, one and a half or double experience).",
+  "api": 1,
+  "entry": "main.gd",
+  "tags": ["game mode", "loot"],
+  "default_on": false
+}

@@ -1,0 +1,4 @@
+[
+  {"op": "add_reply", "in": "e5", "text": "Know any good jokes?", "to": "attons_patter_e1", "check": "attons_patter_not_asked"},
+  {"op": "add_nodes", "file": "joke.dialogue"}
+]

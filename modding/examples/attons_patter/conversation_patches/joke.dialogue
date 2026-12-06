@@ -1,0 +1,4 @@
+~ attons_patter_e1
+$> Kotor.act("attons_patter_asked", 0, 0, 0, 0, 0, "")
+101atton: A Jedi, a Sith and a protocol droid walk into a cantina. The droid's the only one who gets served. Nobody else could make conversation.
+=> e5

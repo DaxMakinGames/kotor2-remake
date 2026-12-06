@@ -19,13 +19,21 @@ mod over** (`guides/porting.md`).
 4. [Packing and sharing](#packing-and-sharing)
 5. [Texture overhauls](#texture-overhauls)
 6. [Replacing models, sounds and conversations](#replacing-models-sounds-and-conversations)
-7. [Current limitations](#current-limitations)
-8. [Rules for mod authors](#rules-for-mod-authors)
-9. [Hook reference](#hook-reference)
-10. [How the game is put together](#how-the-game-is-put-together)
-11. [More examples: Starter Mod and five gameplay mods](#more-examples-starter-mod-and-five-gameplay-mods)
-12. [Example: Hardcore](#example-hardcore)
-13. [Status of mod support](#status-of-mod-support)
+7. [Changing part of a conversation](#changing-part-of-a-conversation)
+8. [New feats, Force powers and classes](#new-feats-force-powers-and-classes)
+9. [Companions of your own](#companions-of-your-own)
+10. [HUD widgets and menu pages](#hud-widgets-and-menu-pages)
+11. [Enemy AI](#enemy-ai)
+12. [Achievements, combos, caches and the rest of 0.9.26's gameplay](#achievements-combos-caches-and-the-rest-of-0926s-gameplay)
+13. [Mods that need other mods](#mods-that-need-other-mods)
+14. [Checking a mod, and for players: conflicts and safe mode](#checking-a-mod-and-for-players-conflicts-and-safe-mode)
+15. [Current limitations](#current-limitations)
+16. [Rules for mod authors](#rules-for-mod-authors)
+17. [Hook reference](#hook-reference)
+18. [How the game is put together](#how-the-game-is-put-together)
+19. [More examples: Starter Mod and five gameplay mods](#more-examples-starter-mod-and-five-gameplay-mods)
+20. [Example: Hardcore](#example-hardcore)
+21. [Status of mod support](#status-of-mod-support)
 
 ## What a mod can do
 
@@ -39,6 +47,11 @@ mod over** (`guides/porting.md`).
 | New models | A `models` folder of `.glb` files that replace rooms, props, bodies, heads and weapons by name | A reshaped prop or weapon |
 | New voices, sounds and music | A `sounds` folder: a voice line, effect or music track by its name | A recast voice, a new soundtrack |
 | New or rewritten conversations | A `conversations` folder of `.dialogue` files, by the conversation's name | A rewritten talk, or a new one a script starts |
+| A few lines of a conversation | A `conversation_patches` folder, or `patch_conversation()`: lines found by their original ids, several mods at once | Atton's Patter |
+| New feats, Force powers and classes | Resources in `rule_overrides` (`KotorFeatDef`, `KotorPowerDef`, `KotorClassDef`), built from effect pieces with no code | Force Lash |
+| Companions of your own | `add_companion` and `recruit_companion`: a full party member | Sela |
+| HUD widgets and menu pages | `add_hud_widget` and `add_menu_tab` | Field Notes |
+| Enemy AI | A `KotorAI` of the mod's (`set_ai`, `set_template_ai`) and the AI hooks | Self-Preserving Droids |
 | Characters of your own | `add_character` and `spawn_character`: a name, a model of the mod's or the game's, a voice, a conversation | Starlight Club's singer |
 | Scenes | `begin_scene`, `show`, `say`, `play_animation`, `walk_to`, `fade`, `end_scene` | A song and a dance on a stage |
 | New levels and planets | A `levels` folder in the game's level format (`modding/tools/new_mod_level.py` starts one), `add_planet`, `link_door`, `travel` | Starlight Club |
@@ -123,10 +136,16 @@ Or build one from nothing:
 | `models`, `sounds`, `conversations` | Folders of files that replace the game's models, sounds and conversations **by name** (see Replacing models, sounds and conversations). Optional |
 | `theme` | A Godot Theme (`.tres`) laid over the game's (`scenes/ui/kotor_ui.tres`): only what it sets changes. The menus' pieces are type variations named `Kit…` (KitCard, KitTile, KitPrimary, KitTab and so on), so a reskin can change one of them, a colour, or all of it. Optional |
 | `level_settings` | A folder of `KotorLevelDef` resources (`.tres`), each taking the place of one level's settings: its name, light, fog, sky colour, ambient colour and exposure. Optional |
+| `rule_overrides` | A folder of rule changes (`KotorFeatDef`, `KotorPowerDef`, `KotorClassDef`, `KotorCreatureDef`, `.tres`, any depth): each changes one feat, Force power, class or creature template, only in the fields it sets. Optional |
 | `default_on` | `false` to start switched off when a player first finds the mod, so it changes nothing until they turn it on. Optional (on by default) |
 | `needs_restart` | `true` if turning the mod on or off only works after a restart (it changes something it can't undo when taken out). Optional |
 | `icon` | A square picture shown beside the mod's name (PNG, JPG or WebP; 256 × 256 is plenty). Optional |
 | `pictures` | Screenshots for the mod's page, which players scroll through: `["pictures/1.png", "pictures/2.png"]`. Optional |
+| `requires` | Mods this one needs, with a lowest version if it matters: `["power_cells", "starlight_club >= 1.2"]`. Turning this one on turns them on; it loads after them; it won't load without them. Optional |
+| `conversation_patches` | A folder of changes to single lines of the game's conversations (see Changing part of a conversation). Optional |
+| `links` | Web pages shown as buttons on the mod's page: `{"Nexus page": "https://..."}`. Optional |
+| `changelog` | What changed in each version, shown as What's new: a file in the mod (`"CHANGELOG.md"`) or `{"1.1.0": "..."}`. Optional |
+| `tags` | Words for the Mods screen's filter, beside the kinds it works out itself: `["combat", "loot"]`. Optional |
 
 ### main.gd: what the mod does
 
@@ -159,6 +178,8 @@ What a mod has (`scripts/mods/kotor_mod.gd`):
 | `add_new_game_choice(key, label, choices, default_index, text)` | A choice made once for a new game, kept with its saves |
 | `choice(key)` | That game's choice |
 | `save_data()` | A Dictionary that's saved and loaded with the game. Keep the mod's state here |
+| `save_version(n)` | The version of what `save_data()` holds (1 until set). Raise it when its shape changes |
+| `upgrade_save(from, fn)` | How to bring saved data from version `from` to the next: `fn(data)` changes it in place. A save several versions behind goes through each step as it loads |
 | `add_item(resref, data)` | A new item beside the game's own, never replacing one. Outfits name a body and their own textures (see the wiki's Adding items and Outfits) |
 | `add_item(load(mod_path("items/x.tres")))` | The same, from an item made in Godot's Inspector: **New Resource → KotorItemDef**, saved in the mod's folder |
 | `add_items_in(folder)` | Every `KotorItemDef` (`.tres`) in a folder of the mod |
@@ -166,6 +187,7 @@ What a mod has (`scripts/mods/kotor_mod.gd`):
 | **Replaces Game Item** on, with a game item's resref | Changes that item of the game's everywhere, instead of adding a new one; a later mod wins |
 | `give_item(resref, count)` | Puts an item in the party's inventory |
 | `change_level(load(mod_path("levels_settings/301nar.tres")))` | A level's settings in place of the game's: a `KotorLevelDef` made in the Inspector (**New Resource → KotorLevelDef**), with its Module set |
+| `replace_rule(load(mod_path("rules/tough_vrook.tres")))` | Change one feat, Force power, class or creature template: a `KotorFeatDef`, `KotorPowerDef`, `KotorClassDef` or `KotorCreatureDef` made in the Inspector, with its id (the feat's or power's number, the class's number, the template's name) and only the fields to change. Fields left as a new resource has them keep the game's value; `replace_all` makes it a whole new entry |
 | `start_conversation(conv, owner)` | Starts a conversation: one of the mod's own (its `conversations` folder) or the game's |
 | `give_conversation(tag, conv)` | Gives whoever has that tag in the level a conversation: talking to them starts it. Call it from `on(&"level_loaded", ...)` |
 | `add_conversation_action(name, fn)` | Something the mod's conversations can do: a line with `$> Kotor.act("name", ...)` runs `fn(params: Array, owner)` |
@@ -316,6 +338,120 @@ func dance(vex: Node3D) -> void:          # a scene: await it through
 
 `modding/examples/starlight_club` has all of it: a club on its own planet, and a singer who dances when you ask.
 
+## Changing part of a conversation
+
+Replacing a whole conversation (`conversations`) means two mods can't both touch it. A **patch** changes single lines,
+found by their ids from the original game, and every mod's patches are laid on in load order. The ids are in the
+game's `import/kotor/dialogue/<conv>.dialogue`, after `~ `: `e3` is the original's entry 3 (someone speaking), `r12`
+its reply 12 (an answer you can pick). A `conversation_patches` folder holds one file per conversation, named after
+it (`101atton.json`):
+
+```json
+[
+  {"op": "add_reply", "in": "e5", "text": "Know any good jokes?", "to": "attons_patter_e1", "check": "attons_patter_not_asked"},
+  {"op": "add_nodes", "file": "joke.dialogue"}
+]
+```
+
+| Change | What it does |
+|---|---|
+| `set_text` `node`, `text` | New words for an entry, said by the same speaker |
+| `hide_reply` `reply` (`in`) | Takes away the answers that lead to a reply: everywhere, or only in one entry |
+| `add_reply` `in`, `text`, `to` (`check`, `at`) | A new answer, going to a line of the game's or one you added; offered only when `check` passes (`!check` for not) |
+| `add_check` `reply`, `check` (`in`) | The answers leading to a reply are offered only when `check` passes too |
+| `add_action` `node`, `action` | Runs an action (yours, `add_conversation_action`, or a game script) when the entry is reached |
+| `go_to` `node`, `to` | An entry with no answers goes on somewhere else |
+| `add_nodes` `text` or `file` | New lines in the conversation's own format; start their names with your mod's id |
+
+`patch_conversation(conv, fn)` in `main.gd` does the same in code: `fn` gets a `KotorConversationPatch` with a method
+for each change. A change that can't find its line is skipped and logged, and the mod checker reports it before you
+share the mod. `modding/examples/attons_patter` is a working one.
+
+## New feats, Force powers and classes
+
+The Resources that change the game's rules (`rule_overrides`, `data/rules/README.md`) also make new ones: set `id`
+to a number the game doesn't use (9000 and up). Give them an `icon` by texture name and put the picture in the mod's
+`textures` folder.
+
+- **A power** (`KotorPowerDef`): its `effects` are a list of `KotorEffectPiece`s, done in order when it's cast: damage
+  (with dice, a per-level part, a save that stops or halves it, a damage type), healing, Force healing, stun,
+  paralysis, knockdown, slow, speed, poison, regeneration, a shield, or a bonus to attack, defense, damage or saves for
+  some seconds, on the target, the caster, enemies near the target, allies near the caster, or the party. `levels`
+  says which classes can pick it at which level. For anything else, `on_power(id, fn)` in `main.gd`.
+- **A feat** (`KotorFeatDef`): `bonuses` while a character has it: `{"attack": 1, "defense": 2, "saves": 1,
+  "awareness": 2, "force_cost": -10}` (a skill by name; force_cost in percent). `classes` says who can pick it or is
+  given it, as feat.2da: `{"jgd": [0, -1, 0]}` is "Guardians can pick it".
+- **A class** (`KotorClassDef`): `like` a class of the game's (3 Guardian, 4 Consular, 5 Sentinel...) gives it that
+  class's feats, powers, class skills and any number you didn't set; it needs its own `feat_column` and `power_column`.
+  `starting` offers it at character creation, with `short`, `color`, `abilities` and `icon`.
+  `add_prestige_class(who, id)` gives one as a prestige class, as the story does.
+
+`modding/examples/force_lash` has one of each, with no code for what they do.
+
+## Companions of your own
+
+```gdscript
+func _mod_ready() -> void:
+	add_companion("sela", {"name": "Sela", "appearance": 137, "class": 3, "level": 3,
+			"abilities": [14, 16, 12, 10, 12, 12], "gear": {"armor": "a_light_x02"},
+			"portrait": "po_sela", "influence": 55, "barks": "p_mira", "conversation": "sela_talk"})
+	on(&"game_started", func(_new: bool) -> void: recruit_companion("sela", false))
+```
+
+A companion is a full party member: picked at party select, with influence (from 50, or where you start it), a sheet
+that levels and equips, Force powers, battle cries (another companion's set, or `{"battle": ["sela_cry1"], ...}` from
+your sounds), their own conversation (its opening's conditions mark it new on the HUD), and their place in the save.
+`recruit_companion(key, true)` brings them along at once if there's room. Their party slot (from 100 up) is the same
+every time, for `influence_change` and scripts. `modding/examples/sela_companion`.
+
+## HUD widgets and menu pages
+
+`add_hud_widget(key, scene, corner)` puts a Control of the mod's on the HUD: `"top_left"`, `"top_center"`,
+`"top_right"`, `"bottom_left"` or `"bottom_right"`. It hides with the HUD in conversations and scenes, and is made
+again with each level's HUD. `add_menu_tab(title, scene)` adds a page to the game menu, its tab after Map, with Q and E
+(or the bumpers) turning to it like the others; a Control with `page_opened()` hears each opening. `scene` is a
+PackedScene, a scene's path in the mod, or a function returning a Control. `modding/examples/field_notes`.
+
+## Enemy AI
+
+A `KotorAI` is a mod's own way to fight: override `pick_target`, `think` (queue an action with `attack`, `move_to`,
+`flee`, `cast`, `wait` and return true) or `pick_power`; anything not overridden stays the game's. Give it to one
+creature with `set_ai(creature, ai)`, or to every one made from a template with `set_template_ai(resref, ai)`. Without
+a class of your own, the hooks `enemy_target`, `target_score`, `enemy_action` and `enemy_power` change the game's
+choices, and `companion_target`, `companion_action` and `companion_power` the party's. `modding/examples/self_preserving_droids`.
+
+## Achievements, combos, caches and the rest of 0.9.26's gameplay
+
+The game's own new systems are hookable like the rest: `add_achievement(key, name, text, goal, hidden)` and
+`achievement_progress(key, by)` put a mod's achievements on the Records page beside the game's; `combo` and
+`combo_damage` for party combos; `cache_found` and `cache_loot` for hidden caches; `use_minigame` to turn the lock and terminal minigames on or off for a check; `power_cast`,
+`bestiary_updated` and `achievement_earned` to hear what happened. Difficulty, random loot and levelling speed are the
+game's own modifiers on `attack_bonus`, `regen_rate`, `enemy_think`, `target_score`, `xp_award` and `container_loot`,
+first in each chain, so a mod's hook sees their numbers.
+
+## Mods that need other mods
+
+`"requires": ["power_cells >= 1.0"]` in mod.json: turning the mod on turns on what it needs, turning that off turns
+off what needs it, it loads after them, and without them it doesn't load and the Mods screen says why ("needs Power
+Cells 1.0 or later (0.9 is installed)"). `modding/examples/scavenger` needs Power Cells.
+
+## Checking a mod, and for players: conflicts and safe mode
+
+**The KOTOR dock** (in the editor): **New mod…** writes a mod.json, a `main.gd` with a working example of each kind you
+pick, and the folders they read; **Check mod** looks it over (mod.json fields and typos, the files it names, hook
+names and kinds in `main.gd`, conversation patches against the game's conversations, rule Resources); **Pack mod**
+checks it and makes the `.zip` in `build/mods/`. The same checker runs on the Mods screen, so players see a broken
+mod's problems in plain words.
+
+**For players:**
+- **File conflicts** on the Mods screen lists every texture, model, sound and conversation two mods that are on both
+  replace, and who wins now (the later in load order). Pick another mod for a file and that pick stays, and is saved
+  with a collection.
+- **Mod pages** show the mod's kinds and tags (and the filter can show one kind), its links, what it needs, and What's
+  new from its changelog.
+- **Safe mode**: if the game closed unexpectedly with mods on, the next start keeps them off and says which mod was
+  loading; **Load my mods** or **Keep them off** (the Mods screen can load them later).
+
 ## Current limitations
 
 What a mod **can't** do yet. Most of these are planned; some may never be, since the aim is to recreate the
@@ -326,7 +462,7 @@ original engine, not to rebuild it.
 | **Only part of the game exists**: Peragus, the Harbinger, the Ebon Hawk and Telos | Mods that hook rules and items work everywhere the game goes later. New places come as a mod's own levels or a classic expansion |
 | **A game level's layout can't be changed**: its rooms and floor are the game's | Add a level of your own (`levels` folder) and send a door to it with `link_door` |
 | **A replaced model can't move walls or floors**: the walkable layout comes from the game's walkmesh | Change how a room looks, not its shape underfoot |
-| **Hooks exist for 50 decisions and events** (the tables below), stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
+| **Hooks exist for 80 decisions and events** (the tables below): combat details, skill checks, enemy and party AI, loot, stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
 | **A folder mod's `main.gd` is read as source**: no `class_name`, no `preload` of files beside it | `load(mod_path("..."))`, or pack it into a `.zip` |
 | **Mac only for now**; a Windows build comes later | |
 | **A classic KOTOR 2 mod brings only its pictures and models** (see below) | Its scripts, conversations and tables would need porting: hooks, items and the mod's own conversations do most of it |
@@ -472,6 +608,61 @@ and an example. The tables below are written from the same descriptions, so they
 | `form_bonus` | modifier | `float`, ctx `{who, what}` | One of a form's numbers, as it applies right now: a lightsaber form (Shii-Cho to Juyo) or a Force form (Force Channel to Force Mastery). |
 | `form_changed` | event | `key: String, kind: String, power: int` | Someone took up a form, or let one go. |
 
+### Combat details
+
+| Hook | Kind | Value or arguments | What it's for |
+|---|---|---|---|
+| `critical_range` | modifier | `Array`, ctx `{attacker, target}` | A weapon's critical numbers for one attack: how wide its threat range is and what a critical multiplies damage by. |
+| `critical_hit` | event | `attacker: Node3D, victim: Node3D, multiplier: int` | A blow was a confirmed critical. |
+| `saving_throw` | modifier | `int`, ctx `{who, which}` | Someone's Fortitude, Reflex or Will save bonus, whenever a save is rolled. |
+| `effect_seconds` | modifier | `float`, ctx `{who, kind, amount}` | How long a timed effect lasts: a stun, a poison, a Force power's buff, a slow. |
+| `effect_applied` | event | `who: Node3D, kind: String, seconds: float` | An effect landed on someone. |
+| `grenade_effect` | modifier | `Dictionary`, ctx `{resref}` | What a grenade does when it goes off, read from its item. |
+| `mine_set` | event | `mine: Area3D, type: int` | The player set a mine from a kit. |
+
+### Skills and checks
+
+| Hook | Kind | Value or arguments | What it's for |
+|---|---|---|---|
+| `skill_check` | modifier | `int`, ctx `{who, skill, dc, what}` | A skill check outside combat: picking a lock, setting, disarming or recovering a mine, an enemy noticing someone in stealth. |
+| `skill_checked` | event | `who: Node, skill: String, total: int, dc: int, passed: bool` | A skill check outside combat was made. |
+| `dialogue_check` | modifier | `bool`, ctx `{conv, script, params, owner}` | Whether a conversation's line or reply is offered: the answer of the script that guards it. |
+| `use_minigame` | modifier | `bool`, ctx `{kind, dc}` | Whether a lock, terminal or repair is played as a minigame rather than the dice. |
+
+### Enemy AI
+
+| Hook | Kind | Value or arguments | What it's for |
+|---|---|---|---|
+| `enemy_target` | modifier | `Node3D`, ctx `{enemy, choices}` | Who an enemy fights, chosen each time it's ready to act. |
+| `target_score` | modifier | `float`, ctx `{enemy, target}` | How much an enemy wants a target: lower is likelier (distance, less a grace for its current target and the wounded, plus a little for crowding). |
+| `enemy_action` | modifier | `String`, ctx `{enemy, target}` | What an enemy does this turn, once it has a target and isn't busy. |
+| `enemy_power` | modifier | `int`, ctx `{enemy, target, powers}` | The Force power an enemy uses on its target. |
+
+### Party and loot
+
+| Hook | Kind | Value or arguments | What it's for |
+|---|---|---|---|
+| `companion_target` | modifier | `Node3D`, ctx `{member, leader}` | Who a companion fights. |
+| `companion_action` | modifier | `String`, ctx `{member, target}` | What a companion does this turn. |
+| `companion_power` | modifier | `int`, ctx `{member, target, powers}` | The Force power a companion uses. |
+| `can_join_party` | modifier | `bool`, ctx `{npc, template}` | Whether a companion can be picked at party select. |
+| `party_changed` | event | `members: Array` | Someone joined or left the party. |
+| `container_loot` | modifier | `Array`, ctx `{container, key}` | What's left in a container when it's opened: a crate, a footlocker, a body. |
+| `upgrade_fitted` | event | `item: String, upgrade: String, made: String` | An upgrade was fitted to an item at a workbench, or taken out. |
+| `item_text` | modifier | `String`, ctx `{resref}` | An item's description where the inventory, the character's equipment and the workbench show it. |
+| `combo` | event | `id: String, first: Node3D, second: Node3D, target: Node3D` | A party combo landed: two of the party acted on one enemy within a round, in a fitting pair. |
+| `combo_damage` | modifier | `int`, ctx `{id, first, second, target}` | A party combo's extra damage. |
+| `cache_found` | event | `module: String, index: int` | A hidden cache was opened. |
+| `cache_loot` | modifier | `Array`, ctx `{module, index}` | What a hidden cache holds. |
+
+### Progress and records
+
+| Hook | Kind | Value or arguments | What it's for |
+|---|---|---|---|
+| `power_cast` | event | `caster: Node3D, power: int, target: Node3D` | A Force power was used. |
+| `bestiary_updated` | event | `kind: String, count: int` | An enemy was beaten and counted in the bestiary. |
+| `achievement_earned` | event | `id: String, name: String` | An achievement was earned (kept across games on this computer). |
+
 <!-- hooks: end -->
 
 **Adding a hook** (for the game's own code, not a mod): put it in `KotorMods.HOOKS`, call `Kotor.mods.modify(...)` or
@@ -509,6 +700,7 @@ What's already data, and can change without code:
 | `data/uv_fixes.tres` (`KotorUVFixes`) | Texture placement fixes for particular models, meshes or textures: turn a picture over, scale or move it |
 | `data/npc_skins.tres` (`KotorNPCSkins`) | Worn clothes for unarmoured townsfolk in the levels it names |
 | `data/levels/<level>.tres` (`KotorLevelDef`) | One level's settings: a name to show, how bright its light is drawn, its fog, sky colour, ambient colour and exposure. A mod's own for a level takes its place (mod.json `"level_settings"`: a folder of them, or `change_level(def)` in main.gd) |
+| `data/rules/**.tres` (`KotorFeatDef`, `KotorPowerDef`, `KotorClassDef`, `KotorCreatureDef`) | Changes to the game's feats, Force powers, classes and creature templates, laid over the rules Setup builds when they're read; only the fields set change. A mod's own come after (mod.json `"rule_overrides"`, or `replace_rule(def)`) |
 | `data/levels.json` | The list of levels: where a new game starts, their order, which Setup builds |
 | `import/kotor/rules.json` | The game's own rules from its tables: classes, skills, feats, powers, items, XP, crafting recipes, upgrades |
 | `import/kotor/<level>/*.json` | Each level's objects, triggers, waypoints, scripts, lights and walkmesh |
@@ -599,3 +791,7 @@ The test mod for mod support, in the game's project (`modding/examples/hardcore`
   `hardcore.zip` in `build/mods/`, run the app and look for `EXPORT CHECK: PASS`, then put both settings back
 - [x] Hooks for stores and prices, influence, alignment and the dark side's marks, forms, the journal and minigames
 - [x] The API locked for 1.0: `modding_wiki/api_lock.py` checks every release against `modding_wiki/data/api_lock.json`
+- [x] 0.9.26: conversation patches, new feats, powers and classes from Resources, companions, HUD widgets and menu
+  pages, enemy AI (`KotorAI`), 22 more hooks, `requires`, file conflicts picked per file, mod pages with links and
+  changelogs, safe mode, and the dock's New mod, Check mod and Pack mod; six examples in `modding/examples/`, tested by
+  `tools/modding_overhaul_test.gd`

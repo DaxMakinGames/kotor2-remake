@@ -1,7 +1,7 @@
 # Known issues
 
 Things I already know about in the demo, so you don't need to report them (but if you find out more, add it to the
-issue linked here, or open one). Last updated for **0.9.25** (early access).
+issue linked here, or open one). Last updated for **0.9.26** (early access).
 
 ## Installing
 
@@ -67,6 +67,11 @@ issue linked here, or open one). Last updated for **0.9.25** (early access).
 - **New in 0.9.21 and not much tried yet:** playing while Setup builds the rest, Repair, dropping a mod on Setup's
   window, and Before and after. If one of them does something odd, what you pressed and what Setup said is all I
   need. A door to a level Setup is still building stays shut until it's added.
+- **New in 0.9.26 and not much played yet:** difficulty's new numbers, party combos, hidden caches, the skill
+  minigames, achievements and the bestiary; and for mods, safe mode, file conflicts and everything new for modders.
+  If a combo, cache or minigame does something odd, or an achievement doesn't come when it should, what you did and
+  where is all I need.
+- **Hidden caches** are placed from each area's floor: now and then one may sit somewhere awkward to reach.
 - **New in 0.9.25 and not much played yet:** respec, the build planner, staggering blows, Bounce light and the
   Enhanced screen looks. If a respec or a plan gives you something the rules shouldn't allow, or a level looks wrong
   with Bounce light on, what you did and where is all I need.

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="KotorClassDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/rules/kotor_class_def.gd" id="1_class"]
+
+[resource]
+script = ExtResource("1_class")
+id = "9003"
+name = "Echani Adept"
+text = "A Jedi trained in the Echani way: built on the Sentinel, with Steady Hand from the first level and Static Lash as a first power."
+skill_points = 3
+like = 5
+feat_column = "eca"
+power_column = "EchaniAdept"
+starting = true
+short = "Echani ways"
+color = Color(0.95, 0.55, 0.85, 1)
+abilities = Array[int]([14, 16, 12, 12, 12, 10])
+icon = "fl_echani"

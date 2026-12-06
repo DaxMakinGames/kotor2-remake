@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="KotorFeatDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/rules/kotor_feat_def.gd" id="1_feat"]
+
+[resource]
+script = ExtResource("1_feat")
+id = "9002"
+name = "Steady Hand"
+text = "Prerequisites:\nNone\n\n+1 to attack and +2 to Awareness: a calm eye misses less, in a fight and out of one."
+icon = "fl_steady_hand"
+classes = {"jgd": [0, -1, 0], "jcn": [0, -1, 0], "jsn": [0, -1, 0], "eca": [0, 1, 0]}
+bonuses = {"attack": 1, "awareness": 2}

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="KotorPowerDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/rules/kotor_power_def.gd" id="1_power"]
+[ext_resource type="Script" path="res://scripts/rules/kotor_effect_piece.gd" id="2_piece"]
+
+[sub_resource type="Resource" id="Resource_hit"]
+script = ExtResource("2_piece")
+kind = "damage"
+amount = 2
+dice = "2d6"
+per_level = 1.0
+save = "reflex"
+dc = 10
+half_on_save = true
+damage_type = "electrical"
+
+[sub_resource type="Resource" id="Resource_slow"]
+script = ExtResource("2_piece")
+kind = "slow"
+amount = 30
+seconds = 6.0
+save = "will"
+dc = 10
+
+[resource]
+script = ExtResource("1_power")
+id = "9001"
+name = "Static Lash"
+text = "Universal Power\n\nA whip of crackling Force energy: 2d6 + 2 electrical damage, plus 1 for each of your levels (a Reflex save halves it), and the target is slowed for 6 seconds unless it makes a Will save."
+cost = 15
+icon = "fl_static_lash"
+levels = {"JediConsular": 1, "JediGuardian": 2, "JediSentinel": 2, "EchaniAdept": 1}
+target_range = "M"
+hostile = true
+cast_clip = "throw"
+cast_seconds = 1.0
+effects = Array[Resource("res://scripts/rules/kotor_effect_piece.gd")]([SubResource("Resource_hit"), SubResource("Resource_slow")])

@@ -80,3 +80,11 @@ Prefer adding to replacing: a replaced file can only come from one mod, while ad
 
 Keep pictures as `.webp` (lossy, quality about 90) or `.png`. A 2048 × 3072 robe texture is about 1 MB as WebP and
 24 MB as TGA. The game reads WebP, PNG, JPG and TGA.
+
+## New mod, Check mod and Pack mod in the editor
+
+**The KOTOR dock** (in the editor): **New mod…** writes a mod.json, a `main.gd` with a working example of each kind you
+pick, and the folders they read; **Check mod** looks it over (mod.json fields and typos, the files it names, hook
+names and kinds in `main.gd`, conversation patches against the game's conversations, rule Resources); **Pack mod**
+checks it and makes the `.zip` in `build/mods/`. The same checker runs on the Mods screen, so players see a broken
+mod's problems in plain words.

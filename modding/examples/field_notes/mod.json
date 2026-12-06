@@ -1,0 +1,13 @@
+{
+  "id": "field_notes",
+  "name": "Field Notes",
+  "version": "1.0.0",
+  "author": "KOTOR 2 remake",
+  "description": "A tally of foes beaten on the HUD, and a Field Notes page in the game menu: what you've beaten on each level, and your best fight. An example of a HUD widget and a menu page.",
+  "icon": "icon.png",
+  "api": 1,
+  "entry": "main.gd",
+  "tags": ["example", "interface"],
+  "links": {"Modding guide": "https://github.com/DaxMakinGames/kotor2-remake/blob/main/MODDING.md"},
+  "default_on": false
+}

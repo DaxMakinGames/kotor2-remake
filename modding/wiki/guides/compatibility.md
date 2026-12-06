@@ -33,3 +33,19 @@ which one wins (the later one).
 - **Never write the story's globals.** Use `save_data()`.
 - **Keep busy hooks cheap.**
 - **Never bulk-load audio.** Load a sound when it's needed.
+
+## Mods that need other mods
+
+`"requires": ["power_cells >= 1.0"]` in mod.json: turning the mod on turns on what it needs, turning that off turns
+off what needs it, it loads after them, and without them it doesn't load and the Mods screen says why ("needs Power
+Cells 1.0 or later (0.9 is installed)"). `modding/examples/scavenger` needs Power Cells.
+
+## For players: file conflicts, mod pages and safe mode
+
+- **File conflicts** on the Mods screen lists every texture, model, sound and conversation two mods that are on both
+  replace, and who wins now (the later in load order). Pick another mod for a file and that pick stays, and is saved
+  with a collection.
+- **Mod pages** show the mod's kinds and tags (and the filter can show one kind), its links, what it needs, and What's
+  new from its changelog.
+- **Safe mode**: if the game closed unexpectedly with mods on, the next start keeps them off and says which mod was
+  loading; **Load my mods** or **Keep them off** (the Mods screen can load them later).

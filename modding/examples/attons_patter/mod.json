@@ -1,0 +1,12 @@
+{
+  "id": "attons_patter",
+  "name": "Atton's Patter",
+  "version": "1.0.0",
+  "author": "KOTOR 2 remake",
+  "description": "Ask Atton for a joke in his cell on Peragus. An example of conversation patches: one new answer and one new line laid into his conversation, which other mods can change too.",
+  "api": 1,
+  "entry": "main.gd",
+  "conversation_patches": "conversation_patches",
+  "tags": ["example"],
+  "default_on": false
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sela_companion",
+  "name": "Sela, Echani Wanderer",
+  "version": "1.0.0",
+  "author": "KOTOR 2 remake",
+  "description": "Sela joins you: a companion of the mod's own, with her own portrait, sheet, influence and battle cries, picked at party select like the others. An example of add_companion.",
+  "api": 1,
+  "entry": "main.gd",
+  "textures": "textures",
+  "tags": ["example", "companions"],
+  "default_on": false
+}

@@ -1,0 +1,13 @@
+{
+  "id": "scavenger",
+  "name": "Scavenger",
+  "version": "1.1.0",
+  "author": "KOTOR 2 remake",
+  "description": "Footlockers and crates hold a spare power cell now and then, a practised hand gets +2 on locks and mines, and blasters' descriptions say how many cells they eat. Needs Power Cells. An example of requires and the loot, skill and item hooks.",
+  "api": 1,
+  "entry": "main.gd",
+  "requires": ["power_cells >= 1.0"],
+  "tags": ["example", "loot"],
+  "changelog": {"1.0.0": "Spare cells in containers.", "1.1.0": "+2 on locks and mines; cells in blaster descriptions."},
+  "default_on": false
+}

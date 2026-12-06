@@ -1,0 +1,14 @@
+{
+  "id": "force_lash",
+  "name": "Force Lash",
+  "version": "1.0.0",
+  "author": "KOTOR 2 remake",
+  "description": "A new Force power (Static Lash), a new feat (Steady Hand) and a new class to start as (Echani Adept), all made in the Inspector with no code for what they do. An example of new rules.",
+  "api": 1,
+  "entry": "main.gd",
+  "rule_overrides": "rule_overrides",
+  "textures": "textures",
+  "tags": ["example"],
+  "changelog": {"1.0.0": "Static Lash, Steady Hand and the Echani Adept."},
+  "default_on": false
+}

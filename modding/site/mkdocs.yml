@@ -39,7 +39,12 @@ nav:
       - Saving your mod's state: guides/saving.md
       - Adding items: guides/items.md
       - Conversations, quests and stores: guides/conversations.md
+      - Changing part of a conversation: guides/conversation-patches.md
       - Characters and scenes: guides/characters.md
+      - Companions of your own: guides/companions.md
+      - New feats, powers and classes: guides/new-rules.md
+      - HUD widgets and menu pages: guides/interface.md
+      - Enemy AI: guides/enemy-ai.md
       - New levels and planets: guides/levels-and-planets.md
       - Classic KOTOR 2 mods: guides/classic-mods.md
       - Outfits and textures: guides/outfits.md
@@ -114,6 +119,41 @@ nav:
           - Lightsabers and forms:
               - form_bonus: reference/hooks/form_bonus.md
               - form_changed: reference/hooks/form_changed.md
+          - Combat details:
+              - critical_range: reference/hooks/critical_range.md
+              - critical_hit: reference/hooks/critical_hit.md
+              - saving_throw: reference/hooks/saving_throw.md
+              - effect_seconds: reference/hooks/effect_seconds.md
+              - effect_applied: reference/hooks/effect_applied.md
+              - grenade_effect: reference/hooks/grenade_effect.md
+              - mine_set: reference/hooks/mine_set.md
+          - Skills and checks:
+              - skill_check: reference/hooks/skill_check.md
+              - skill_checked: reference/hooks/skill_checked.md
+              - dialogue_check: reference/hooks/dialogue_check.md
+              - use_minigame: reference/hooks/use_minigame.md
+          - Enemy AI:
+              - enemy_target: reference/hooks/enemy_target.md
+              - target_score: reference/hooks/target_score.md
+              - enemy_action: reference/hooks/enemy_action.md
+              - enemy_power: reference/hooks/enemy_power.md
+          - Party and loot:
+              - companion_target: reference/hooks/companion_target.md
+              - companion_action: reference/hooks/companion_action.md
+              - companion_power: reference/hooks/companion_power.md
+              - can_join_party: reference/hooks/can_join_party.md
+              - party_changed: reference/hooks/party_changed.md
+              - container_loot: reference/hooks/container_loot.md
+              - upgrade_fitted: reference/hooks/upgrade_fitted.md
+              - item_text: reference/hooks/item_text.md
+              - combo: reference/hooks/combo.md
+              - combo_damage: reference/hooks/combo_damage.md
+              - cache_found: reference/hooks/cache_found.md
+              - cache_loot: reference/hooks/cache_loot.md
+          - Progress and records:
+              - power_cast: reference/hooks/power_cast.md
+              - bestiary_updated: reference/hooks/bestiary_updated.md
+              - achievement_earned: reference/hooks/achievement_earned.md
           # hooks: end
   - Examples:
       - Hardcore: examples/hardcore.md

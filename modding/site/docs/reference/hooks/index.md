@@ -1,6 +1,6 @@
 # Hooks
 
-Every hook the game offers, 50 in all. **Modifiers** change a value before the game uses it: every mod that hooked one gets it in load order. **Events** tell every listening mod that something happened. See [Hooks explained](../../guides/hooks.md) for how to use them.
+Every hook the game offers, 80 in all. **Modifiers** change a value before the game uses it: every mod that hooked one gets it in load order. **Events** tell every listening mod that something happened. See [Hooks explained](../../guides/hooks.md) for how to use them.
 
 ## Game flow
 
@@ -86,3 +86,58 @@ Every hook the game offers, 50 in all. **Modifiers** change a value before the g
 |---|---|---|
 | [form_bonus](form_bonus.md) | modifier | One of a form's numbers, as it applies right now: a lightsaber form (Shii-Cho to Juyo) or a Force form (Force Channel to Force Mastery). |
 | [form_changed](form_changed.md) | event | Someone took up a form, or let one go. |
+
+## Combat details
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [critical_range](critical_range.md) | modifier | A weapon's critical numbers for one attack: how wide its threat range is and what a critical multiplies damage by. |
+| [critical_hit](critical_hit.md) | event | A blow was a confirmed critical. |
+| [saving_throw](saving_throw.md) | modifier | Someone's Fortitude, Reflex or Will save bonus, whenever a save is rolled. |
+| [effect_seconds](effect_seconds.md) | modifier | How long a timed effect lasts: a stun, a poison, a Force power's buff, a slow. |
+| [effect_applied](effect_applied.md) | event | An effect landed on someone. |
+| [grenade_effect](grenade_effect.md) | modifier | What a grenade does when it goes off, read from its item. |
+| [mine_set](mine_set.md) | event | The player set a mine from a kit. |
+
+## Skills and checks
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [skill_check](skill_check.md) | modifier | A skill check outside combat: picking a lock, setting, disarming or recovering a mine, an enemy noticing someone in stealth. |
+| [skill_checked](skill_checked.md) | event | A skill check outside combat was made. |
+| [dialogue_check](dialogue_check.md) | modifier | Whether a conversation's line or reply is offered: the answer of the script that guards it. |
+| [use_minigame](use_minigame.md) | modifier | Whether a lock, terminal or repair is played as a minigame rather than the dice. |
+
+## Enemy AI
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [enemy_target](enemy_target.md) | modifier | Who an enemy fights, chosen each time it's ready to act. |
+| [target_score](target_score.md) | modifier | How much an enemy wants a target: lower is likelier (distance, less a grace for its current target and the wounded, plus a little for crowding). |
+| [enemy_action](enemy_action.md) | modifier | What an enemy does this turn, once it has a target and isn't busy. |
+| [enemy_power](enemy_power.md) | modifier | The Force power an enemy uses on its target. |
+
+## Party and loot
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [companion_target](companion_target.md) | modifier | Who a companion fights. |
+| [companion_action](companion_action.md) | modifier | What a companion does this turn. |
+| [companion_power](companion_power.md) | modifier | The Force power a companion uses. |
+| [can_join_party](can_join_party.md) | modifier | Whether a companion can be picked at party select. |
+| [party_changed](party_changed.md) | event | Someone joined or left the party. |
+| [container_loot](container_loot.md) | modifier | What's left in a container when it's opened: a crate, a footlocker, a body. |
+| [upgrade_fitted](upgrade_fitted.md) | event | An upgrade was fitted to an item at a workbench, or taken out. |
+| [item_text](item_text.md) | modifier | An item's description where the inventory, the character's equipment and the workbench show it. |
+| [combo](combo.md) | event | A party combo landed: two of the party acted on one enemy within a round, in a fitting pair. |
+| [combo_damage](combo_damage.md) | modifier | A party combo's extra damage. |
+| [cache_found](cache_found.md) | event | A hidden cache was opened. |
+| [cache_loot](cache_loot.md) | modifier | What a hidden cache holds. |
+
+## Progress and records
+
+| Hook | Kind | What it's for |
+|---|---|---|
+| [power_cast](power_cast.md) | event | A Force power was used. |
+| [bestiary_updated](bestiary_updated.md) | event | An enemy was beaten and counted in the bestiary. |
+| [achievement_earned](achievement_earned.md) | event | An achievement was earned (kept across games on this computer). |

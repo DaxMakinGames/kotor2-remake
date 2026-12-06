@@ -3,6 +3,49 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.26 (2026-12-06)
+
+Updating from 0.9.25 builds the game data again (it now keeps the conversations' text, which mods that change single
+lines need), so like a first install it needs your copy of KOTOR 2, TSLRCM and the full build's disk space. Your saves,
+settings and mods are kept. Saves made in 0.9.26 don't load in older versions.
+
+- **Difficulty that changes how fights go.** Each level now sets enemies' damage and accuracy, how cleverly they fight
+  (powers, grenades, going for the wounded), how fast you recover after a fight and the credits you find. Normal is
+  still the original game's balance; **Master** is new, and **Custom** gives a slider for each. Change it any time in
+  Options.
+- **Records**, a new page in the game menu after Map: **32 achievements** (kept across your games, some hidden until
+  you earn them), a **bestiary** of every kind of enemy you've beaten (more of their numbers show the more you beat,
+  and where you met them), and your **fight stats**.
+- **Party combos.** Two of the party acting on one enemy within a round can combine: a Force push then a blade, a stun
+  then a finishing blow, crossfire from two blasters, and three more to find. The Party page lists the ones you've
+  found.
+- **Hidden caches** in every area: small stashes nobody sees until someone in the party passes an Awareness check
+  nearby, with credits and something useful inside. They're in the same places every game.
+- **Lock, terminal and repair minigames**, if you want them (Options → Gameplay → Skill checks). Your skill widens the
+  target and slows the marker; the original's dice stay the default.
+- **Holograms look solid**: the mouth and eyes no longer show through the face.
+- **The build planner** has the menus' look, **Respec** sits beside the character's name, and the credits badge is
+  simpler.
+- **Smoother play.** Levels you've been to load faster, and a room full of enemies is lighter to run.
+- **Saves:** a save made by a newer version of the game says so and won't load, and an older save's missing details
+  start as in a new game.
+- **Mods:**
+  - **Mods that need other mods** say so: turning one on turns on what it needs, and the Mods screen says what's
+    missing.
+  - **Safe mode:** after a crash with mods on, the next start keeps them off and names the mod that was loading.
+  - **File conflicts:** when two mods replace the same file, you pick which wins, file by file.
+  - **Mod pages** show kinds, links, what a mod needs and what's new in it; the filter can show one kind.
+  - The Mods screen points out mistakes in a mod in plain words.
+- **Run Rules**, a mod Setup now puts in your `mods` folder (switched off): turn it on for random loot and a choice of
+  levelling speed before a new game.
+- **For modders** (see MODDING.md):
+  - Change single lines of a conversation, several mods at once.
+  - Add feats, Force powers and classes from Resources, with no code for what they do.
+  - Add companions of your own, HUD widgets, menu pages, enemy AI and achievements.
+  - 30 more hooks, 80 in all, and save-data upgrades for your mod's own data.
+  - New mod, Check mod and Pack mod in the editor.
+  - Seven new example mods, in `modding/examples`.
+
 ## 0.9.25 (2026-12-05)
 
 A quick update from 0.9.24: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods
