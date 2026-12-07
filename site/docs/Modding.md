@@ -1,36 +1,15 @@
 # Modding
 
-> [!WARNING]
-> **This is early access.** Peragus, the Harbinger, the Ebon Hawk, Telos and Nar Shaddaa are rebuilt. Things
-> are expected to be broken: missing features, bugs, rough edges. I can't fix, port or implement everything. The goal
-> is an **engine recreation** of KOTOR 2: the original game's levels, scripts and rules running as they did, without
-> modernizing its systems more than needed. Mod support follows the same idea: it gives you hooks into the original
-> rules rather than a new game. The modding API is locked: what's there stays (see "The API's promise" below).
+!!! warning "This is early access"
 
-The full guide, with a page for every hook, recipes and step-by-step tutorials, is the rest of the Modding section of this site. This page is the short version. Good places to start: [Your First Mod]((Your-First-Mod.md), [Modding Recipes]((Modding-Recipes.md) and [Bring a KOTOR Mod Over]((Bring-a-KOTOR-Mod-Over.md).
+    Peragus, the Harbinger, the Ebon Hawk, Telos and Nar Shaddaa are rebuilt. Things
+    are expected to be broken: missing features, bugs, rough edges. I can't fix, port or implement everything. The goal
+    is an **engine recreation** of KOTOR 2: the original game's levels, scripts and rules running as they did, without
+    modernizing its systems more than needed. Mod support follows the same idea: it gives you hooks into the original
+    rules rather than a new game. The modding API is locked: what's there stays (see "The API's promise" below).
 
-**Contents**
-1. [What a mod can do](#what-a-mod-can-do)
-2. [Installing a mod](#installing-a-mod)
-3. [Making a mod, step by step](#making-a-mod-step-by-step)
-4. [Packing and sharing](#packing-and-sharing)
-5. [Texture overhauls](#texture-overhauls)
-6. [Replacing models, sounds and conversations](#replacing-models-sounds-and-conversations)
-7. [Changing part of a conversation](#changing-part-of-a-conversation)
-8. [New feats, Force powers and classes](#new-feats-force-powers-and-classes)
-9. [Companions of your own](#companions-of-your-own)
-10. [HUD widgets and menu pages](#hud-widgets-and-menu-pages)
-11. [Enemy AI](#enemy-ai)
-12. [Achievements, combos, caches and the rest of 0.9.26's gameplay](#achievements-combos-caches-and-the-rest-of-0926s-gameplay)
-13. [Mods that need other mods](#mods-that-need-other-mods)
-14. [Checking a mod, and for players: conflicts and safe mode](#checking-a-mod-and-for-players-conflicts-and-safe-mode)
-15. [Current limitations](#current-limitations)
-16. [Rules for mod authors](#rules-for-mod-authors)
-17. [Hook reference](#hook-reference)
-18. [How the game is put together](#how-the-game-is-put-together)
-19. [More examples: Starter Mod and five gameplay mods](#more-examples-starter-mod-and-five-gameplay-mods)
-20. [Example: Hardcore](#example-hardcore)
-21. [Status of mod support](#status-of-mod-support)
+
+The full guide, with a page for every hook, recipes and step-by-step tutorials, is the rest of the Modding section of this site. This page is the short version. Good places to start: [Your First Mod](Your-First-Mod.md), [Modding Recipes](Modding-Recipes.md) and [Bring a KOTOR Mod Over](Bring-a-KOTOR-Mod-Over.md).
 
 ## What a mod can do
 

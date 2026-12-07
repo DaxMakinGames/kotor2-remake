@@ -59,7 +59,7 @@ Mods made for the original game don't go in the `mods` folder:
 
 - **Texture and model mods** (made for the original's Override folder) go in **`KOTOR2 Classic Mods`** in your
   Downloads folder. Setup's next build lays their pictures and models over the game. See
-  [Classic KOTOR 2 mods]((Classic-KOTOR-2-Mods.md).
+  [Classic KOTOR 2 mods](Classic-KOTOR-2-Mods.md).
 - **Expansions** that add new planets or areas: download one into your Downloads folder, or drop it on Setup's window.
   Setup lists it on its Mods page under **Expansions: new planets and areas** and builds it in. See
-  [New levels and planets]((New-Levels-and-Planets.md).
+  [New levels and planets](New-Levels-and-Planets.md).

@@ -9,4 +9,4 @@ Download the new Setup and run it: it says **Update**, with what's new.
   2, TSLRCM and the full build's disk space. Each release's notes say if that's the case.
 - **Adding or removing an expansion** builds the game data again too.
 
-Either way, your levels, mods, saves and settings stay as they are. What changed in each version: [Changelog]((Changelog.md).
+Either way, your levels, mods, saves and settings stay as they are. What changed in each version: [Changelog](Changelog.md).

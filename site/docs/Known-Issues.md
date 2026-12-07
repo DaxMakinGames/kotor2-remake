@@ -21,7 +21,7 @@ issue linked here, or open one). Last updated for **0.9.26** (early access).
   Deck's own build of KOTOR 2 names its folders in lower case, and Setup only knew the Windows and Mac spelling. Fixed in
   0.9.11: run the new Setup.
 - **On a Steam Deck, Setup runs in Desktop Mode.** It adds the game to Steam by itself; then play it in Game Mode
-  ([Installing on Steam Deck and Linux]((Installing-on-Steam-Deck-and-Linux.md)).
+  ([Installing on Steam Deck and Linux](Installing-on-Steam-Deck-and-Linux.md)).
 
 ## In the game
 
@@ -93,6 +93,6 @@ issue linked here, or open one). Last updated for **0.9.26** (early access).
 
 ## Mods
 
-- Mods can't add levels yet (they can replace models, sounds and conversations). See [Modding]((Modding.md).
+- Mods can't add levels yet (they can replace models, sounds and conversations). See [Modding](Modding.md).
 - Turning mods on or off takes effect at once, but models and textures already in a level change only when a level
   next loads. A mod that needs a restart says so on the Mods screen.

@@ -5,7 +5,7 @@
 The examples include **Starter Mod** (`starter`), made to be copied. It has one of each part a mod is made of: a
 setting, a hook that changes a number, events, and its own saved state, each with a comment.
 
-1. Copy the `starter` folder into your [mods folder]((Using-Mods.md) and rename it, say to `my_mod`.
+1. Copy the `starter` folder into your [mods folder](Using-Mods.md) and rename it, say to `my_mod`.
 2. In its `mod.json`, change `"id"` to the folder's new name (`"my_mod"`) and `"name"` to what players should see.
 3. Open **Mods** on the title screen and turn it on. Then edit `main.gd`, turn the mod off and on again, and your change
    is in: a mod reloads with no restart.
@@ -18,7 +18,7 @@ This builds a mod that doubles the experience you earn. It takes two files.
 
 ### 1. Make the folder
 
-In the [mods folder]((Using-Mods.md), make a folder called `double_xp`.
+In the [mods folder](Using-Mods.md), make a folder called `double_xp`.
 
 ### 2. mod.json
 
@@ -35,7 +35,7 @@ In the [mods folder]((Using-Mods.md), make a folder called `double_xp`.
 ```
 
 `id` is how the game knows your mod: in saves, settings and other mods' `load_after`. Never change it after people
-start using the mod. See [mod.json]((Reference-mod.json.md) for every field.
+start using the mod. See [mod.json](Reference-mod.json.md) for every field.
 
 ### 3. main.gd
 
@@ -46,10 +46,10 @@ func _mod_ready() -> void:
 	hook(&"xp_award", func(xp: int, _ctx: Dictionary) -> int: return xp * 2)
 ```
 
-- `extends KotorMod`: every mod script starts this way. See [KotorMod]((Reference-KotorMod.md).
+- `extends KotorMod`: every mod script starts this way. See [KotorMod](Reference-KotorMod.md).
 - `_mod_ready()`: runs once, after every mod has loaded.
 - `hook(&"xp_award", ...)`: the game asks for its XP amount, and your function returns it doubled. See
-  [xp_award]((Hook-xp_award.md).
+  [xp_award](Hook-xp_award.md).
 
 ### 4. Try it
 
@@ -70,7 +70,7 @@ func _mod_ready() -> void:
 ```
 
 It now appears on the Mods screen and in Options, and the value is kept between games. Next:
-[Hooks explained]((Hooks-Explained.md) and [Packing and sharing]((Packing-and-Sharing-Mods.md).
+[Hooks explained](Hooks-Explained.md) and [Packing and sharing](Packing-and-Sharing-Mods.md).
 
 !!! warning "Two things a folder mod can't do"
     A folder mod's `main.gd` is read as source text, so it can't use `class_name` or `preload` files beside it.

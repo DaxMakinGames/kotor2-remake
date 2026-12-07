@@ -1,9 +1,11 @@
 # Installing on Steam Deck and Linux
 
-> [!WARNING]
-> **Experimental.** The Steam Deck and Linux build is new and hasn't been run on a real Deck yet. If something goes
-> wrong, please [report it](https://github.com/DaxMakinGames/kotor2-remake/issues): Setup's **Show details** log and what
-> happened help the most.
+!!! warning "Experimental"
+
+    The Steam Deck and Linux build is new and hasn't been run on a real Deck yet. If something goes
+    wrong, please [report it](https://github.com/DaxMakinGames/kotor2-remake/issues): Setup's **Show details** log and what
+    happened help the most.
+
 
 Setup runs once in **Desktop Mode** to build the game from your copy of KOTOR 2. After that you play it from **Game
 Mode** like any other game in your library, with the Deck's controls.

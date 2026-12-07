@@ -16,7 +16,7 @@ hook(&"damage_dealt", func(damage: int, ctx: Dictionary) -> int:
 - **ctx**: a Dictionary of what's involved, such as the attacker and victim. Each hook's page lists its keys.
 - **Return** the value to use. Returning `null` keeps it as it was.
 
-Mods run in [load order]((Working-with-Other-Mods.md), each changing what the last returned. So **change the value you're
+Mods run in [load order](Working-with-Other-Mods.md), each changing what the last returned. So **change the value you're
 given** (`damage * 2`, `damage + 3`) instead of computing a new one from scratch. That way every mod's change
 counts.
 
@@ -46,5 +46,5 @@ often (`script_run`, `damage_dealt`, `skill`) cheap: no searching the scene, no 
 
 ## Every hook
 
-The [Hook reference]((Hook-Reference.md) lists all of them by system, with the arguments, where the game calls
+The [Hook reference](Hook-Reference.md) lists all of them by system, with the arguments, where the game calls
 each one, and an example.

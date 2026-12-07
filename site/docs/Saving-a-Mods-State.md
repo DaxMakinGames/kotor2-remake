@@ -20,7 +20,7 @@ func _mod_ready() -> void:
 ## Never use the story's globals
 
 The original game's scripts record the story in globals (`Kotor.set_global`). Read them as much as you like, and
-listen with [global_changed]((Hook-global_changed.md), but keep your own state in `save_data()`. Changing
+listen with [global_changed](Hook-global_changed.md), but keep your own state in `save_data()`. Changing
 a story global can break a quest in ways that only show hours later.
 
 ## Changing what you save

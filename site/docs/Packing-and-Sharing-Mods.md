@@ -62,8 +62,8 @@ A zip can carry files at the game's own paths, which replace them while the mod 
 resources such as `res://data/tuning.tres`, and JSON. List every file you replace in `replaces` in `mod.json`, so the
 Mods screen can warn when two mods replace the same one.
 
-Textures are replaced **by name**, not by path: see [Texture overhauls]((Texture-Overhauls.md). Models, sounds and
-conversations can't be replaced yet ([Current limitations]((Modding-Limitations.md)).
+Textures are replaced **by name**, not by path: see [Texture overhauls](Texture-Overhauls.md). Models, sounds and
+conversations can't be replaced yet ([Current limitations](Modding-Limitations.md)).
 
 Prefer adding to replacing: a replaced file can only come from one mod, while added items and hooks combine freely.
 

@@ -1,35 +1,82 @@
+# The website's settings (tools/build_site.py adds site_url, repo_url and the nav, and copies tools/site/ into docs/)
 site_name: KOTOR 2 Remake
 site_description: "A fan remake of KOTOR II, built from your own copy of the game: installing, playing, mods and making them."
 site_url: https://daxmakingames.github.io/kotor2-remake/
 repo_url: https://github.com/DaxMakinGames/kotor2-remake
+repo_name: DaxMakinGames/kotor2-remake
 docs_dir: docs
+copyright: >
+  Unofficial fan project, free to use. Not affiliated with or endorsed by Lucasfilm, Disney, Obsidian, Aspyr or EA.
+  No files from the original game are included.
 theme:
   name: material
+  language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
     scheme: slate
-    primary: black
-    accent: blue grey
+    primary: custom
+    accent: custom
+  icon:
+    repo: fontawesome/brands/github
+    admonition:
+      note: material/information-outline
+      warning: material/alert-outline
+      tip: material/lightbulb-on-outline
   features:
-    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
     - navigation.indexes
     - navigation.top
+    - navigation.footer
+    - toc.follow
     - search.suggest
     - search.highlight
+    - search.share
     - content.code.copy
+    - content.tooltips
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/DaxMakinGames/kotor2-remake
+      name: The project on GitHub
+    - icon: material/download
+      link: https://github.com/DaxMakinGames/kotor2-remake/releases/latest
+      name: Download the latest release
 extra_css:
-  - style.css
+  - assets/site.css
 markdown_extensions:
   - admonition
   - attr_list
   - md_in_html
   - tables
+  - abbr
+  - def_list
+  - footnotes
   - toc:
-      permalink: true
+      permalink: "#"
+  - pymdownx.details
   - pymdownx.superfences
-  - pymdownx.highlight
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 nav:
+  - Home: index.md
   - Start here:
-      - Welcome: index.md
       - What the Remake Changes: What-the-Remake-Changes.md
       - FAQ: FAQ.md
   - Installing:
@@ -48,120 +95,136 @@ nav:
       - Community Mods: Community-Mods.md
       - Classic KOTOR 2 Mods: Classic-KOTOR-2-Mods.md
   - Modding:
-      - Modding: Modding.md
-      - Modding Wiki: Modding-Wiki.md
-      - Your First Mod: Your-First-Mod.md
-      - Modding Recipes: Modding-Recipes.md
-      - Hooks Explained: Hooks-Explained.md
-      - Characters and Scenes: Characters-and-Scenes.md
-      - New Levels and Planets: New-Levels-and-Planets.md
-      - Conversations, Quests and Stores: Conversations-Quests-and-Stores.md
-      - Changing Part of a Conversation: Changing-Part-of-a-Conversation.md
-      - Companions of Your Own: Companions-of-Your-Own.md
-      - New Feats, Powers and Classes: New-Feats-Powers-and-Classes.md
-      - HUD Widgets and Menu Pages: HUD-Widgets-and-Menu-Pages.md
-      - Enemy AI: Enemy-AI.md
-      - Adding Items: Adding-Items.md
-      - Outfits and Textures: Outfits-and-Textures.md
-      - Texture Overhauls: Texture-Overhauls.md
-      - Replacing Script Functions: Replacing-Script-Functions.md
-      - Mod Settings and New Game Choices: Mod-Settings-and-New-Game-Choices.md
-      - "Saving a Mod's State": Saving-a-Mods-State.md
-      - Making a Game Mode: Making-a-Game-Mode.md
-      - Working with Other Mods: Working-with-Other-Mods.md
-      - Testing a Mod: Testing-a-Mod.md
-      - Bring a KOTOR Mod Over: Bring-a-KOTOR-Mod-Over.md
-      - Packing and Sharing Mods: Packing-and-Sharing-Mods.md
-      - Modding Limitations: Modding-Limitations.md
-      - Example Hardcore: Example-Hardcore.md
-      - Example Prequel Robes: Example-Prequel-Robes.md
-      - Reference mod.json: Reference-mod.json.md
-      - Reference KotorMod: Reference-KotorMod.md
-      - Reference The Kotor Object: Reference-The-Kotor-Object.md
-      - Reference Item Fields: Reference-Item-Fields.md
-      - Hook Reference: Hook-Reference.md
+      - Start:
+          - Modding in short: Modding.md
+          - The modding guide: Modding-Wiki.md
+          - Your First Mod: Your-First-Mod.md
+          - Modding Recipes: Modding-Recipes.md
+          - Hooks Explained: Hooks-Explained.md
+          - Bring a KOTOR Mod Over: Bring-a-KOTOR-Mod-Over.md
+          - Packing and Sharing Mods: Packing-and-Sharing-Mods.md
+          - Modding Limitations: Modding-Limitations.md
+      - Guides:
+          - Characters and Scenes: Characters-and-Scenes.md
+          - Companions of Your Own: Companions-of-Your-Own.md
+          - Conversations, Quests and Stores: Conversations-Quests-and-Stores.md
+          - Changing Part of a Conversation: Changing-Part-of-a-Conversation.md
+          - New Levels and Planets: New-Levels-and-Planets.md
+          - New Feats, Powers and Classes: New-Feats-Powers-and-Classes.md
+          - Enemy AI: Enemy-AI.md
+          - HUD Widgets and Menu Pages: HUD-Widgets-and-Menu-Pages.md
+          - Adding Items: Adding-Items.md
+          - Outfits and Textures: Outfits-and-Textures.md
+          - Texture Overhauls: Texture-Overhauls.md
+          - Replacing Script Functions: Replacing-Script-Functions.md
+          - Mod Settings and New Game Choices: Mod-Settings-and-New-Game-Choices.md
+          - "Saving a Mod's State": Saving-a-Mods-State.md
+          - Making a Game Mode: Making-a-Game-Mode.md
+          - Working with Other Mods: Working-with-Other-Mods.md
+          - Testing a Mod: Testing-a-Mod.md
+      - Examples:
+          - Hardcore: Example-Hardcore.md
+          - Prequel Robes: Example-Prequel-Robes.md
+      - Reference:
+          - Hooks: Hook-Reference.md
+          - mod.json: Reference-mod.json.md
+          - KotorMod: Reference-KotorMod.md
+          - The Kotor Object: Reference-The-Kotor-Object.md
+          - Item Fields: Reference-Item-Fields.md
+          - Every hook:
+              - Game flow:
+                  - game_started: Hook-game_started.md
+                  - level_loaded: Hook-level_loaded.md
+                  - level_leaving: Hook-level_leaving.md
+                  - heartbeat: Hook-heartbeat.md
+                  - paused: Hook-paused.md
+                  - run_finished: Hook-run_finished.md
+                  - can_load: Hook-can_load.md
+              - Combat and survival:
+                  - attack_bonus: Hook-attack_bonus.md
+                  - defense: Hook-defense.md
+                  - damage_dealt: Hook-damage_dealt.md
+                  - can_attack: Hook-can_attack.md
+                  - attack_made: Hook-attack_made.md
+                  - deflect_chance: Hook-deflect_chance.md
+                  - deflected: Hook-deflected.md
+                  - damaged: Hook-damaged.md
+                  - died: Hook-died.md
+                  - player_down: Hook-player_down.md
+                  - regen_rate: Hook-regen_rate.md
+                  - shield_rate: Hook-shield_rate.md
+                  - heal_amount: Hook-heal_amount.md
+                  - enemy_think: Hook-enemy_think.md
+                  - npc_scene: Hook-npc_scene.md
+                  - npc_spawned: Hook-npc_spawned.md
+              - Character and progress:
+                  - xp_award: Hook-xp_award.md
+                  - skill: Hook-skill.md
+                  - force_cost: Hook-force_cost.md
+                  - level_up: Hook-level_up.md
+                  - item_added: Hook-item_added.md
+                  - item_removed: Hook-item_removed.md
+                  - can_equip: Hook-can_equip.md
+                  - crafting_cost: Hook-crafting_cost.md
+              - Story and world:
+                  - conversation_started: Hook-conversation_started.md
+                  - conversation_ended: Hook-conversation_ended.md
+                  - global_changed: Hook-global_changed.md
+                  - door_opened: Hook-door_opened.md
+                  - container_opened: Hook-container_opened.md
+                  - script_run: Hook-script_run.md
+                  - journal_updated: Hook-journal_updated.md
+              - Companions and alignment:
+                  - influence_change: Hook-influence_change.md
+                  - influence_changed: Hook-influence_changed.md
+                  - alignment_change: Hook-alignment_change.md
+                  - alignment_changed: Hook-alignment_changed.md
+                  - dark_stage: Hook-dark_stage.md
+              - Stores and minigames:
+                  - store_price: Hook-store_price.md
+                  - store_bought: Hook-store_bought.md
+                  - store_sold: Hook-store_sold.md
+                  - minigame_started: Hook-minigame_started.md
+                  - minigame_finished: Hook-minigame_finished.md
+              - Lightsabers and forms:
+                  - form_bonus: Hook-form_bonus.md
+                  - form_changed: Hook-form_changed.md
+              - Combat details:
+                  - critical_range: Hook-critical_range.md
+                  - critical_hit: Hook-critical_hit.md
+                  - saving_throw: Hook-saving_throw.md
+                  - effect_seconds: Hook-effect_seconds.md
+                  - effect_applied: Hook-effect_applied.md
+                  - grenade_effect: Hook-grenade_effect.md
+                  - mine_set: Hook-mine_set.md
+              - Skills and checks:
+                  - skill_check: Hook-skill_check.md
+                  - skill_checked: Hook-skill_checked.md
+                  - dialogue_check: Hook-dialogue_check.md
+                  - use_minigame: Hook-use_minigame.md
+              - Enemy AI:
+                  - enemy_target: Hook-enemy_target.md
+                  - target_score: Hook-target_score.md
+                  - enemy_action: Hook-enemy_action.md
+                  - enemy_power: Hook-enemy_power.md
+              - Party and loot:
+                  - companion_target: Hook-companion_target.md
+                  - companion_action: Hook-companion_action.md
+                  - companion_power: Hook-companion_power.md
+                  - can_join_party: Hook-can_join_party.md
+                  - party_changed: Hook-party_changed.md
+                  - container_loot: Hook-container_loot.md
+                  - upgrade_fitted: Hook-upgrade_fitted.md
+                  - item_text: Hook-item_text.md
+                  - combo: Hook-combo.md
+                  - combo_damage: Hook-combo_damage.md
+                  - cache_found: Hook-cache_found.md
+                  - cache_loot: Hook-cache_loot.md
+              - Progress and records:
+                  - power_cast: Hook-power_cast.md
+                  - bestiary_updated: Hook-bestiary_updated.md
+                  - achievement_earned: Hook-achievement_earned.md
   - The project:
       - Roadmap: Roadmap.md
       - Changelog: Changelog.md
       - Credits and Legal: Credits-and-Legal.md
-  - Every hook:
-      - achievement_earned: Hook-achievement_earned.md
-      - alignment_change: Hook-alignment_change.md
-      - alignment_changed: Hook-alignment_changed.md
-      - attack_bonus: Hook-attack_bonus.md
-      - attack_made: Hook-attack_made.md
-      - bestiary_updated: Hook-bestiary_updated.md
-      - cache_found: Hook-cache_found.md
-      - cache_loot: Hook-cache_loot.md
-      - can_attack: Hook-can_attack.md
-      - can_equip: Hook-can_equip.md
-      - can_join_party: Hook-can_join_party.md
-      - can_load: Hook-can_load.md
-      - combo: Hook-combo.md
-      - combo_damage: Hook-combo_damage.md
-      - companion_action: Hook-companion_action.md
-      - companion_power: Hook-companion_power.md
-      - companion_target: Hook-companion_target.md
-      - container_loot: Hook-container_loot.md
-      - container_opened: Hook-container_opened.md
-      - conversation_ended: Hook-conversation_ended.md
-      - conversation_started: Hook-conversation_started.md
-      - crafting_cost: Hook-crafting_cost.md
-      - critical_hit: Hook-critical_hit.md
-      - critical_range: Hook-critical_range.md
-      - damage_dealt: Hook-damage_dealt.md
-      - damaged: Hook-damaged.md
-      - dark_stage: Hook-dark_stage.md
-      - defense: Hook-defense.md
-      - deflect_chance: Hook-deflect_chance.md
-      - deflected: Hook-deflected.md
-      - dialogue_check: Hook-dialogue_check.md
-      - died: Hook-died.md
-      - door_opened: Hook-door_opened.md
-      - effect_applied: Hook-effect_applied.md
-      - effect_seconds: Hook-effect_seconds.md
-      - enemy_action: Hook-enemy_action.md
-      - enemy_power: Hook-enemy_power.md
-      - enemy_target: Hook-enemy_target.md
-      - enemy_think: Hook-enemy_think.md
-      - force_cost: Hook-force_cost.md
-      - form_bonus: Hook-form_bonus.md
-      - form_changed: Hook-form_changed.md
-      - game_started: Hook-game_started.md
-      - global_changed: Hook-global_changed.md
-      - grenade_effect: Hook-grenade_effect.md
-      - heal_amount: Hook-heal_amount.md
-      - heartbeat: Hook-heartbeat.md
-      - influence_change: Hook-influence_change.md
-      - influence_changed: Hook-influence_changed.md
-      - item_added: Hook-item_added.md
-      - item_removed: Hook-item_removed.md
-      - item_text: Hook-item_text.md
-      - journal_updated: Hook-journal_updated.md
-      - level_leaving: Hook-level_leaving.md
-      - level_loaded: Hook-level_loaded.md
-      - level_up: Hook-level_up.md
-      - mine_set: Hook-mine_set.md
-      - minigame_finished: Hook-minigame_finished.md
-      - minigame_started: Hook-minigame_started.md
-      - npc_scene: Hook-npc_scene.md
-      - npc_spawned: Hook-npc_spawned.md
-      - party_changed: Hook-party_changed.md
-      - paused: Hook-paused.md
-      - player_down: Hook-player_down.md
-      - power_cast: Hook-power_cast.md
-      - regen_rate: Hook-regen_rate.md
-      - run_finished: Hook-run_finished.md
-      - saving_throw: Hook-saving_throw.md
-      - script_run: Hook-script_run.md
-      - shield_rate: Hook-shield_rate.md
-      - skill: Hook-skill.md
-      - skill_check: Hook-skill_check.md
-      - skill_checked: Hook-skill_checked.md
-      - store_bought: Hook-store_bought.md
-      - store_price: Hook-store_price.md
-      - store_sold: Hook-store_sold.md
-      - target_score: Hook-target_score.md
-      - upgrade_fitted: Hook-upgrade_fitted.md
-      - use_minigame: Hook-use_minigame.md
-      - xp_award: Hook-xp_award.md

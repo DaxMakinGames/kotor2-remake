@@ -26,7 +26,7 @@ func _mod_ready() -> void:
   `Skill`, `ImprovedSavingThrowsSpecific` and more.
 - **`icon`** is a picture in your mod's folder, 128 × 128 for inventory icons.
 
-Every field is on [Item fields]((Reference-Item-Fields.md).
+Every field is on [Item fields](Reference-Item-Fields.md).
 
 ## Weapons and armour in the Inspector
 
@@ -53,7 +53,7 @@ keeps its own changes the same way, in `res://data/items/`; a mod's version wins
 ## Giving items
 
 `give_item(resref, count)` puts an item in the party's inventory with its name and description. Hand out each item
-once per game: remember what you've given in [save_data()]((Saving-a-Mods-State.md).
+once per game: remember what you've given in [save_data()](Saving-a-Mods-State.md).
 
 ## If the mod is removed
 

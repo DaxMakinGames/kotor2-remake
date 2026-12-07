@@ -20,4 +20,4 @@ A mod can also supply a function the game doesn't have yet. The game's log lists
 
 !!! warning
     These functions are what the story is built on. Change what they return only when you're sure no quest depends on
-    it, and prefer the [hooks]((Hooks-Explained.md) when one fits. Only one mod can replace a given function: the last to load wins.
+    it, and prefer the [hooks](Hooks-Explained.md) when one fits. Only one mod can replace a given function: the last to load wins.

@@ -1,7 +1,7 @@
 # Modding Recipes
 
 Short, complete mods for the jobs that come up most. Each one is a whole `main.gd`: put it in a folder with a
-`mod.json` (copy the [Starter Mod]((Your-First-Mod.md)'s) and it works as it is. Every recipe here is loaded
+`mod.json` (copy the [Starter Mod](Your-First-Mod.md)'s) and it works as it is. Every recipe here is loaded
 and run by the game's tests (`tools/modding_docs_test.gd`), so they're kept working as the game changes.
 
 To try one, turn the mod off and on again on the **Mods** screen after each edit: it reloads with no restart.
@@ -9,7 +9,7 @@ To try one, turn the mod off and on again on the **Mods** screen after each edit
 ## Change a number: enemies hit harder
 
 Hooks that change a value take it, and return it changed or not. Here every blow against the party does half again as
-much. ([damage_dealt]((Hook-damage_dealt.md))
+much. ([damage_dealt](Hook-damage_dealt.md))
 
 ```gdscript
 extends KotorMod
@@ -24,7 +24,7 @@ func _mod_ready() -> void:
 ## Let the player choose: a slider
 
 The same, with the amount on the Mods screen and in **Options → Mod settings**. A setting is kept between games.
-([Settings and new-game choices]((Mod-Settings-and-New-Game-Choices.md))
+([Settings and new-game choices](Mod-Settings-and-New-Game-Choices.md))
 
 ```gdscript
 extends KotorMod
@@ -42,7 +42,7 @@ func _mod_ready() -> void:
 ## Say no: no blasters for the Exile
 
 A `bool` hook answers a yes-or-no question. `can_attack` is asked before every attack: return `false` to hold it back,
-or the value you're given to leave the decision to other mods. ([can_attack]((Hook-can_attack.md))
+or the value you're given to leave the decision to other mods. ([can_attack](Hook-can_attack.md))
 
 ```gdscript
 extends KotorMod
@@ -73,7 +73,7 @@ func _mod_ready() -> void:
 ## Keep count in the save
 
 `save_data()` is your mod's own part of the save: anything you put in it comes back when that game is loaded.
-([Saving your mod's state]((Saving-a-Mods-State.md))
+([Saving your mod's state](Saving-a-Mods-State.md))
 
 ```gdscript
 extends KotorMod
@@ -117,7 +117,7 @@ func _show() -> void:
 ## A new item
 
 Items are added beside the game's own; a mod can't take the name of one that exists. Start the name with your mod's
-id. ([Adding items]((Adding-Items.md), [Item fields]((Reference-Item-Fields.md))
+id. ([Adding items](Adding-Items.md), [Item fields](Reference-Item-Fields.md))
 
 ```gdscript
 extends KotorMod
@@ -153,7 +153,7 @@ func _mod_ready() -> void:
 ## Change what an original script does
 
 The game runs the original's own compiled scripts, and they call NWScript functions. A mod can wrap one: change its
-arguments, its result, or replace it. ([Replacing script functions]((Replacing-Script-Functions.md))
+arguments, its result, or replace it. ([Replacing script functions](Replacing-Script-Functions.md))
 
 ```gdscript
 extends KotorMod
@@ -168,8 +168,8 @@ func _mod_ready() -> void:
 ## Replace art, sounds or a conversation
 
 No script at all: name folders in `mod.json` and put files in them named like the game's own. A file replaces the
-game's one of the same name while the mod is on. ([Texture overhauls]((Texture-Overhauls.md), and
-[Bring a KOTOR mod over]((Bring-a-KOTOR-Mod-Over.md) for files made for the original game)
+game's one of the same name while the mod is on. ([Texture overhauls](Texture-Overhauls.md), and
+[Bring a KOTOR mod over](Bring-a-KOTOR-Mod-Over.md) for files made for the original game)
 
 ```json
 { "id": "my_swaps", "name": "My swaps", "version": "1.0.0", "api": 1, "entry": "",

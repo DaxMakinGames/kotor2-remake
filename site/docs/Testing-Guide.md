@@ -1,6 +1,6 @@
 # Testing Guide
 
-Want to help? These are the things on the [roadmap]((Roadmap.md) that only a person playing can check. Pick
+Want to help? These are the things on the [roadmap](Roadmap.md) that only a person playing can check. Pick
 any of them. For each one: play that part, compare it with what's below, and if something's off, use **Report a Bug**
 (title screen or Esc) right there. It fills in where you are.
 
@@ -97,5 +97,5 @@ You don't need to do them all, or in order. Even "I checked X and it was fine" i
 
 ---
 
-**Things already known** are in [Known Issues]((Known-Issues.md): no need to report those, unless you find out
+**Things already known** are in [Known Issues](Known-Issues.md): no need to report those, unless you find out
 more. Thank you for testing!

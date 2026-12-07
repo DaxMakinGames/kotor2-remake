@@ -89,7 +89,7 @@ what they do is a rule, and rules can be changed with hooks:
 | Experience | `xp_award` |
 | A skill bonus | `skill` |
 | What can be equipped | `can_equip` |
-| A new item | `add_item()` ([Adding items]((Adding-Items.md)) |
+| A new item | `add_item()` ([Adding items](Adding-Items.md)) |
 
 A few community mods are built into the game itself, applied by Setup from the player's own download. That list is
 fixed: other patchers can't be added that way.
@@ -97,5 +97,5 @@ fixed: other patchers can't be added that way.
 ## Scripts
 
 The remake runs the original's compiled scripts, but not a mod's replacements for them. To change what a script does,
-wrap the NWScript function it calls with `script_function` ([Replacing script functions]((Replacing-Script-Functions.md)), or
-react to the game with hooks and events ([Recipes]((Modding-Recipes.md)).
+wrap the NWScript function it calls with `script_function` ([Replacing script functions](Replacing-Script-Functions.md)), or
+react to the game with hooks and events ([Recipes](Modding-Recipes.md)).

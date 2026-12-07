@@ -55,7 +55,7 @@ func _mod_ready() -> void:
 - **A door**: `link_door` sends one of a level's doors to yours, arriving at a waypoint.
 - **Anywhere else**: `travel("mymod01", "MYMOD01_STAGE")`, from a conversation's action, say.
 
-Put characters in it with `spawn_character` from `level_loaded` (see [Characters and scenes]((Characters-and-Scenes.md)).
+Put characters in it with `spawn_character` from `level_loaded` (see [Characters and scenes](Characters-and-Scenes.md)).
 
 ## Classic expansions
 

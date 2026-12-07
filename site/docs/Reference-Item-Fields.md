@@ -14,7 +14,7 @@ For `add_item(resref, data)`. File names are inside your mod's folder.
 | `charges` | int | Uses, for items that have them |
 | `upgrade_level` | int | How upgradeable at a workbench (0 none, 1 some, 2 fully) |
 | `dice` | Array | Extra damage dice for a weapon, `[[count, sides]]` |
-| `worn` | Dictionary | For outfits: `{"body": letter, "texture_files": {"male": file, "female": file}}`. See [Outfits]((Outfits-and-Textures.md) |
+| `worn` | Dictionary | For outfits: `{"body": letter, "texture_files": {"male": file, "female": file}}`. See [Outfits](Outfits-and-Textures.md) |
 
 ## Common base items
 

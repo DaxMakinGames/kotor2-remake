@@ -19,4 +19,4 @@ builds.
    after closing Setup. If it stops on its own, it says what to do, and **Try again** carries on where it stopped.
    When it's done, Setup removes everything it used to build the game. Then press **Play**.
 
-More on Setup's pages and buttons: [Using Setup]((Using-Setup.md). Problems: [Known Issues]((Known-Issues.md).
+More on Setup's pages and buttons: [Using Setup](Using-Setup.md). Problems: [Known Issues](Known-Issues.md).

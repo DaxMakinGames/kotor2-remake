@@ -1,19 +1,19 @@
 # Making a Game Mode
 
 A game mode is usually a handful of modifiers, a setting or two, and maybe a new-game choice. Here's how the common
-ones are put together. [Hardcore]((Example-Hardcore.md) is a complete one.
+ones are put together. [Hardcore](Example-Hardcore.md) is a complete one.
 
 ## Harder
 
 | Change | Hook |
 |---|---|
-| Enemies hit harder | [damage_dealt]((Hook-damage_dealt.md) where the victim is the player or the party |
-| Enemies hit more often | [attack_bonus]((Hook-attack_bonus.md) where the attacker is hostile |
-| No healing over time | [regen_rate]((Hook-regen_rate.md) → 0 |
-| Weaker medpacs | [heal_amount]((Hook-heal_amount.md) |
-| Slower shields | [shield_rate]((Hook-shield_rate.md) |
-| Costlier Force powers | [force_cost]((Hook-force_cost.md) |
-| Quicker enemies | [enemy_think]((Hook-enemy_think.md) |
+| Enemies hit harder | [damage_dealt](Hook-damage_dealt.md) where the victim is the player or the party |
+| Enemies hit more often | [attack_bonus](Hook-attack_bonus.md) where the attacker is hostile |
+| No healing over time | [regen_rate](Hook-regen_rate.md) → 0 |
+| Weaker medpacs | [heal_amount](Hook-heal_amount.md) |
+| Slower shields | [shield_rate](Hook-shield_rate.md) |
+| Costlier Force powers | [force_cost](Hook-force_cost.md) |
+| Quicker enemies | [enemy_think](Hook-enemy_think.md) |
 
 ## Easier (story mode)
 
@@ -34,19 +34,19 @@ func _mod_ready() -> void:
 ## Ironman
 
 - A new-game choice: `add_new_game_choice(&"ironman", ...)`.
-- Hide loading: [can_load]((Hook-can_load.md) returns false.
-- End the run when you fall: [player_down]((Hook-player_down.md) calls `Kotor.all_is_lost()`.
+- Hide loading: [can_load](Hook-can_load.md) returns false.
+- End the run when you fall: [player_down](Hook-player_down.md) calls `Kotor.all_is_lost()`.
 
 ## Survival
 
-- **Hunger and fatigue** live in [save_data()]((Saving-a-Mods-State.md).
-- **[heartbeat]((Hook-heartbeat.md)** and **[level_leaving]((Hook-level_leaving.md)**
+- **Hunger and fatigue** live in [save_data()](Saving-a-Mods-State.md).
+- **[heartbeat](Hook-heartbeat.md)** and **[level_leaving](Hook-level_leaving.md)**
   lower them.
-- **[skill]((Hook-skill.md)** and **[attack_bonus]((Hook-attack_bonus.md)** drop as they
+- **[skill](Hook-skill.md)** and **[attack_bonus](Hook-attack_bonus.md)** drop as they
   fall.
-- **Ration items** are added with [add_item]((Adding-Items.md). Using one raises the values; listen for
-  [item_removed]((Hook-item_removed.md).
-- **A HUD bar:** add a `CanvasLayer` scene from your mod when [level_loaded]((Hook-level_loaded.md) fires.
+- **Ration items** are added with [add_item](Adding-Items.md). Using one raises the values; listen for
+  [item_removed](Hook-item_removed.md).
+- **A HUD bar:** add a `CanvasLayer` scene from your mod when [level_loaded](Hook-level_loaded.md) fires.
 
 ## Randomizer
 

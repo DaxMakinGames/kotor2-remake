@@ -7,15 +7,15 @@ shows how it's made.
 
 | Setting | Default | Hook |
 |---|---|---|
-| Enemy damage | ×1.5 against the party | [damage_dealt]((Hook-damage_dealt.md) |
-| Enemy accuracy bonus | +2 | [attack_bonus]((Hook-attack_bonus.md) |
-| Health comes back on its own | off | [regen_rate]((Hook-regen_rate.md) |
-| Medpac strength | ×0.5 | [heal_amount]((Hook-heal_amount.md) |
-| Shield recharge speed | ×0.5 | [shield_rate]((Hook-shield_rate.md) |
-| Force power cost | ×1.25 | [force_cost]((Hook-force_cost.md) |
+| Enemy damage | ×1.5 against the party | [damage_dealt](Hook-damage_dealt.md) |
+| Enemy accuracy bonus | +2 | [attack_bonus](Hook-attack_bonus.md) |
+| Health comes back on its own | off | [regen_rate](Hook-regen_rate.md) |
+| Medpac strength | ×0.5 | [heal_amount](Hook-heal_amount.md) |
+| Shield recharge speed | ×0.5 | [shield_rate](Hook-shield_rate.md) |
+| Force power cost | ×1.25 | [force_cost](Hook-force_cost.md) |
 
-**Ironman**, a new-game choice: Load is hidden ([can_load]((Hook-can_load.md)); falling ends the run
-([player_down]((Hook-player_down.md)), deletes the autosave, and the game-over screen offers a new game.
+**Ironman**, a new-game choice: Load is hidden ([can_load](Hook-can_load.md)); falling ends the run
+([player_down](Hook-player_down.md)), deletes the autosave, and the game-over screen offers a new game.
 
 ## The whole script
 

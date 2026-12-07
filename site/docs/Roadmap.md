@@ -38,7 +38,7 @@ Here's what's done, what I'm working on, and what's left before a 1.0. Checked b
 - [ ] A full playthrough by someone who isn't me (this is where you come in)
 
 **Before I call the demo finished**
-- [x] A known-issues list ([Known Issues]((Known-Issues.md))
+- [x] A known-issues list ([Known Issues](Known-Issues.md))
 - [x] Gamepad support in every menu (first version)
 
 ## Planets
@@ -134,7 +134,7 @@ The Mac installer builds the game from your own copy of KOTOR 2, so nothing from
 - [x] New levels in a mod (a starter level to build from: `modding/modding/tools/new_mod_level.py`), planets on the galaxy
       map, and doors sent to them (0.9.22)
 - [x] Classic expansions (new planets and areas) built in by Setup, each with its own installer (0.9.22)
-- [x] A modding guide ([Modding]((Modding.md))
+- [x] A modding guide ([Modding](Modding.md))
 
 **Later**
 - [x] Put the modding wiki online: the website, https://daxmakingames.github.io/kotor2-remake/, which also replaces the Wiki tab (0.9.27)
@@ -213,7 +213,7 @@ I'm keeping this light on purpose. The original's look and rules come first.
 - [x] Screenshots
 - [x] A known-issues list
 - [x] A bug report form on GitHub, and **Report a Bug** in the game that fills it in for you
-- [x] A changelog ([Changelog]((Changelog.md))
+- [x] A changelog ([Changelog](Changelog.md))
 - [x] The version number on the title screen
 - [ ] A credits screen in the game
 - [ ] A short video
@@ -224,7 +224,7 @@ This is a fan project built on Lucasfilm's game, and these are the rules I stick
 (I'm not a lawyer, so this isn't legal advice.)
 
 - [x] **No original game files** in any download or on this page. The installer builds everything from your own copy.
-- [x] **Community mods come from your own downloads**, with links and credits ([Community Mods]((Community-Mods.md)).
+- [x] **Community mods come from your own downloads**, with links and credits ([Community Mods](Community-Mods.md)).
 - [x] **Free to use, always.** No price, no paid builds, no donations tied to the game.
 - [x] **Clearly unofficial.** Not affiliated with or endorsed by Lucasfilm, Disney, Obsidian, Aspyr or EA.
 - [ ] Pick a proper open licence for my own code, so "free to use" is official

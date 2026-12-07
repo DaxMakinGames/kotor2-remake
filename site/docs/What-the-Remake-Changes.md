@@ -17,7 +17,7 @@ much the menus tell you. Everything new that changes the look has a Classic sett
 - **Sharper on today's screens**: modern resolutions and frame rates, widescreen and 4K-class displays, upscaling
   (MetalFX and FSR 2) and anti-aliasing on a Mac, and the movies at their full size.
 - **Optional HD textures** (Vanilla Planets HD, Vanilla Characters HD and other upgrades), built in as mods you can
-  switch off. See [Community Mods]((Community-Mods.md).
+  switch off. See [Community Mods](Community-Mods.md).
 
 ## How it plays
 
@@ -63,9 +63,9 @@ through holograms, and the bugs players find in the remake itself.
 ## Installing and mods
 
 - **Setup** builds the game from your own copy, lets you play the first level while it builds the rest, checks every
-  level at the end, and can repair an install. See [Using Setup]((Using-Setup.md).
+  level at the end, and can repair an install. See [Using Setup](Using-Setup.md).
 - **Mods** of the remake's own: a Mods screen with on/off switches, load order and collections, and mods that change
   rules, add items, characters, scenes, levels and planets. Classic KOTOR 2 texture and model mods, and expansions
-  that add planets, are built in by Setup. See [Using Mods]((Using-Mods.md) and [Modding]((Modding.md).
+  that add planets, are built in by Setup. See [Using Mods](Using-Mods.md) and [Modding](Modding.md).
 
-What isn't done yet is on the [Roadmap]((Roadmap.md).
+What isn't done yet is on the [Roadmap](Roadmap.md).

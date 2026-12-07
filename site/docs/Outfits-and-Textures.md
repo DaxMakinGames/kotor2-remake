@@ -1,6 +1,6 @@
 # Outfits and Textures
 
-An outfit is an [item]((Adding-Items.md) with a `worn` entry: which body it uses, and the texture for each body type.
+An outfit is an [item](Adding-Items.md) with a `worn` entry: which body it uses, and the texture for each body type.
 
 ```gdscript
 add_item("myrobes_grey", {
@@ -38,7 +38,7 @@ Your texture must be painted for **that body's layout** (its UV map). The quicke
 texture for the body, `import/kotor/creatures/textures/pmbi04.png` for a robe, and paint over it.
 
 !!! warning "A texture made for another model won't fit"
-    Textures made for a different model come out scrambled on ours. The [Prequel Robes]((Example-Prequel-Robes.md)
+    Textures made for a different model come out scrambled on ours. The [Prequel Robes](Example-Prequel-Robes.md)
     textures are an example: they were painted for different robe models.
 
 - **Formats:** WebP, PNG, JPG or TGA. Square or not; mipmaps are made when the texture loads.

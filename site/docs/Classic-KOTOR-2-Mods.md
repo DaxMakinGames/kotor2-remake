@@ -22,4 +22,4 @@ What was used from each, and what wasn't, is in the build's `classic_mods.json`.
 A classic mod that adds levels of its own (`.mod` files with new names) is built in whole, not just its pictures and
 models: Setup lists it on the Mods page under **Expansions: new planets and areas**, runs its TSLPatcher installer on
 the pipeline's copy of the game (never the game itself), and builds its new levels with the game's own. See
-[New levels and planets]((New-Levels-and-Planets.md).
+[New levels and planets](New-Levels-and-Planets.md).

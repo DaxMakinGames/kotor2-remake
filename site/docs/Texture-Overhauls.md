@@ -32,7 +32,7 @@ another pack, the way Vanilla Characters HD loads after Planets HD.
 
 ## Packing it
 
-Pack an overhaul with `modding/tools/pack_art_mod.py` (see [Packing and sharing]((Packing-and-Sharing-Mods.md)):
+Pack an overhaul with `modding/tools/pack_art_mod.py` (see [Packing and sharing](Packing-and-Sharing-Mods.md)):
 
 ```bash
 python3 tools/pack_art_mod.py path/to/my_hd_pack

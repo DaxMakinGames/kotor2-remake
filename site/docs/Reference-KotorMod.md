@@ -12,9 +12,9 @@ Every mod script `extends KotorMod` (`scripts/mods/kotor_mod.gd`).
 
 | Function | What it does |
 |---|---|
-| `hook(name: StringName, fn: Callable)` | A [modifier]((Hooks-Explained.md): `fn(value, ctx: Dictionary) -> value` |
-| `on(name: StringName, fn: Callable)` | An [event]((Hooks-Explained.md): `fn(...)` with the event's arguments |
-| `script_function(name: String, fn: Callable)` | [Replace an NWScript function]((Replacing-Script-Functions.md): `fn(args: Array, vm, original: Callable) -> Variant` |
+| `hook(name: StringName, fn: Callable)` | A [modifier](Hooks-Explained.md): `fn(value, ctx: Dictionary) -> value` |
+| `on(name: StringName, fn: Callable)` | An [event](Hooks-Explained.md): `fn(...)` with the event's arguments |
+| `script_function(name: String, fn: Callable)` | [Replace an NWScript function](Replacing-Script-Functions.md): `fn(args: Array, vm, original: Callable) -> Variant` |
 
 ## Settings and choices
 
@@ -35,12 +35,12 @@ Every mod script `extends KotorMod` (`scripts/mods/kotor_mod.gd`).
 
 | Function | What it does |
 |---|---|
-| `add_item(resref: String, data: Dictionary) -> bool` | A new item. False if the name's taken. See [Item fields]((Reference-Item-Fields.md) |
+| `add_item(resref: String, data: Dictionary) -> bool` | A new item. False if the name's taken. See [Item fields](Reference-Item-Fields.md) |
 | `give_item(resref: String, count = 1)` | Puts an item in the party's inventory |
 
 ## Characters
 
-See [Characters and scenes]((Characters-and-Scenes.md).
+See [Characters and scenes](Characters-and-Scenes.md).
 
 | Function | What it does |
 |---|---|
@@ -57,7 +57,7 @@ See [Characters and scenes]((Characters-and-Scenes.md).
 
 ## Levels and planets
 
-See [New levels and planets]((New-Levels-and-Planets.md).
+See [New levels and planets](New-Levels-and-Planets.md).
 
 | Function | What it does |
 |---|---|
