@@ -1,6 +1,6 @@
 # enemy_target
 
-<span class="hook-kind modifier">modifier</span> &nbsp; Enemy AI
+<span class="hook-kind modifier">modifier</span> &nbsp; Enemy behaviour
 
 Who an enemy fights, chosen each time it's ready to act.
 

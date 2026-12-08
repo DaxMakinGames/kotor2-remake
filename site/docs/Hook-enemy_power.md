@@ -1,6 +1,6 @@
 # Hook enemy_power
 
-<span class="hook-kind modifier">modifier</span> &nbsp; Enemy AI
+<span class="hook-kind modifier">modifier</span> &nbsp; Enemy behaviour
 
 The Force power an enemy uses on its target.
 

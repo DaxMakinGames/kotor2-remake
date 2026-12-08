@@ -108,7 +108,7 @@ Every hook the game offers, 80 in all. **Modifiers** change a value before the g
 | [dialogue_check](dialogue_check.md) | modifier | Whether a conversation's line or reply is offered: the answer of the script that guards it. |
 | [use_minigame](use_minigame.md) | modifier | Whether a lock, terminal or repair is played as a minigame rather than the dice. |
 
-## Enemy AI
+## Enemy behaviour
 
 | Hook | Kind | What it's for |
 |---|---|---|

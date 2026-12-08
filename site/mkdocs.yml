@@ -111,7 +111,7 @@ nav:
           - Changing Part of a Conversation: Changing-Part-of-a-Conversation.md
           - New Levels and Planets: New-Levels-and-Planets.md
           - New Feats, Powers and Classes: New-Feats-Powers-and-Classes.md
-          - Enemy AI: Enemy-AI.md
+          - Enemy Behaviour: Enemy-Behaviour.md
           - HUD Widgets and Menu Pages: HUD-Widgets-and-Menu-Pages.md
           - Adding Items: Adding-Items.md
           - Outfits and Textures: Outfits-and-Textures.md
@@ -202,7 +202,7 @@ nav:
                   - skill_checked: Hook-skill_checked.md
                   - dialogue_check: Hook-dialogue_check.md
                   - use_minigame: Hook-use_minigame.md
-              - Enemy AI:
+              - Enemy behaviour:
                   - enemy_target: Hook-enemy_target.md
                   - target_score: Hook-target_score.md
                   - enemy_action: Hook-enemy_action.md

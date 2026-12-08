@@ -45,7 +45,7 @@ enemies that fight its own way. All of that works without touching the game's fi
 | New feats, Force powers and classes | Resources made in the Inspector, with effect pieces and bonuses instead of code | [New feats, powers and classes](New-Feats-Powers-and-Classes.md) |
 | Companions of your own | Full party members: party select, influence, gear, levels, battle cries | [Companions of your own](Companions-of-Your-Own.md) |
 | HUD widgets and menu pages | A Control on the HUD, or a page of your own in the game menu | [HUD widgets and menu pages](HUD-Widgets-and-Menu-Pages.md) |
-| Enemy AI | A KotorAI class for a creature or template, and hooks on what enemies and companions choose | [Enemy AI](Enemy-AI.md) |
+| Enemy behaviour | A KotorAI class for a creature or template, and hooks on what enemies and companions choose | [Enemy behaviour](Enemy-Behaviour.md) |
 | Mods that need others | `"requires"` in mod.json, with versions | [Working with other mods](Working-with-Other-Mods.md) |
 
 ## The examples
@@ -56,7 +56,7 @@ enemies that fight its own way. All of that works without touching the game's fi
   this wiki). It starts switched off. The two above are described here but aren't in the download.
 - **One for each thing 0.9.26 added**, in the download repository's `modding/examples`: Atton's Patter (conversation
   patches), Force Lash (a new power, feat and class), Sela (a companion), Field Notes (a HUD widget and a menu page),
-  Self-Preserving Droids (enemy AI), Scavenger (needing Power Cells; loot, skill and item hooks) and Run Rules
+  Self-Preserving Droids (enemy behaviour), Scavenger (needing Power Cells; loot, skill and item hooks) and Run Rules
   (choices before a new game, also put in your `mods` folder by Setup).
 
 The editor's **KOTOR dock** starts a mod for you (New mod), looks it over (Check mod) and packs it (Pack mod); see

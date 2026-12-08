@@ -3,7 +3,7 @@
   "name": "Self-Preserving Droids",
   "version": "1.0.0",
   "author": "KOTOR 2 remake",
-  "description": "Peragus's mining droids back away to cool off when badly damaged, then come back at you; assassin droids pick on the weakest in the party. An example of enemy AI: a KotorAI of the mod's own and the enemy_target hook.",
+  "description": "Peragus's mining droids back away to cool off when badly damaged, then come back at you; assassin droids pick on the weakest in the party. An example of enemy behaviour: a KotorAI of the mod's own and the enemy_target hook.",
   "api": 1,
   "entry": "main.gd",
   "tags": ["example", "combat"],

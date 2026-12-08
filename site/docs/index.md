@@ -8,7 +8,7 @@ hide:
 <div class="hero" markdown>
 <span class="hero-stars"></span>
 
-<p class="hero-eyebrow"><span class="dot"></span> Early access · v0.9.26</p>
+<p class="hero-eyebrow"><span class="dot"></span> Early access · v0.9.27</p>
 
 <h1 class="hero-title">KOTOR 2 <span>Remake</span></h1>
 
@@ -37,8 +37,8 @@ engine. The original game's own levels, conversations and scripts, built on your
 </div>
 
 <div class="news" markdown>
-<div class="news-head"><p class="news-label">What's new in v0.9.26</p><p class="news-date">2026-12-06</p></div>
-<div class="news-grid"><div class="news-item"><p class="news-title">Difficulty that changes how fights go</p><p class="news-text">Each level now sets enemies' damage and accuracy, how cleverly they fight (powers, grenades, going for the wounded)…</p></div><div class="news-item"><p class="news-title">Records</p><p class="news-text">A new page in the game menu after Map: 32 achievements (kept across your games, some hidden until you earn them), a…</p></div><div class="news-item"><p class="news-title">Party combos</p><p class="news-text">Two of the party acting on one enemy within a round can combine</p></div><div class="news-item"><p class="news-title">Hidden caches</p><p class="news-text">In every area: small stashes nobody sees until someone in the party passes an Awareness check nearby, with credits…</p></div><div class="news-item"><p class="news-title">Lock, terminal and repair minigames</p><p class="news-text">If you want them (Options → Gameplay → Skill checks). Your skill widens the target and slows the marker</p></div><div class="news-item"><p class="news-title">Holograms look solid</p><p class="news-text">The mouth and eyes no longer show through the face</p></div></div>
+<div class="news-head"><p class="news-label">What's new in v0.9.27</p><p class="news-date">2026-12-07</p></div>
+<div class="news-grid"><div class="news-item"><p class="news-title">A website</p><p class="news-text">[daxmakingames.github.io/kotor2-remake](https://daxmakingames.github.io/kotor2-remake/), in place of the Wiki tab</p></div><div class="news-item"><p class="news-title">Nar Shaddaa, checked scene by scene</p><p class="news-text">Every conversation on its nine areas has been played through in story order, and they all open and finish</p></div><div class="news-item"><p class="news-title">The Refugee Sector's people</p><p class="news-text">Are lit instead of standing as silhouettes, and Goto's yacht is a little brighter</p></div><div class="news-item"><p class="news-title">For modders</p><p class="news-text">The guide on enemies' tactics is now called Enemy behaviour</p></div></div>
 <p class="news-more" markdown>[Everything in this version :material-arrow-right:](Changelog.md)</p>
 </div>
 

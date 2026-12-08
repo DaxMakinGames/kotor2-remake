@@ -27,7 +27,7 @@ The full guide, with a page for every hook, recipes and step-by-step tutorials, 
 | New feats, Force powers and classes | Resources in `rule_overrides` (`KotorFeatDef`, `KotorPowerDef`, `KotorClassDef`), built from effect pieces with no code | Force Lash |
 | Companions of your own | `add_companion` and `recruit_companion`: a full party member | Sela |
 | HUD widgets and menu pages | `add_hud_widget` and `add_menu_tab` | Field Notes |
-| Enemy AI | A `KotorAI` of the mod's (`set_ai`, `set_template_ai`) and the AI hooks | Self-Preserving Droids |
+| Enemy behaviour | A `KotorAI` of the mod's (`set_ai`, `set_template_ai`) and the behaviour hooks | Self-Preserving Droids |
 | Characters of your own | `add_character` and `spawn_character`: a name, a model of the mod's or the game's, a voice, a conversation | Starlight Club's singer |
 | Scenes | `begin_scene`, `show`, `say`, `play_animation`, `walk_to`, `fade`, `end_scene` | A song and a dance on a stage |
 | New levels and planets | A `levels` folder in the game's level format (`modding/tools/new_mod_level.py` starts one), `add_planet`, `link_door`, `travel` | Starlight Club |
@@ -388,7 +388,7 @@ again with each level's HUD. `add_menu_tab(title, scene)` adds a page to the gam
 (or the bumpers) turning to it like the others; a Control with `page_opened()` hears each opening. `scene` is a
 PackedScene, a scene's path in the mod, or a function returning a Control. `modding/examples/field_notes`.
 
-## Enemy AI
+## Enemy behaviour
 
 A `KotorAI` is a mod's own way to fight: override `pick_target`, `think` (queue an action with `attack`, `move_to`,
 `flee`, `cast`, `wait` and return true) or `pick_power`; anything not overridden stays the game's. Give it to one
@@ -438,7 +438,7 @@ original engine, not to rebuild it.
 | **Only part of the game exists**: Peragus, the Harbinger, the Ebon Hawk, Telos and Nar Shaddaa | Mods that hook rules and items work everywhere the game goes later. New places come as a mod's own levels or a classic expansion |
 | **A game level's layout can't be changed**: its rooms and floor are the game's | Add a level of your own (`levels` folder) and send a door to it with `link_door` |
 | **A replaced model can't move walls or floors**: the walkable layout comes from the game's walkmesh | Change how a room looks, not its shape underfoot |
-| **Hooks exist for 80 decisions and events** (the tables below): combat details, skill checks, enemy and party AI, loot, stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
+| **Hooks exist for 80 decisions and events** (the tables below): combat details, skill checks, how enemies and companions fight, loot, stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
 | **A folder mod's `main.gd` is read as source**: no `class_name`, no `preload` of files beside it | `load(mod_path("..."))`, or pack it into a `.zip` |
 | **Windows, Linux and the Steam Deck are experimental**: mods work there as on a Mac, but are tested less | Tell me what breaks |
 | **A classic KOTOR 2 mod brings only its pictures and models** (see below) | Its scripts, conversations and tables would need porting: hooks, items and the mod's own conversations do most of it |
@@ -605,7 +605,7 @@ and an example. The tables below are written from the same descriptions, so they
 | `dialogue_check` | modifier | `bool`, ctx `{conv, script, params, owner}` | Whether a conversation's line or reply is offered: the answer of the script that guards it. |
 | `use_minigame` | modifier | `bool`, ctx `{kind, dc}` | Whether a lock, terminal or repair is played as a minigame rather than the dice. |
 
-### Enemy AI
+### Enemy behaviour
 
 | Hook | Kind | Value or arguments | What it's for |
 |---|---|---|---|
@@ -768,6 +768,6 @@ The test mod for mod support, in the game's project (`modding/examples/hardcore`
 - [x] Hooks for stores and prices, influence, alignment and the dark side's marks, forms, the journal and minigames
 - [x] The API locked for 1.0: `modding_wiki/api_lock.py` checks every release against `modding_wiki/data/api_lock.json`
 - [x] 0.9.26: conversation patches, new feats, powers and classes from Resources, companions, HUD widgets and menu
-  pages, enemy AI (`KotorAI`), 22 more hooks, `requires`, file conflicts picked per file, mod pages with links and
+  pages, enemy behaviour (`KotorAI`), 22 more hooks, `requires`, file conflicts picked per file, mod pages with links and
   changelogs, safe mode, and the dock's New mod, Check mod and Pack mod; six examples in `modding/examples/`, tested by
   `tools/modding_overhaul_test.gd`

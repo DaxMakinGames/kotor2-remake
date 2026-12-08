@@ -8,7 +8,7 @@
 - **One example for each thing 0.9.26 added:** [attons_patter](examples/attons_patter) (changing lines of a
   conversation), [force_lash](examples/force_lash) (a new power, feat and class), [sela_companion](examples/sela_companion)
   (a companion), [field_notes](examples/field_notes) (a HUD widget and a menu page),
-  [self_preserving_droids](examples/self_preserving_droids) (enemy AI), [scavenger](examples/scavenger) (needing
+  [self_preserving_droids](examples/self_preserving_droids) (enemy behaviour), [scavenger](examples/scavenger) (needing
   [power_cells](examples/power_cells); loot, skill and item hooks) and [run_rules](examples/run_rules) (choices before a new game; Setup puts
   it in the `mods` folder too).
 - **[tools](tools)**:

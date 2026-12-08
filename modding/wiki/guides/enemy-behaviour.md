@@ -1,4 +1,4 @@
-# Enemy AI
+# Enemy behaviour
 
 A `KotorAI` is a mod's own way to fight: override `pick_target`, `think` (queue an action with `attack`, `move_to`,
 `flee`, `cast`, `wait` and return true) or `pick_power`; anything not overridden stays the game's. Give it to one

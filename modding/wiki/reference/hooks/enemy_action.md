@@ -1,6 +1,6 @@
 # enemy_action
 
-<span class="hook-kind modifier">modifier</span> &nbsp; Enemy AI
+<span class="hook-kind modifier">modifier</span> &nbsp; Enemy behaviour
 
 What an enemy does this turn, once it has a target and isn't busy.
 

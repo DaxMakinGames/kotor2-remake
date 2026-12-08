@@ -3,6 +3,20 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 0.9.27 (2026-12-07)
+
+A quick update from 0.9.26: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods
+are kept.
+
+- **A website**, [daxmakingames.github.io/kotor2-remake](https://daxmakingames.github.io/kotor2-remake/), in place of
+  the Wiki tab: installing on each system, updating, the FAQ, known issues, mods, and every guide for making them, with
+  a page for each hook. The Mods screen has a **Making mods** button that opens the guides.
+- **Nar Shaddaa, checked scene by scene.** Every conversation on its nine areas has been played through in story order,
+  and they all open and finish. The errors it turned up are fixed: one when a companion's last conversation partner
+  had just left, and others from the low-health pause, feat bonuses and scripts looking for someone removed mid-fight.
+- **The Refugee Sector's people** are lit instead of standing as silhouettes, and **Goto's yacht** is a little brighter.
+- **For modders:** the guide on enemies' tactics is now called Enemy behaviour.
+
 ## 0.9.26 (2026-12-06)
 
 Updating from 0.9.25 builds the game data again (it now keeps the conversations' text, which mods that change single
@@ -41,7 +55,7 @@ settings and mods are kept. Saves made in 0.9.26 don't load in older versions.
 - **For modders** (see MODDING.md):
   - Change single lines of a conversation, several mods at once.
   - Add feats, Force powers and classes from Resources, with no code for what they do.
-  - Add companions of your own, HUD widgets, menu pages, enemy AI and achievements.
+  - Add companions of your own, HUD widgets, menu pages, enemy behaviour and achievements.
   - 30 more hooks, 80 in all, and save-data upgrades for your mod's own data.
   - New mod, Check mod and Pack mod in the editor.
   - Seven new example mods, in `modding/examples`.

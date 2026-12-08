@@ -1,6 +1,6 @@
 # target_score
 
-<span class="hook-kind modifier">modifier</span> &nbsp; Enemy AI
+<span class="hook-kind modifier">modifier</span> &nbsp; Enemy behaviour
 
 How much an enemy wants a target: lower is likelier (distance, less a grace for its current target and the wounded, plus a little for crowding).
 

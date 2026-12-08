@@ -13,7 +13,7 @@
 | **Only part of the game exists**: Peragus, the Harbinger, the Ebon Hawk, Telos and Nar Shaddaa | Mods that hook rules and items work everywhere the game goes later. New places come as a mod's own levels or a classic expansion |
 | **A game level's layout can't be changed**: its rooms and floor are the game's | Add a level of your own (`levels` folder) and send a door to it with `link_door` |
 | **A replaced model can't move walls or floors**: the walkable layout comes from the game's walkmesh | Change how a room looks, not its shape underfoot |
-| **Hooks exist for 80 decisions and events** ([the hook reference](Hook-Reference.md)): combat details, skill checks, enemy and party AI, loot, stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
+| **Hooks exist for 80 decisions and events** ([the hook reference](Hook-Reference.md)): combat details, skill checks, how enemies and companions fight, loot, stores, influence, alignment, forms and minigames among them | Ask for a hook: each one is a small change in the game |
 | **A folder mod's `main.gd` is read as source**: no `class_name`, no `preload` of files beside it | `load(mod_path("..."))`, or pack it into a `.zip` |
 | **Windows, Linux and the Steam Deck are experimental**: mods work there as on a Mac, but are tested less | Tell me what breaks |
 | **A classic KOTOR 2 mod brings only its pictures and models** ([Classic KOTOR 2 mods](Classic-KOTOR-2-Mods.md)) | Its scripts, conversations and tables would need porting: hooks, items and the mod's own conversations do most of it |
