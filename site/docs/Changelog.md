@@ -3,6 +3,180 @@
 What changed in each version, newest first. Every release's full notes, with downloads, are on the
 [releases page](https://github.com/DaxMakinGames/kotor2-remake/releases).
 
+## 1.0.0 (2026-12-13)
+
+The first full version: Peragus, the Harbinger, Telos, the Ebon Hawk and Nar Shaddaa, with every system the rest of
+the game needs. Each version after this adds a planet: **1.1.0** Dxun and Onderon, **1.2.0** Dantooine, **1.3.0**
+Korriban, then **1.4.0** the Ravager, Malachor V and the endings ([Versions ahead](Roadmap.md#versions-ahead)).
+0.9.28 and 0.9.29 were never released on their own: everything in them is part of 1.0.0, listed after the new things.
+Setup builds the game data again with this version (Update does it for you).
+
+- **Combat between turn-based and real time.** The original's dice still decide a fight, and now the one you play can
+  answer for themselves: **dodge** (Alt, or a quick tap of Sprint in a fight) dashes out of the way, **block** (Caps
+  Lock or the right mouse button, LT in a fight) takes the weight off a blow and turns bolts aside with a lightsaber,
+  and a block started just as a blow lands **parries** it, staggering the attacker for a critical riposte. Near misses
+  **glance** for part of the damage, on both sides. Options → Gameplay → Combat style: Classic keeps the original's
+  rules alone.
+- **Every class has a signature:** Soldiers' glancing hits bite harder, Scouts slip more blows, Scoundrels find more
+  criticals, Guardians parry and block better, Consulars' powers cost less, Sentinels never take a glancing hit. It's
+  shown beside the class on the Character page.
+- **Orders for the party.** Hold the pause key (Space, or B) and a wheel of orders opens round the middle of the
+  screen: attack my target, defend me, hold here, follow me, regroup, stay out of it, for everyone or one companion. A
+  tap still pauses the fight.
+- **Enemies fight as squads:** shooters keep their distance, others circle round, a leader rallies the rest, the badly
+  hurt fall back, and on Hard and Master they take cover behind crates and consoles, which now really stop shots.
+- **Force powers with weight:** Push, Wave, Whirlwind and Throw throw enemies through the air, into walls and off
+  ledges, and **Force Echoes**, shimmering spots in each area, show a ghostly scene when you meditate there.
+- **Mastery, named gear and bounties.** Each weapon kind and Force form ranks up with use; rare named gear drops from
+  bosses and hidden caches; bounty boards on Telos and Nar Shaddaa offer contracts, and bounty hunters come for you as
+  your name spreads. Takedowns from Stealth Mode, flanking and cover all count.
+- **Stores** keep what you sold to buy back, restock what gets used up, and let you haggle once a visit with Persuade.
+- **Factions:** the Republic, Czerka, the Exchange and the Mandalorians each think something of you, from Hated to
+  Honoured, and it changes prices, bounty pay and how often hunters come.
+- **Kreia's lessons:** five lessons learned by how you play, up to three active, growing with her influence.
+- **Side jobs:** cargo runs between Telos and Nar Shaddaa (with searches on Republic ground), random encounters with a
+  choice to make between areas, and the Ebon Hawk's **combat simulator**, against holograms, for a score and medals.
+- **Exploring pays:** each area counts its containers, hidden caches and Force Echoes on the Map page; finding a new
+  area gives experience and finding everything in one pays.
+- **The game remembers:** the Journal keeps your choices that moved the light or dark side or a companion's influence,
+  and loading a save recalls the last one. A reply that leads to a skill check shows your rank against what it needs.
+- **New Game Plus** from any save of level 8 or more: your level, powers, gear and credits carried into a new story,
+  with tougher enemies every time round.
+- **One way to play, whatever you hold.** Every screen works the same with a controller, keyboard or mouse: something
+  is always selected, one highlight glides between controls, A or Enter confirms and B or Esc goes back everywhere,
+  and the pointer hides while a controller is in use. Controls lets you change each action's controller button too.
+- **A minimal HUD.** Only what the moment needs: no button hints anywhere, no page icons or compass, the hotbar only in
+  a fight, health as bars that show in a fight or when someone's hurt, plates only on who's fighting you. Options →
+  HUD → Full brings everything back.
+- **Steam Deck:** dynamic resolution holding 30, 40, 60 or 120 fps, Steam's on-screen keyboard for text, the pause menu
+  after a sleep, and FSR 2 at 40 fps from the first start.
+- **Smoother and faster:** Nar Shaddaa's freeze after arriving is gone, loads are 15-25% shorter, and characters far
+  away cost less to animate. Options → Graphics → Draw distance.
+- **Setup:** the build shown planet by planet (the ones to come say which version brings them), and **Add a mod...**
+  on the Mods page: a mod saved anywhere is recognised from the [What's compatible](https://daxmakingames.github.io/kotor2-remake/Whats-Compatible/)
+  list and named as it is there.
+- **For modders:** 43 new hooks ([New in 1.0.0](https://daxmakingames.github.io/kotor2-remake/New-for-Modders/)),
+  a conversation patcher, a hook playground, share codes and hot reload in the Mods screen, mod errors named by mod,
+  and the **mod starter project** as a download with each release.
+
+### Also in 1.0.0 (first planned as 0.9.29)
+
+- **Screens laid out as the original's, in the remake's colours.** A thin frame with corner brackets round each menu
+  screen, and the pages as a row of icons (Inventory, Character, Abilities, Party, Journal, Map) with the open page's
+  name boxed beside them.
+  - **Character:** the figure on the left beside the alignment bar (Light to Dark), Level Up and Auto Level Up over
+    it when a level is waiting, the stats table on the right (each attribute's score and modifier, vitality, Force,
+    Defense and the saves), experience and what the next level needs under it, and Close, the name and class and the
+    party's faces along the bottom.
+  - **Abilities** (once Powers) has Skills, Feats and Force powers.
+  - **Containers** open as a box in the middle: the items with their pictures, then Get Items, Switch To Give Items
+    (put something of yours in) and Close.
+  - **Level up** lists its steps down the right as numbered circles, done ones filled, this one gold.
+  - **HUD:** the action bar sits bottom left, an arrow over and under each slot to change what it holds, the chosen
+    thing's name over the bar and what the slot does under it; the party bottom right with Solo, Stealth and Pause
+    beside it; the pages as icons along the top right.
+- The action queue's timer now runs round the edge of its box instead of a circle that cut through the corners.
+- **Companion roles.** Each companion's Character page has a role, one press setting their orders and every
+  tactic. Four switches change it from there: Medpac under 30%,
+  Grenades, Force powers and Stay back. It works mid-fight, and the Party page's Companion Settings offer the same
+  roles.
+- **Combat with more weight.** Damage numbers take the colour of the damage (blaster, fire, cold, ion, a saber's own),
+  and a critical comes up larger with a "!" and a shake. A critical nudges the camera whoever in the party lands or
+  takes it, and the last enemy of a fight going down slows the game for a moment. The action queue shows the round as a
+  ring sweeping round it; click the round under way to clear everything lined up behind it. An enemy's health bar shows
+  its swing winding up, brightening just before it lands.
+- **Conversations feel more like a film.** The bars have soft edges and the corners darken, the background goes
+  softly out of focus at any effects quality but Low, the replies sit on their own panel in a book face with the one
+  you're on glowing, and what a reply does shows as small icons: light, dark, a skill check, or the companion's face
+  with ▲ or ▼.
+- **Lore.** The first time a conversation names a person, place or event (Revan, Telos, the Mandalorian Wars...), a
+  small card says what it is, and the journal keeps it under Lore. Options → Gameplay → Lore cards turns them off.
+- **A holo-map while loading:** the planet as a turning hologram, where you're going marked on it with a line out to
+  its name, and a bar of cells filling beneath.
+- **Swoop upgrades.** The swoop race's scripts always asked for upgrades that the original's cut screen never let you
+  buy. Now ShowSwoopUpgradeScreen opens a swoop screen, and once you've raced the workbench has a Swoop button: the
+  Engine raises every gear's speed by a fifth a level and the Thrusters raise acceleration by half, three levels each,
+  for credits.
+- **Closer to the original's own numbers.** This update reads more of the original game's tables, so Setup rebuilds the
+  game data:
+  - **Class Defense.** Every class has its own Defense bonus again, by level (a Scoundrel +2 at first, +6 from level
+    12), and so do enemies. The Character page shows it as part of Defense.
+  - **Bodies.** How far each creature sees, how far its head turns, its size's small Defense bonus or penalty, how near
+    a blade has to come to strike it (a big beast can be hit at its edge) and what a hit shows: blood in its colour,
+    sparks for a droid.
+  - **The camera** starts at each area's own distance and tilt, as the original set them (the field of view stays
+    yours, in Options).
+  - **Health comes back at the original's rate** on Normal: a little every few seconds out of a fight, more with
+    Constitution and Treat Injury. Story and Easy bring it back faster, Hard and Master slower.
+  - **Mira's workbench.** With Mira in the party the workbench has her own list, her wrist-launcher rockets
+    among it.
+  - **Companion roles** take the original's names: Aggressive, Defensive, Ranged, Stationary and Jedi Support (with
+    Passive kept), and when a story script sets a companion's behaviour it picks the matching role.
+- **Languages.** The remake's own words can be translated: drop a .po file in a mod's `translations` folder and
+  pick it in Options → Accessibility → Language. The original's conversations stay as they are. `translations/kotor_ui.pot`
+  lists everything there is to translate.
+- **Screen readers.** With a screen reader running, buttons that show only a picture (gear, hotbar slots, party faces)
+  say what they are, and messages, cards and conversation lines are read as they come.
+- **Smoother in a fight.** Damage numbers and hit effects are reused rather than made new each time, and parts of the
+  HUD and the game that only wait for something to change now sleep until it does.
+- Fixed an error when leaving a level with hidden caches in it (and the same mistake in three other places).
+- For mods: `add_lore()`, and the hooks `tactics_changed`, `lore_found`, `swoop_upgrade_cost` and `swoop_upgraded`.
+
+### Also in 1.0.0 (first planned as 0.9.28)
+
+- **One place for what you gain.** Experience, the light and dark side, influence (with who), credits, items the story
+  gives you, journal updates, achievements, new party combos, hidden caches and levels all slide in as cards in the
+  top right, one under another, and wait while a menu or conversation is open. Quick messages like "Not enough Force"
+  stay the short line at the top.
+- **The HUD steps back.** A few seconds out of a fight, the party, the action bar and the compass fade to faint; a
+  fight, a hit, low health, a HUD key or the mouse brings them back. Switch it off in Options → Gameplay → HUD
+  steps back.
+- **Inventory, rebuilt.** The chosen party member stands in the middle as they are in the level (drag to turn them),
+  with their slots around them: pick a slot to see only what fits it, or to take it off. Z and X (L3 on a controller)
+  change who; equipping puts it on them. What an item would change shows side by side with what's worn.
+- **Levelling up, one step at a time:** your attribute point, skills, Force powers, feats, then a review where
+  anything can be changed. The suggested pick is marked on each step (your build plan's, if you made one), Use
+  suggested picks fills in the rest, and the next waiting level follows straight on, then any companion you level by
+  hand.
+- **The Character page, laid out again.** Your party along the top as faces (their level on a badge, a gold dot when a
+  level waits; Z and X, or the triggers, move along), a banner with Level up now when a level is waiting, and a header
+  with your portrait, gear (each piece opens the inventory on its slot), experience, vitality and Force, and your
+  alignment's stage by name ("Leaning to the light", "Fallen") beside your face as it is now. A companion shows their
+  influence, orders and whether they've something to say. Attributes mark the ones your class relies on, each with a
+  bar; skills, feats and Force powers share one panel, the powers grouped Light, Universal and Dark with a filter for
+  what you can afford now. It fits a Steam Deck's screen and fills an ultrawide one.
+- **Saves with pictures.** Each save shows its picture in the list, and beside it where you were, your character, the
+  quest you were on, your party's faces, your level, time played and credits (for saves made from now on).
+- **Conversations:** with Reply hints on, a reply is named on its right when it moves you to the light or dark side or
+  changes a companion's influence.
+- **Stores and the workbench, like the inventory.** A store filters by kind (LB and RB), sorts by name or price,
+  marks what would be better for the party member it's compared on (Z and X, or the triggers, change who), shows the
+  comparison side by side, and buys or sells several at once (left and right, or - and +). The workbench creates and
+  breaks down several at once, breaks down all your marked junk in one go, and shows what an upgrade would change for
+  whoever carries the item before you fit it.
+- **Loading screens** name the planet, show the quest you're following and your party's faces and say what's being done
+  under the bar. A level's textures now load in the background with its
+  models, so the bar moves more evenly and loads are a little quicker.
+
+- **Conversations move like a film.** The shot holds while someone keeps talking and cuts when someone else speaks,
+  goes over your shoulder when the replies come up, eases in at the start, and pushes slowly in on a long line.
+  Switch it off in Options → Gameplay → Film-style conversations.
+- **Controller prompts match your controller.** Xbox, PlayStation, Nintendo and Steam Deck controllers each get their
+  own button names, and the interact prompt draws the button itself. They change as soon as you pick up the
+  controller or touch the keyboard, and Options → Controls → Button prompts can set them by hand.
+- **Saves are one file now** (`.ksav`, with the picture and summary inside), smaller and quicker to write. Older saves
+  still load, and the next save in that slot is the new kind.
+- **Pick on the slot.** Hold a medpac, shield or grenade slot's key (or right-click the slot) and what you carry opens
+  just above it: left and right, then the key again or Enter, puts another in the slot. A tap still uses it, and a
+  click on a slot now uses it too.
+- **Upgrades that add flat damage now do.** Grips, edges, crystals and power cells marked "Damage Bonus: 1" to "5"
+  add it to every hit, and the character sheet and comparisons count it.
+- **Less text on screen.** The help lines under options and companion settings, the inventory's slot line, the
+  loading screens' tips and the save list's prompts are gone; only what each control does is shown.
+- A long Force power's name no longer runs into its cost on the character page, the inventory's tabs line up with the
+  other pages', and items a script gives you show their own name.
+- **For modders:** `notify()` puts a card of your mod's on the same stack.
+
 ## 0.9.27 (2026-12-07)
 
 A quick update from 0.9.26: the game data stays as it is, so Update takes about a minute. Your saves, settings and mods

@@ -1,7 +1,7 @@
 # Known issues
 
 Things I already know about in the demo, so you don't need to report them (but if you find out more, add it to the
-issue linked here, or open one). Last updated for **0.9.27** (early access).
+issue linked here, or open one). Last updated for **1.0.0**.
 
 ## Installing
 
@@ -68,6 +68,21 @@ issue linked here, or open one). Last updated for **0.9.27** (early access).
 - **New in 0.9.21 and not much tried yet:** playing while Setup builds the rest, Repair, dropping a mod on Setup's
   window, and Before and after. If one of them does something odd, what you pressed and what Setup said is all I
   need. A door to a level Setup is still building stays shut until it's added.
+- **New in 1.0.0 and not much played yet:** dodge, block and parry, glancing hits, class signatures and the order
+  wheel (hold the pause key); the Minimal HUD (Options → HUD → Full brings the old one back) and menus without
+  button hints; stores' buyback, restocking and haggling; factions, Kreia's lessons, smuggling runs, random
+  encounters and the Ebon Hawk's combat simulator; areas counting what's left to find, the Journal's CHOICES and New
+  Game Plus; and in Setup, adding a mod by hand. New Game Plus starts from any save of level 8 or more, as the game
+  has no ending yet. If a parry doesn't land when it should, an encounter's fight never pays, or a mod added by hand
+  is named wrongly, what you did and where is all I need.
+- **Real-time combat is new on top of the original's dice.** With Options → Gameplay → Combat style on Classic, the
+  original's rules alone are used, as before 1.0.0.
+- **New in 0.9.28 and not much played yet:** the notification cards, the HUD fading back, the inventory's figure and
+  slots, levelling up in steps, the save list's pictures and details, the new Character page, the store
+  and workbench changes, the new loading screen, film-style conversation shots and controller button prompts. If a
+  card doesn't show or shows twice, the inventory's figure looks wrong for someone, a level-up step won't let you go
+  on, or a conversation's shot ends up behind a wall, what you did and where is all I need. Saves made before 0.9.28
+  show only their place and time in the list, and still load. A save made in 0.9.28 can't be loaded by 0.9.27.
 - **New in 0.9.26 and not much played yet:** difficulty's new numbers, party combos, hidden caches, the skill
   minigames, achievements and the bestiary; and for mods, safe mode, file conflicts and everything new for modders.
   If a combo, cache or minigame does something odd, or an achievement doesn't come when it should, what you did and

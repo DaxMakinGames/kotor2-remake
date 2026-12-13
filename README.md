@@ -6,14 +6,16 @@ A fan remake of *Star Wars: Knights of the Old Republic II – The Sith Lords* i
 It runs the original game's own levels, conversations and scripts, built on your computer from **your own copy** of the game.
 
 **[Download](../../releases/latest)** · **[Install guide](https://daxmakingames.github.io/kotor2-remake/Installing/)** · **[Website](https://daxmakingames.github.io/kotor2-remake/)** ·
-**[FAQ](https://daxmakingames.github.io/kotor2-remake/FAQ/)** · **[Report a bug](https://daxmakingames.github.io/kotor2-remake/Reporting-Bugs/)**
+**[FAQ](https://daxmakingames.github.io/kotor2-remake/FAQ/)** · **[Report a bug](https://daxmakingames.github.io/kotor2-remake/Reporting-Bugs/)** ·
+**[Mod starter project](../../releases/latest/download/KOTOR2-Remake-Mod-Starter.zip)**
 
 </div>
 
 > [!WARNING]
-> **Early access.** Peragus and the Harbinger start to finish, the Ebon Hawk, Telos and Nar Shaddaa, on Mac, Windows
-> and Steam Deck. Things are expected to be broken. What's new: the [changelog](https://daxmakingames.github.io/kotor2-remake/Changelog/). What's next: the
-> [roadmap](https://daxmakingames.github.io/kotor2-remake/Roadmap/).
+> **Version 1.0.0.** Peragus and the Harbinger start to finish, the Ebon Hawk, Telos and Nar Shaddaa, on Mac, Windows
+> and Steam Deck. Things are expected to be broken. What's new: the [changelog](https://daxmakingames.github.io/kotor2-remake/Changelog/).
+> What's next: a planet a version, **1.1.0** Dxun and Onderon, **1.2.0** Dantooine, **1.3.0** Korriban, then **1.4.0**
+> the Ravager and Malachor V ([roadmap](https://daxmakingames.github.io/kotor2-remake/Roadmap/)).
 
 > [!NOTE]
 > **Unofficial and free.** Not affiliated with or endorsed by Lucasfilm, Disney, Obsidian, Aspyr or EA. This download

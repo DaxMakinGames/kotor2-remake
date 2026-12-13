@@ -338,3 +338,33 @@ body {
 }
 .hero .headerlink { display: none; }
 .md-typeset h1 .headerlink { display: none; }
+
+/* the home page's slideshow (assets/slides.js): the screenshots on GitHub, one at a time */
+.slideshow { position: relative; overflow: hidden; border-radius: 10px; margin: 1.6rem 0; border: 1px solid rgba(255,255,255,0.08); background: #05080d; }
+.slideshow .slides { display: flex; transition: transform 0.6s ease; }
+.slideshow .slide { flex: 0 0 100%; margin: 0; position: relative; }
+.slideshow .slide img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.md-typeset .slideshow figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; max-width: none; text-align: left; font-style: normal; padding: 2.2rem 1.2rem 0.9rem; font-size: 0.85rem;
+  color: #fff; background: linear-gradient(transparent, rgba(0,0,0,0.75)); }
+.slideshow .slide-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2); background: rgba(5,8,13,0.55); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.slideshow .slide-arrow.prev { left: 0.8rem; }
+.slideshow .slide-arrow.next { right: 0.8rem; }
+.slideshow .slide-arrow:hover { border-color: var(--k-accent); }
+.slideshow .slide-dots { position: absolute; right: 1rem; bottom: 0.9rem; display: flex; gap: 6px; }
+.slideshow .slide-dot { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,0.35); cursor: pointer; }
+.slideshow .slide-dot.on { background: var(--k-accent); }
+@media (prefers-reduced-motion: reduce) { .slideshow .slides { transition: none; } }
+
+/* what to expect: the versions ahead */
+.coming { margin: 2rem 0; }
+.coming-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 0.6rem; }
+.coming-item { border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.8rem 0.9rem; background: rgba(255,255,255,0.02); }
+.coming-item.now { border-color: var(--k-accent); }
+.coming-version { margin: 0; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--k-accent); text-transform: uppercase; }
+.coming-what { margin: 0.25rem 0 0; font-size: 0.85rem; }
+
+/* What's compatible: the status icons */
+.md-typeset .ok { color: #8cd99e; }
+.md-typeset .part { color: #f0c870; }
+.md-typeset .no { color: #ff9e8c; }

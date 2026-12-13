@@ -3,6 +3,9 @@
 - **[The modding guide on the website](https://daxmakingames.github.io/kotor2-remake/Modding-Wiki/)**: start with [Your first mod](https://daxmakingames.github.io/kotor2-remake/Your-First-Mod/),
   [Recipes](https://daxmakingames.github.io/kotor2-remake/Modding-Recipes/) and [Bring a KOTOR mod over](https://daxmakingames.github.io/kotor2-remake/Bring-a-KOTOR-Mod-Over/). Every hook has a page in
   [the hook reference](https://daxmakingames.github.io/kotor2-remake/Hook-Reference/). (The same pages are in [wiki](wiki) here, to read offline.)
+- **[starter_project](starter_project)**: a Godot 4.7 project to make mods in, with code completion for the game and the
+  KOTOR Mod Kit dock (New mod, Check, Package .zip, Run in game with hot reload). Start with
+  [the starter project guide](https://daxmakingames.github.io/kotor2-remake/Mod-Starter-Project/).
 - **[examples/starter](examples/starter)**: the Starter Mod, a template to copy and edit (a setting, a hook, events,
   saved state). Setup also puts it in the `mods` folder beside the game. It starts switched off.
 - **One example for each thing 0.9.26 added:** [attons_patter](examples/attons_patter) (changing lines of a

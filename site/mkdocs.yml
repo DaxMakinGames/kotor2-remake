@@ -52,6 +52,8 @@ extra:
       name: Download the latest release
 extra_css:
   - assets/site.css
+extra_javascript:
+  - assets/slides.js
 markdown_extensions:
   - admonition
   - attr_list
@@ -92,13 +94,16 @@ nav:
       - Testing Guide: Testing-Guide.md
   - Mods:
       - Using Mods: Using-Mods.md
+      - "What's compatible": Whats-Compatible.md
       - Community Mods: Community-Mods.md
       - Classic KOTOR 2 Mods: Classic-KOTOR-2-Mods.md
   - Modding:
       - Start:
           - Modding in short: Modding.md
+          - New in 1.0.0: New-for-Modders.md
           - The modding guide: Modding-Wiki.md
           - Your First Mod: Your-First-Mod.md
+          - Mod Starter Project: Mod-Starter-Project.md
           - Modding Recipes: Modding-Recipes.md
           - Hooks Explained: Hooks-Explained.md
           - Bring a KOTOR Mod Over: Bring-a-KOTOR-Mod-Over.md
@@ -140,6 +145,9 @@ nav:
                   - paused: Hook-paused.md
                   - run_finished: Hook-run_finished.md
                   - can_load: Hook-can_load.md
+                  - mod_error: Hook-mod_error.md
+                  - ng_plus_carry: Hook-ng_plus_carry.md
+                  - ng_plus_scale: Hook-ng_plus_scale.md
               - Combat and survival:
                   - attack_bonus: Hook-attack_bonus.md
                   - defense: Hook-defense.md
@@ -166,6 +174,8 @@ nav:
                   - item_removed: Hook-item_removed.md
                   - can_equip: Hook-can_equip.md
                   - crafting_cost: Hook-crafting_cost.md
+                  - swoop_upgrade_cost: Hook-swoop_upgrade_cost.md
+                  - swoop_upgraded: Hook-swoop_upgraded.md
               - Story and world:
                   - conversation_started: Hook-conversation_started.md
                   - conversation_ended: Hook-conversation_ended.md
@@ -174,18 +184,28 @@ nav:
                   - container_opened: Hook-container_opened.md
                   - script_run: Hook-script_run.md
                   - journal_updated: Hook-journal_updated.md
+                  - lore_found: Hook-lore_found.md
+                  - echo_kind: Hook-echo_kind.md
+                  - force_echo: Hook-force_echo.md
+                  - area_discovered: Hook-area_discovered.md
+                  - area_cleared: Hook-area_cleared.md
+                  - area_reward: Hook-area_reward.md
+                  - chronicle_noted: Hook-chronicle_noted.md
               - Companions and alignment:
                   - influence_change: Hook-influence_change.md
                   - influence_changed: Hook-influence_changed.md
                   - alignment_change: Hook-alignment_change.md
                   - alignment_changed: Hook-alignment_changed.md
                   - dark_stage: Hook-dark_stage.md
+                  - tactics_changed: Hook-tactics_changed.md
               - Stores and minigames:
                   - store_price: Hook-store_price.md
                   - store_bought: Hook-store_bought.md
                   - store_sold: Hook-store_sold.md
                   - minigame_started: Hook-minigame_started.md
                   - minigame_finished: Hook-minigame_finished.md
+                  - store_restock: Hook-store_restock.md
+                  - haggle_roll: Hook-haggle_roll.md
               - Lightsabers and forms:
                   - form_bonus: Hook-form_bonus.md
                   - form_changed: Hook-form_changed.md
@@ -197,6 +217,10 @@ nav:
                   - effect_applied: Hook-effect_applied.md
                   - grenade_effect: Hook-grenade_effect.md
                   - mine_set: Hook-mine_set.md
+                  - force_throw: Hook-force_throw.md
+                  - force_slam: Hook-force_slam.md
+                  - guard_answer: Hook-guard_answer.md
+                  - class_signature: Hook-class_signature.md
               - Skills and checks:
                   - skill_check: Hook-skill_check.md
                   - skill_checked: Hook-skill_checked.md
@@ -207,6 +231,8 @@ nav:
                   - target_score: Hook-target_score.md
                   - enemy_action: Hook-enemy_action.md
                   - enemy_power: Hook-enemy_power.md
+                  - squad_role: Hook-squad_role.md
+                  - squad_order: Hook-squad_order.md
               - Party and loot:
                   - companion_target: Hook-companion_target.md
                   - companion_action: Hook-companion_action.md
@@ -220,10 +246,34 @@ nav:
                   - combo_damage: Hook-combo_damage.md
                   - cache_found: Hook-cache_found.md
                   - cache_loot: Hook-cache_loot.md
+                  - order_given: Hook-order_given.md
               - Progress and records:
                   - power_cast: Hook-power_cast.md
                   - bestiary_updated: Hook-bestiary_updated.md
                   - achievement_earned: Hook-achievement_earned.md
+              - Positioning, mastery and bounties:
+                  - position_edge: Hook-position_edge.md
+                  - mastery_points: Hook-mastery_points.md
+                  - mastery_rank: Hook-mastery_rank.md
+                  - unique_drop_chance: Hook-unique_drop_chance.md
+                  - unique_found: Hook-unique_found.md
+                  - bounty_taken: Hook-bounty_taken.md
+                  - bounty_reward: Hook-bounty_reward.md
+                  - bounty_done: Hook-bounty_done.md
+                  - ambush_chance: Hook-ambush_chance.md
+                  - ambush: Hook-ambush.md
+              - Factions, lessons and side jobs:
+                  - faction_points: Hook-faction_points.md
+                  - faction_changed: Hook-faction_changed.md
+                  - lesson_mark: Hook-lesson_mark.md
+                  - lesson_learned: Hook-lesson_learned.md
+                  - smuggling_pay: Hook-smuggling_pay.md
+                  - smuggling_search: Hook-smuggling_search.md
+                  - smuggling_done: Hook-smuggling_done.md
+                  - roadside_chance: Hook-roadside_chance.md
+                  - roadside_event: Hook-roadside_event.md
+                  - sim_score: Hook-sim_score.md
+                  - sim_done: Hook-sim_done.md
   - The project:
       - Roadmap: Roadmap.md
       - Changelog: Changelog.md

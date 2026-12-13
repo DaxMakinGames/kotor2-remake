@@ -1,0 +1,21 @@
+; The mod starter project for the KOTOR 2 Remake: make mods here with code completion for the whole game, then use the
+; KOTOR Mod Kit dock (right side) to check, package and run them in the game. See README.md.
+config_version=5
+
+[application]
+
+config/name="KOTOR 2 Remake mod"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+GameData="*res://stubs/scripts/kotor/kotor_data.gd"
+Kotor="*res://stubs/kotor_autoload.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/kotor_mod_kit/plugin.cfg")
+
+[kotor]
+
+game_path=""

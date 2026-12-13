@@ -1,0 +1,31 @@
+# A stub of the game's scripts/kotor/kotor_tuning.gd, for code completion (tools/make_mod_kit.py). Not the game's code.
+class_name KotorTuning
+extends Resource
+var sight_range
+var think_every
+var round_seconds
+var gun_range
+var stuck_wait
+var door_sight_delay
+var notice_min
+var notice_max
+var idle_sound_range
+var ability_every
+var grenade_nearest
+var grenade_farthest
+var grenade_gap
+var droids_never_throw: PackedStringArray
+var credits_per_part
+var credits_per_part_back
+var throw_flight
+var knockdown_seconds
+var spawn_spread
+var shake_strength
+var shake_seconds
+var cloak_seconds
+var feet_max_step
+var feet_max_drop
+var feet_follow
+var fight_pull_back_most
+var ceiling_low
+var ceiling_lowest

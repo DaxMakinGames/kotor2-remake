@@ -275,6 +275,25 @@ downloads (`step43_hd_mods.py`, then `install.py` packs them into `planets_hd.zi
 textures the game uses go in, and none that the Peragus fix mods supply. The base game keeps the standard textures.
 On the development machine the packs are still built into the project (`hd_in_base` in `pipeline_paths.py`).
 
+## Translations
+
+The remake's own words (menus, messages, cards, the workbench and stores, Options) can be translated; the original
+game's conversations, names and journal stay as the game has them.
+
+1. Take `translations/kotor_ui.pot` from the game's files (or make it fresh with `python3 tools/translation_template.py`).
+2. Copy it to `translations/<language code>.po` in your mod's folder: `fr.po`, `de.po`, `pt_BR.po`.
+3. Fill in each `msgstr`. Words with `%d` or `%s` keep them in the same order: they become numbers and names.
+
+Any .po editor works (Poedit, or a text editor). The game reads the file as it is: no importing. Players pick it in
+Options → Accessibility → Language, which lists every language a mod or the game has words for, each named in its own
+language, or Automatic for the system's. A line left empty stays in English.
+
+## Lore entries
+
+`add_lore(name, kind, text, also_said)` adds an entry: the first time a conversation names it (or any of `also_said`),
+a small card says `text` under `kind` ("Person", "Place", "Event", "Group", "Thing") and the journal keeps it under
+Lore. The game's own entries are in `data/lore.json`. The `lore_found` hook tells you when one is found.
+
 ## Replacing models, sounds and conversations
 
 These work like textures: a folder named in `mod.json`, and each file replaces the game's one with the same name (lower
@@ -410,6 +429,24 @@ again with each level's HUD. `add_menu_tab(title, scene)` adds a page to the gam
 (or the bumpers) turning to it like the others; a Control with `page_opened()` hears each opening. `scene` is a
 PackedScene, a scene's path in the mod, or a function returning a Control. `modding/examples/field_notes`.
 
+A mod's page, or any screen a mod shows, works with a controller, the keys and the mouse like the game's own
+(`KotorNav`): something is selected when it opens (and again where it was when it opens next), the selection
+highlight follows the focus, pointing moves it, the right stick scrolls, LT and RT step a row of
+`KotorUiKit.segment()` filters, and the prompt bar names A and B. Give buttons `focus_mode = FOCUS_ALL` to be part of
+it. To name a screen's own buttons in the bar and have them work on every device, call
+`KotorNav.actions(root, {action: [label, callable]})` on the screen's top Control, with the menus' shared actions:
+`ui_secondary` (X or F), `ui_details` (Y or R), `subtab_prev`/`subtab_next` (LT/RT or Z/C), `page_prev`/`page_next`
+(LB/RB or Q/E), or `ui_accept`/`ui_cancel` with only a label to rename Select and Back:
+
+```gdscript
+KotorNav.actions(self, {&"ui_secondary": ["Sell all", _sell_all], &"ui_details": ["Sort", _sort], &"ui_cancel": ["Leave"]})
+```
+
+`notify(title, text, color, icon, kind)` puts a card on the notification stack in the top right, beside the game's own
+(experience, influence, items given, journal updates, achievements): `notify("Bounty paid", "+500 credits",
+Color.GOLD, "icons/bounty.png")`. Cards of the same `kind` shown close together join into one, the newest words
+showing. Like the game's, they wait out menus and conversations.
+
 ## Enemy behaviour
 
 A `KotorAI` is a mod's own way to fight: override `pick_target`, `think` (queue an action with `attack`, `move_to`,
@@ -426,6 +463,74 @@ The game's own new systems are hookable like the rest: `add_achievement(key, nam
 `bestiary_updated` and `achievement_earned` to hear what happened. Difficulty, random loot and levelling speed are the
 game's own modifiers on `attack_bonus`, `regen_rate`, `enemy_think`, `target_score`, `xp_award` and `container_loot`,
 first in each chain, so a mod's hook sees their numbers.
+
+## Mastery, named gear, bounties and positioning
+
+Weapon and form mastery (`KotorMastery`) earns points from the game's own events; `mastery_points` changes what an
+action earns and `mastery_rank` is heard on a rank up. Named gear (`KotorUniques.LIST`) takes new entries at your mod's
+start, each a game item with properties added; `unique_drop_chance` changes the odds and `unique_found` is heard. The
+bounty boards (`KotorBounties.GANGS` per planet) take new kinds of target; `bounty_reward`, `bounty_taken` and
+`bounty_done` for contracts, and `ambush_chance` and `ambush` for bounty hunters. Flanking, cover and takedowns come
+through `position_edge` for every attack.
+
+## Modern combat: dodge, block, parry, glancing hits, class signatures, orders
+
+With Options → Combat style Modern (the default), the character being played can dodge and block (`KotorGuard`), a
+block started just before a blow parries it, and a roll that misses by a little glances for part of the damage.
+`guard_answer` can change how a blow is answered. Each class has a signature (`KotorClassIdentity.SIGNATURES`, chosen
+by `class_signature`); its numbers are read where they apply (`value(who, what, otherwise)`). Holding the tactical
+pause key opens the order wheel (`KotorOrderWheel.order(what, members)` gives one from code); `order_given` is heard.
+
+## Exploring, choices and New Game Plus
+
+Each area keeps count of what there is to find (`KotorAreas`): containers with something in them, hidden caches and
+Force Echoes, shown on the Map page; the first visit gives a little experience (`area_discovered`), finding everything
+pays once (`area_reward`, `area_cleared`). The Journal's CHOICES list (`KotorChronicle`) keeps replies that moved
+alignment or influence; `KotorChronicle.note(speaker, said, marks)` adds your own, `chronicle_noted` is heard. New Game
+Plus (`KotorNewGamePlus`) starts from a save of level 8 or more; `ng_plus_carry` changes what's carried and
+`ng_plus_scale` how much tougher enemies get. `Kotor.ng_plus` says which time round it is.
+
+## Stores, factions, lessons and side jobs
+
+Stores (`KotorStores`) keep a buyback list, restock what's used up after a while (`store_restock`) and take one haggle
+per restock (`haggle_roll`). Faction standing (`KotorFactions`) runs from -100 to 100 and moves store prices, bounty
+pay and how often hunters come; `KotorFactions.add_faction(id, name, planets, tags)` adds one, `faction_points` changes
+a gain or loss and `faction_changed` is heard when a rank changes. Kreia's lessons (`KotorLessons.LESSONS`, each a
+`KotorForms.bonus` kind) take new entries at your mod's start; `lesson_mark` and `lesson_learned`. Smuggling runs
+(`KotorSmuggling.GOODS`) have `smuggling_pay`, `smuggling_search` and `smuggling_done`; random encounters
+(`KotorRoadside.EVENTS`, each choice a dictionary of effects: light, dark, faction, credits, medpac, fight, persuade,
+lesson, xp) have `roadside_chance` and `roadside_event`; the Ebon Hawk's combat simulator (`KotorSim.CHALLENGES`) has
+`sim_score` and `sim_done`. A conversation reply that leads to a skill or ability check shows the number it needs
+(`KotorReplyCheck`), asking `dialogue_check` when a mod changes checks.
+
+Enemies fighting together fight as a squad (`KotorSquads`): shooters back off and, at the clever setting, take cover
+behind props; melee fighters go round to flank; the toughest of three or more leads and rallies them; the badly hurt
+fall back once. `squad_role` changes or turns off an enemy's role ("" fights the old way) and `squad_order` is heard for
+each move. A prop between 0.5 and 1.5 m tall gives cover (a box on physics layer 21, `KotorPositioning.COVER_LAYER`).
+
+With Force physics on (Options → Gameplay), Push, Wave, Whirlwind and Throw throw people (`KotorForcePhysics`): further,
+in an arc, slammed against walls, dropped off ledges, knocking down others of their side in the way; a humanoid killed
+by a shove goes limp (`KotorRagdoll`), and small props nobody uses get knocked about. `force_throw` changes the distance
+and `force_slam` is heard for each slam. Flung props are on physics layer 23 and limp bodies on 24.
+
+Force Echoes (`KotorEchoes`) shimmer in each area once the player has a Force power; meditating at one plays a ghostly
+scene and spends it. `echo_kind` picks what it shows (struggle, hiding or voice) and `force_echo` is heard after.
+
+## Tools for making mods
+
+- **The mod starter project** (`modding/starter_project` in the releases repository, built by `tools/make_mod_kit.py`):
+  a Godot 4.7 project with code completion for the game's API (`stubs/`, empty bodies, never part of a mod) and the
+  KOTOR Mod Kit dock: New mod, Check, Package .zip and Run in game. Run in game starts the installed game with
+  `-- --mods-from=<project>/mods`: every mod there is on, loaded from that folder, and reloaded when you save one of its
+  files. Guide: [the starter project](https://daxmakingames.github.io/kotor2-remake/Mod-Starter-Project/).
+- **In the game, Mods → Make and share:** the hook playground (watch any hook, run a snippet on it), the conversation
+  patcher (change lines and answers, saved as a conversation patch in a mod of your own), share codes (`K2R1-…`: the
+  mods on, their settings and the play options) and **Reload mods when their files change**. A folder mod's page has
+  **Reload**.
+- **Errors by mod:** an error whose file or backtrace is in a mod's folder is counted against that mod
+  (`KotorModErrors`): the player is told once, the mod's page lists them, bug reports name them, `mod_error` is heard,
+  and after a crash safe mode names the mod whose scripts were running.
+- In this project's KOTOR dock, **Play with hot reload** runs the game with `res://mods/` the same way.
 
 ## Mods that need other mods
 
@@ -532,6 +637,9 @@ and an example. The tables below are written from the same descriptions, so they
 | `paused` | event | `open: bool` | The pause menu has opened or closed. |
 | `run_finished` | event | (none) | The end of what's playable: the demo's end screen, as the story leaves for the Ebon Hawk. |
 | `can_load` | modifier | `bool` | Whether the player may load a save mid-game: the pause menu's Load button, and the game-over screen's Load Checkpoint. |
+| `mod_error` | event | `mod_id: String, text: String` | A mod's own scripts had their first error this session. |
+| `ng_plus_carry` | modifier | `Dictionary`, ctx `{from}` | What a New Game Plus carries over from the save it starts from. |
+| `ng_plus_scale` | modifier | `int`, ctx `{cycle}` | Levels enemies gain in New Game Plus. |
 
 ### Combat and survival
 
@@ -566,6 +674,8 @@ and an example. The tables below are written from the same descriptions, so they
 | `item_removed` | event | `resref: String, count: int` | Items have left the party's inventory: used, sold, broken down or taken by a script. |
 | `can_equip` | modifier | `bool`, ctx `{key, slot, resref}` | Whether someone may put an item on. |
 | `crafting_cost` | modifier | `int`, ctx `{station, item}` | The components or chemicals an item takes to make at a workbench or lab station. |
+| `swoop_upgrade_cost` | modifier | `` | The credits the next level of a swoop upgrade costs. Return a new number to change it. |
+| `swoop_upgraded` | event | `slot: int, level: int` | A swoop upgrade was bought at the swoop screen. |
 
 ### Story and world
 
@@ -578,6 +688,13 @@ and an example. The tables below are written from the same descriptions, so they
 | `container_opened` | event | `container: Node3D` | The player has opened a container: a footlocker, a corpse, a crate. |
 | `script_run` | event | `script_name: String, owner: Node` | One of the original game's scripts is about to run. |
 | `journal_updated` | event | `quest: String, state: int` | A quest's entry in the journal changed (a script's AddJournalQuestEntry moved it to another state). |
+| `lore_found` | event | `lore_name: String` | A conversation named a person, place or event from the lore table for the first time; its card is about to show and the journal keeps it. |
+| `echo_kind` | modifier | `String`, ctx `{module, index}` | What a Force Echo shows: a struggle, a hiding place or a voice. |
+| `force_echo` | event | `module: String, index: int, kind: String` | The player meditated at a Force Echo and saw it; it's spent. |
+| `area_discovered` | event | `module: String` | An area was entered for the first time. |
+| `area_cleared` | event | `module: String` | Everything in an area was found. |
+| `area_reward` | modifier | `Array`, ctx `{module}` | What clearing an area gives. |
+| `chronicle_noted` | event | `entry: Dictionary` | A choice was kept in the Journal's CHOICES list. |
 
 ### Companions and alignment
 
@@ -588,6 +705,7 @@ and an example. The tables below are written from the same descriptions, so they
 | `alignment_change` | modifier | `int`, ctx `{who, alignment}` | How far an alignment shifts: the player's, or a companion's (their own, or following the player's when influence pulls them). |
 | `alignment_changed` | event | `who: String, alignment: int, amount: int` | An alignment shifted. |
 | `dark_stage` | modifier | `int`, ctx `{alignment}` | How deep the dark side's marks show on the player's face: 0 for none, 1 to 4 for the four textures heads.2da gives each head (evil, very evil and so on). |
+| `tactics_changed` | event | `key: String` | A companion's role or one of its tactics changed (the Character page's role and switches, or the Party page's settings). |
 
 ### Stores and minigames
 
@@ -598,6 +716,8 @@ and an example. The tables below are written from the same descriptions, so they
 | `store_sold` | event | `store: String, resref: String, price: int` | The player sold an item. |
 | `minigame_started` | event | `kind: String` | A minigame has begun: "turret" (the Ebon Hawk's gun on Peragus), "swoop" (the races on Telos and Nar Shaddaa) or "pazaak" (once the side deck is picked and the first card is dealt). |
 | `minigame_finished` | event | `kind: String, result: int` | A minigame has ended. |
+| `store_restock` | modifier | `Array`, ctx `{store}` | A store's stock after it restocks. |
+| `haggle_roll` | modifier | `int`, ctx `{store, dc}` | A haggle's total at a store. |
 
 ### Lightsabers and forms
 
@@ -617,6 +737,10 @@ and an example. The tables below are written from the same descriptions, so they
 | `effect_applied` | event | `who: Node3D, kind: String, seconds: float` | An effect landed on someone. |
 | `grenade_effect` | modifier | `Dictionary`, ctx `{resref}` | What a grenade does when it goes off, read from its item. |
 | `mine_set` | event | `mine: Area3D, type: int` | The player set a mine from a kit. |
+| `force_throw` | modifier | `float`, ctx `{target, caster}` | How far a Force shove throws someone (Push, Wave, Whirlwind, Throw), with Force physics on. |
+| `force_slam` | event | `who: Node3D, what: String, damage: int` | A thrown body hit something: a wall or crate, the floor below a ledge, or someone it flew into. |
+| `guard_answer` | modifier | `String`, ctx `{attacker, victim}` | How the leader's own dodge, block or parry answers a blow. |
+| `class_signature` | modifier | `String`, ctx `{key}` | A character's class signature. |
 
 ### Skills and checks
 
@@ -635,6 +759,8 @@ and an example. The tables below are written from the same descriptions, so they
 | `target_score` | modifier | `float`, ctx `{enemy, target}` | How much an enemy wants a target: lower is likelier (distance, less a grace for its current target and the wounded, plus a little for crowding). |
 | `enemy_action` | modifier | `String`, ctx `{enemy, target}` | What an enemy does this turn, once it has a target and isn't busy. |
 | `enemy_power` | modifier | `int`, ctx `{enemy, target, powers}` | The Force power an enemy uses on its target. |
+| `squad_role` | modifier | `String`, ctx `{enemy, squad}` | The role an enemy takes in a squad the first time it acts in a fight. |
+| `squad_order` | event | `enemy: Node3D, order: String, target: Node3D` | An enemy in a squad was just told what to do. |
 
 ### Party and loot
 
@@ -652,6 +778,7 @@ and an example. The tables below are written from the same descriptions, so they
 | `combo_damage` | modifier | `int`, ctx `{id, first, second, target}` | A party combo's extra damage. |
 | `cache_found` | event | `module: String, index: int` | A hidden cache was opened. |
 | `cache_loot` | modifier | `Array`, ctx `{module, index}` | What a hidden cache holds. |
+| `order_given` | event | `order: String, members: Array` | An order was given to the party from the order wheel. |
 
 ### Progress and records
 
@@ -660,6 +787,37 @@ and an example. The tables below are written from the same descriptions, so they
 | `power_cast` | event | `caster: Node3D, power: int, target: Node3D` | A Force power was used. |
 | `bestiary_updated` | event | `kind: String, count: int` | An enemy was beaten and counted in the bestiary. |
 | `achievement_earned` | event | `id: String, name: String` | An achievement was earned (kept across games on this computer). |
+
+### Positioning, mastery and bounties
+
+| Hook | Kind | Value or arguments | What it's for |
+|---|---|---|---|
+| `position_edge` | modifier | `Dictionary`, ctx `{attacker, victim}` | What flanking, cover or a takedown out of Stealth Mode gives an attack. |
+| `mastery_points` | modifier | `int`, ctx `{key, track}` | Mastery points an action earns towards a weapon kind or a form. |
+| `mastery_rank` | event | `key: String, track: String, rank: int` | A weapon kind or a form reached a new mastery rank. |
+| `unique_drop_chance` | modifier | `float`, ctx `{source}` | The odds named gear turns up. |
+| `unique_found` | event | `id: String, resref: String` | Named gear was found and given to the party. |
+| `bounty_taken` | event | `contract: Dictionary` | A contract was taken at a bounty board. |
+| `bounty_reward` | modifier | `Array`, ctx `{contract}` | What a finished bounty pays. |
+| `bounty_done` | event | `contract: Dictionary` | A bounty's last target was beaten. |
+| `ambush_chance` | modifier | `float`, ctx `{module}` | The odds bounty hunters come as an area is entered. |
+| `ambush` | event | `hunters: Array` | Bounty hunters came for the party. |
+
+### Factions, lessons and side jobs
+
+| Hook | Kind | Value or arguments | What it's for |
+|---|---|---|---|
+| `faction_points` | modifier | `int`, ctx `{faction, why}` | A change in standing with a faction. |
+| `faction_changed` | event | `faction: String, points: int, rank: String` | A faction's rank of you changed. |
+| `lesson_mark` | modifier | `int`, ctx `{lesson, why}` | Marks given toward one of Kreia's lessons. |
+| `lesson_learned` | event | `id: String` | One of Kreia's lessons was learned. |
+| `smuggling_pay` | modifier | `int`, ctx `{run}` | What a delivered smuggling run pays. |
+| `smuggling_search` | modifier | `float`, ctx `{run, module}` | The odds cargo is searched as an area is entered. |
+| `smuggling_done` | event | `run: Dictionary, delivered: bool` | A smuggling run ended. |
+| `roadside_chance` | modifier | `float`, ctx `{module}` | The odds of a random encounter as an area is entered. |
+| `roadside_event` | event | `id: String, choice: String` | A random encounter's choice was made. |
+| `sim_score` | modifier | `int`, ctx `{challenge, wave, time}` | A combat simulator run's score. |
+| `sim_done` | event | `challenge: String, score: int, medal: int` | A combat simulator run ended. |
 
 <!-- hooks: end -->
 

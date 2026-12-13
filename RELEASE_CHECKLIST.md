@@ -2,7 +2,7 @@
 
 Here's what's done, what I'm working on, and what's left before a 1.0. Checked boxes are done and tested.
 
-> **Where things are right now (0.9.27):** early access: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6) and Nar Shaddaa (0.9.23), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations; 0.9.12 the Force wheel and every action on a controller; 0.9.14 Pazaak and smoother scenes; 0.9.20 combat feats you choose, the action queue, weapon sets, a new HUD and prestige classes; 0.9.21 playing while Setup builds, a faster build, Repair, and Peragus's holograms fixed; 0.9.22 mods that add characters, scenes, levels and planets, and classic expansions built in by Setup; 0.9.23 Nar Shaddaa, people in their own outfits and aliens with their own animations. 0.9.25 respec, a build planner, a restyled inventory and smoother, faster play. 0.9.26 difficulty levels, achievements, a bestiary, party combos, hidden caches and skill minigames, and a modding overhaul. 0.9.27 the website, and every conversation on Nar Shaddaa checked in story order. Dxun and Onderon are next.
+> **Where things are right now (1.0.0):** the first full version: Peragus and the Harbinger start to finish, and the Ebon Hawk and Telos (0.9.6) and Nar Shaddaa (0.9.23), not yet played through. 0.9.8 adds influence, the light and dark side, crystals, forms and the journal across planets; 0.9.9 swoop racing; 0.9.10 skills in play, enemy scaling, party voices and mod conversations; 0.9.12 the Force wheel and every action on a controller; 0.9.14 Pazaak and smoother scenes; 0.9.20 combat feats you choose, the action queue, weapon sets, a new HUD and prestige classes; 0.9.21 playing while Setup builds, a faster build, Repair, and Peragus's holograms fixed; 0.9.22 mods that add characters, scenes, levels and planets, and classic expansions built in by Setup; 0.9.23 Nar Shaddaa, people in their own outfits and aliens with their own animations. 0.9.25 respec, a build planner, a restyled inventory and smoother, faster play. 0.9.26 difficulty levels, achievements, a bestiary, party combos, hidden caches and skill minigames, and a modding overhaul. 0.9.27 the website, and every conversation on Nar Shaddaa checked in story order. 0.9.28 a cleaner screen: one place for what you gain, a HUD that steps back, a rebuilt inventory, levelling up in steps, saves with pictures (one file each), clearer conversations with film-style shots, better stores, workbench and loading screens, and button prompts for every controller. 1.0.0 every screen the same with a controller, keyboard or mouse and a minimal HUD, real-time dodge, block and parry, class signatures and party orders, squads, Force physics and Force Echoes, mastery, named gear, bounties, factions, Kreia's lessons, smuggling, random encounters, the combat simulator, stores with buyback, exploring that pays, a chronicle of choices, New Game Plus and tools for making mods. Dxun and Onderon are next (1.1.0): see [Versions ahead](#versions-ahead).
 > There will be bugs. What I'm going for is an engine recreation of KOTOR 2, meaning the original levels, scripts and
 > rules running the way they did, with a few modern touches (graphics settings, optional HD textures, an installer
 > that does the work for you). I'm one person, so I won't be able to fix, port or add everything.
@@ -46,20 +46,38 @@ Here's what's done, what I'm working on, and what's left before a 1.0. Checked b
 Every planet goes through the same three steps. First I **build** it (the pipeline converts it from your copy). Then
 it's **walked** (every area toured: rooms, doors, containers, conversations and scripts). Then I **check** it by playing it myself.
 
-| Planet | Build | Walk | Check |
-|---|---|---|---|
-| Peragus (mining facility) | ✅ | ✅ | in progress |
-| The Harbinger | ✅ | ✅ | in progress |
-| Telos: Citadel Station | ✅ | ✅ (the swoop race too, 0.9.9) | in progress |
-| Telos: the surface and the academy | ✅ | ✅ | in progress |
-| The Ebon Hawk and the galaxy map | ✅ | ✅ | ⬜ |
-| Nar Shaddaa | ✅ | ✅ | in progress |
-| Dxun | ⬜ | ⬜ | ⬜ |
-| Onderon | ⬜ | ⬜ | ⬜ |
-| Dantooine | ⬜ | ⬜ | ⬜ |
-| Korriban | ⬜ | ⬜ | ⬜ |
-| The Ravager | ⬜ | ⬜ | ⬜ |
-| Malachor V, the endings and credits | ⬜ | ⬜ | ⬜ |
+| Planet | Build | Walk | Check | Version |
+|---|---|---|---|---|
+| Peragus (mining facility) | ✅ | ✅ | in progress | 1.0.0 |
+| The Harbinger | ✅ | ✅ | in progress | 1.0.0 |
+| Telos: Citadel Station | ✅ | ✅ (the swoop race too, 0.9.9) | in progress | 1.0.0 |
+| Telos: the surface and the academy | ✅ | ✅ | in progress | 1.0.0 |
+| The Ebon Hawk and the galaxy map | ✅ | ✅ | ⬜ | 1.0.0 |
+| Nar Shaddaa | ✅ | ✅ | in progress | 1.0.0 |
+| Dxun | ⬜ | ⬜ | ⬜ | 1.1.0 |
+| Onderon | ⬜ | ⬜ | ⬜ | 1.1.0 |
+| Dantooine | ⬜ | ⬜ | ⬜ | 1.2.0 |
+| Korriban | ⬜ | ⬜ | ⬜ | 1.3.0 |
+| The Ravager | ⬜ | ⬜ | ⬜ | 1.4.0 |
+| Malachor V, the endings and credits | ⬜ | ⬜ | ⬜ | 1.4.0 |
+
+## Versions ahead
+
+1.0.0 is the remake's first full version: everything up to Nar Shaddaa, with every system the rest of the game
+needs. Each version after it adds a planet, with its story checked scene by scene, as Nar Shaddaa was. The order
+follows the original's: after Telos the Ebon Hawk can go to any of them, and each is built to work whichever comes
+first.
+
+| Version | What it adds |
+|---|---|
+| 1.0.0 (out now) | Peragus, the Harbinger, Telos, the Ebon Hawk and Nar Shaddaa |
+| 1.1.0 | Dxun and Onderon: the Mandalorian camp, Iziz and the civil war |
+| 1.2.0 | Dantooine: Khoonda, the ruined Enclave and the mercenaries |
+| 1.3.0 | Korriban: the Sith Academy and the Valley of the Dark Lords |
+| 1.4.0 | The Ravager, Malachor V and the endings |
+
+Saves carry over from one version to the next, and Setup's Update adds each planet's levels without building the
+rest again.
 
 ## Game systems
 
